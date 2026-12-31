@@ -1,16 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "RIR",
-    "ICI",
-    "RIR"
-  ],
-  "key": {
-    "R": "minecraft:redstone",
-    "I": "minecraft:iron_ingot",
-    "C": "productivebees:centrifuge"
-  },
-  "result": {
-    "id": "productivebees:powered_centrifuge"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["RIR","ICI","RIR"],"key":{"R":"minecraft:redstone","I":"minecraft:iron_ingot","C":"productivebees:centrifuge"},"result":{"id":"productivebees:powered_centrifuge"}}

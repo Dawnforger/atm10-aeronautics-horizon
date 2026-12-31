@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tcw_navy",
+    "side": "dyenamicsandfriends:block/cr_bp_tc_navy",
     "top": "dyenamicsandfriends:block/cr_bp_top_navy",
-    "particle": "dyenamicsandfriends:block/cr_bp_tcw_navy"
+    "particle": "dyenamicsandfriends:block/cr_bp_tc_navy"
   },
   "elements": [
     {

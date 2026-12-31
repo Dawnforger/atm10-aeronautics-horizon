@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/create/seat/top_mint",
-    "side": "dyenamicsandfriends:block/create/seat/side_mint",
-    "particle": "dyenamicsandfriends:block/create/seat/top_mint"
+    "top": "dyenamicsandfriends:block/cr_create_seat_top_mint",
+    "side": "dyenamicsandfriends:block/cr_create_seat_side_mint",
+    "particle": "dyenamicsandfriends:block/cr_create_seat_top_mint"
   },
   "elements": [
     {

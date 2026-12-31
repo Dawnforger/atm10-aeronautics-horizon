@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/end_stone_nest"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/end_stone_nest"}}

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 data and item-model pointers for FTB Quests.
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - Upstream textures, models, blockstates, atlases, and lang files are NEVER copied
   into mod/assets/ or the .hmod. They are layered passively from the player's local
   jar via [[jar]] in mod/horizon-mod.toml (client-only take prefixes).
@@ -382,7 +382,7 @@ def main() -> None:
     )
 
     print(
-        f"[ARR_USE_JAR] Generated clean-room declarations: "
+        f"[CLEAN_ROOM_ORIGINAL] Generated clean-room declarations: "
         f"{len(BLOCKS)} blocks, {len(ITEMS)} standalone items, {len(RECIPES)} recipes, "
         f"{len(LOOT_BLOCKS)} loot tables, 5 tags, {len(ALL_ITEMS)} 26.4.1 item-model pointers, "
         f"{len(BLOCKSTATE_OVERRIDES)} blockstate overrides, 1 blocks atlas ({len(ATLAS_TEXTURES)} sprites). "

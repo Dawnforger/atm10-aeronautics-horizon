@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aether:item/chainmail_gloves_iron_trim"
+  }
+}

@@ -1,15 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "BBB",
-    "BHB",
-    "BBB"
-  ],
-  "key": {
-    "B": "minecraft:bamboo",
-    "H": "minecraft:honeycomb"
-  },
-  "result": {
-    "id": "productivebees:bamboo_hive"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["BBB","BHB","BBB"],"key":{"B":"minecraft:bamboo","H":"minecraft:honeycomb"},"result":{"id":"productivebees:bamboo_hive"}}

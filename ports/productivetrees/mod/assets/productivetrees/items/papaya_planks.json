@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/papaya_planks"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/papaya_planks"}}

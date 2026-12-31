@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "simple_weather"
-version = "1.0.13-hotfix"
-sha512 = "9c7d4480e442398dbf3642b819533491d987f9e1a1baf1427c9b04e224c4cc30eae82632881e5d4b3a56b13f98d2b3b9e5007c88c0c995a11c3f27f38099f5a2"
-take = ["assets/simple_weather"]

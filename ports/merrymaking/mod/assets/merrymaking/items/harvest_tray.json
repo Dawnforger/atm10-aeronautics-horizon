@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/harvest_tray"
+    "model": "merrymaking:block/harvest_tray"
   }
 }

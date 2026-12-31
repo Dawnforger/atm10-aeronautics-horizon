@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/cheese_shelf"
+    "model": "herbsandharvest:block/cheese_shelf"
   }
 }

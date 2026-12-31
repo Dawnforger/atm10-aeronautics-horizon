@@ -1,7 +1,7 @@
 //! Horizon port of Create: Aeroworks (`aeroworks`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: `ARR_USE_JAR` (client assets wired via `[[jar]]` taking `assets/aeroworks`).
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` (100% standalone clean-room client assets).
 
 pub mod rules;
 mod game;
@@ -623,7 +623,7 @@ impl Aeroworks {
 
         match words.as_slice() {
             ["aeroworks", "version"] => Some(format!(
-                "Create: Aeroworks Horizon port v0.1.0-alpha.1 (mod_id={MOD_ID}, asset_policy=ARR_USE_JAR, blocks={}, modules={})",
+                "Create: Aeroworks Horizon port v0.1.0-alpha.1 (mod_id={MOD_ID}, asset_policy=CLEAN_ROOM_ORIGINAL, blocks={}, modules={})",
                 ALL_BLOCKS.len(),
                 ALL_MODULES.len()
             )),
@@ -1005,7 +1005,7 @@ mod tests {
 
         // Version & modules commands
         let ver_out = mod_inst.run_command(&mut host, &make_cmd(&["aeroworks", "version"], vec![])).unwrap();
-        assert!(ver_out.contains("ARR_USE_JAR"));
+        assert!(ver_out.contains("CLEAN_ROOM_ORIGINAL"));
         assert!(ver_out.contains("blocks=8"));
 
         let mods_out = mod_inst.run_command(&mut host, &make_cmd(&["aeroworks", "modules"], vec![])).unwrap();

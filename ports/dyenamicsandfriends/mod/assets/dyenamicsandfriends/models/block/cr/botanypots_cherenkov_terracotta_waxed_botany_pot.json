@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tcw_cherenkov",
+    "side": "dyenamicsandfriends:block/cr_bp_tc_cherenkov",
     "top": "dyenamicsandfriends:block/cr_bp_top_cherenkov",
-    "particle": "dyenamicsandfriends:block/cr_bp_tcw_cherenkov"
+    "particle": "dyenamicsandfriends:block/cr_bp_tc_cherenkov"
   },
   "elements": [
     {

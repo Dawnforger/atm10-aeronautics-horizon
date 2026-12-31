@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/heated_centrifuge"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/heated_centrifuge"}}

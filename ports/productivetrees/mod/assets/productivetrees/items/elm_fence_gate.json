@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/elm_fence_gate"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/elm_fence_gate"}}

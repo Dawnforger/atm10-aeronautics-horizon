@@ -2,7 +2,7 @@
   "port_id": "herbsandharvest",
   "pkg_id": "herbsandharvest",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 82,
   "tests_summary": "15/15 logic + 6/6 FakeHost SDK tests; 54/54 live headless steps passed (log_errors=[]); visual checks clean incl. unobstructed cheese_wheel (texture_warnings=[]); texture_audit ok=True arr=0",

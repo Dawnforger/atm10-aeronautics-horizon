@@ -1,65 +1,56 @@
 #!/usr/bin/env python3
-"""Generate clean-room data & asset overrides for Dyenamics and Friends.
+"""Generate 100% standalone clean-room assets & data for Dyenamics and Friends.
 
-Asset policy: ARR_USE_JAR
-- NEVER copies upstream textures, models, sounds, or lang files into mod/assets/ or .hmod.
+Asset policy: CLEAN_ROOM_ORIGINAL
+- Zero `[[jar]]` dependencies; NEVER opens, reads, traces, or copies any upstream ARR jar.
 - NEVER emits files under foreign compat namespaces (botanypots, luminax, etc.).
-- Top-level jar assets (elevatorid, productivebees, regions_unexplored, lang/en_us.json,
-  comforts/handcrafted item icons, create/handcrafted block textures) are layered via
-  [[jar]] in horizon-mod.toml with exact SHA-512.
-- Clean-room blockstates, models, MC 26.4.1 items/*.json, and deterministic procedural
-  16x16 RGBA PNGs cover:
-  1. All 4 compat_packs-only modules (botanypots, connectedglass, cookingforblockheads,
-     luminax) plus productivemetalworks (foundry_capacitor & textures in compat_packs/,
-     blockstate properties mismatching vanilla templates).
-  2. Top-level modules whose jar models inherit missing foreign parents/textures or
-     whose jar blockstate properties mismatch Horizon templates (comforts, create,
-     handcrafted).
-- Clean-room data/ emits:
-  - 451 active MC 26.4.1 self-contained recipes (green_dye + 450 compat_packs recipes
-    with zero foreign items, zero foreign outputs, zero #c: tags).
-  - 936 MC 26.4.1 block loot tables (pool-level singular survives_explosion condition).
-  - 17 minecraft block/item tags (all required: false).
+- Generates 100% clean-room 16x16 RGBA pixel-art PNGs (via `scaffold/cleanroom_art.py`),
+  blockstates, models, MC 26.4.1 items/*.json, and complete lang/en_us.json covering all
+  936 blocks and 18 standalone items across all 12 active compat modules.
+- Reuses textures smartly across matching variants (botanypots waxed/unwaxed, regions_unexplored
+  planks/stairs/slab, luminax bright/dim shapes, connectedglass block/pane) to keep the
+  combined atlas compact (612 block PNGs + 18 item PNGs).
+- Preserves clean-room self-contained recipes under mod/data/dyenamicsandfriends/recipe/
+  and regenerates 936 loot tables + 19 minecraft tags without touching any upstream jar.
 """
 from __future__ import annotations
 
 import json
 import shutil
-import struct
 import sys
-import zipfile
-import zlib
 from pathlib import Path
 
+from PIL import Image, ImageDraw
+
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
+import cleanroom_art as ca
 import content_converter as cc
 
-JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/dyenamicsandfriends-1.21.1-2.2.2.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 
-# Exact RGB values matching mod/src/rules.rs (DyenamicColor::color_rgb)
-COLOR_RGB: dict[str, int] = {
-    "peach": 0xBF9873,
-    "aquamarine": 0x2C7D7F,
-    "fluorescent": 0xEEE9B6,
-    "mint": 0x89E8B8,
-    "maroon": 0x910000,
-    "bubblegum": 0xF771C6,
-    "lavender": 0xDD99FF,
-    "persimmon": 0xD24119,
-    "cherenkov": 0x0198CF,
-    "amber": 0xD37319,
-    "honey": 0xFFB446,
-    "ultramarine": 0x5649FF,
-    "spring_green": 0xC3FF99,
-    "rose": 0xFF2865,
-    "navy": 0x1C2871,
-    "icy_blue": 0x9EEAFF,
-    "wine": 0x721E5B,
-    "conifer": 0xBADA55,
-}
-COLORS = list(COLOR_RGB.keys())
+# 18 Dyenamics colors sourced directly from scaffold/cleanroom_art.py COLOR_PALETTE.
+COLORS: list[str] = [
+    "peach",
+    "aquamarine",
+    "fluorescent",
+    "mint",
+    "maroon",
+    "bubblegum",
+    "lavender",
+    "persimmon",
+    "cherenkov",
+    "amber",
+    "honey",
+    "ultramarine",
+    "spring_green",
+    "rose",
+    "navy",
+    "icy_blue",
+    "wine",
+    "conifer",
+]
+COLOR_PALETTE: dict[str, tuple[int, int, int]] = {c: ca.COLOR_PALETTE[c] for c in COLORS}
 
 BOTANY_VARIANTS = [
     "terracotta_botany_pot",
@@ -121,30 +112,154 @@ def tag_payload(ids: list[str]) -> dict:
 
 
 # ---------------------------------------------------------------------------
-# Pure-Python deterministic RGBA PNG writer (clean-room procedural textures)
+# Clean-room 16x16 RGBA pixel-art generators (via scaffold/cleanroom_art.py)
 # ---------------------------------------------------------------------------
-
-def _png_chunk(ctype: bytes, data: bytes) -> bytes:
-    crc = zlib.crc32(ctype + data) & 0xFFFFFFFF
-    return struct.pack(">I", len(data)) + ctype + data + struct.pack(">I", crc)
-
 
 def write_rgba_png(path: Path, pixels: list[list[tuple[int, int, int, int]]]) -> None:
     h = len(pixels)
     w = len(pixels[0])
-    raw = bytearray()
-    for row in pixels:
-        raw.append(0)  # filter type 0 (None)
-        for r, g, b, a in row:
-            raw.extend((max(0, min(255, r)), max(0, min(255, g)), max(0, min(255, b)), max(0, min(255, a))))
-    ihdr = struct.pack(">IIBBBBB", w, h, 8, 6, 0, 0, 0)
-    data = b"\x89PNG\r\n\x1a\n" + _png_chunk(b"IHDR", ihdr) + _png_chunk(b"IDAT", zlib.compress(bytes(raw), 9)) + _png_chunk(b"IEND", b"")
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_bytes(data)
+    img = Image.new("RGBA", (w, h))
+    flat = [p for row in pixels for p in row]
+    img.putdata(flat)
+    ca.save_png(img, path)
 
 
-def rgb_tuple(hex_rgb: int) -> tuple[int, int, int]:
-    return ((hex_rgb >> 16) & 0xFF, (hex_rgb >> 8) & 0xFF, hex_rgb & 0xFF)
+def make_create_seat_top(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
+    """Tufted fabric cushion top for Create seats."""
+    img = ca._block_wool(seed, rgb)
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                px[x, y] = ca._tint(rgb, 0.72)
+            elif x in (1, 14) or y in (1, 14):
+                px[x, y] = ca._tint(rgb, 1.12)
+            elif (x, y) in ((4, 4), (11, 4), (4, 11), (11, 11)):
+                px[x, y] = ca._tint(rgb, 0.56)
+            elif x in (7, 8) or y in (7, 8):
+                px[x, y] = ca._tint(rgb, 0.88)
+    return img
+
+
+def make_create_seat_side(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
+    """Fabric cushion over warm wooden frame for Create seat sides."""
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    wood = (146, 108, 66)
+    for y in range(16):
+        for x in range(16):
+            n = (ca._noise(seed, x, y) - 0.5) * 0.10
+            if y < 6:
+                weave = 0.06 if ((x + y) % 2 == 0) else -0.05
+                mul = 0.96 + weave + n
+                if y == 5 or x in (0, 15):
+                    mul *= 0.78
+                px[x, y] = ca._tint(rgb, mul)
+            else:
+                grain = 0.06 if (y % 3 == 0) else -0.03
+                mul = 0.94 + grain + n
+                if y == 6 or y == 15 or x in (0, 15):
+                    mul *= 0.68
+                px[x, y] = ca._tint(wood, mul)
+    return img
+
+
+def make_create_sail(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
+    """Framed windmill sail canvas."""
+    img = ca._block_wool(seed, rgb)
+    px = img.load()
+    wood = (138, 102, 62)
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                px[x, y] = ca._tint(wood, 0.78)
+            elif x in (1, 14) or y in (1, 14):
+                px[x, y] = ca._tint(wood, 1.04)
+            elif x in (7, 8) or y in (7, 8):
+                px[x, y] = ca._tint(wood, 0.90)
+    return img
+
+
+def make_elevator(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
+    """Sleek bordered elevator pad with subtle crisp center diamond/chevron."""
+    img = ca._block_wool(seed, rgb)
+    px = img.load()
+    hi = ca._tint(rgb, 1.28, 22)
+    dk = ca._tint(rgb, 0.56)
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                px[x, y] = dk
+            elif x in (1, 14) or y in (1, 14):
+                px[x, y] = hi if (x == 1 or y == 1) else ca._tint(rgb, 0.78)
+            elif abs(x - 7.5) + abs(y - 7.5) in (3.0, 4.0):
+                px[x, y] = hi
+            elif (x, y) in ((7, 7), (8, 7), (7, 8), (8, 8)):
+                px[x, y] = dk
+    return img
+
+
+def make_hc_cushion(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
+    """Soft tufted pillow cushion with stitched border & button tufts."""
+    img = ca._block_wool(seed, rgb)
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            if x in (0, 15) or y in (0, 15):
+                px[x, y] = ca._tint(rgb, 0.68)
+            elif (x in (2, 13) and y % 2 == 0) or (y in (2, 13) and x % 2 == 0):
+                px[x, y] = ca._tint(rgb, 1.22, 16)
+            elif (x, y) in ((5, 5), (10, 5), (5, 10), (10, 10)):
+                px[x, y] = ca._tint(rgb, 0.60)
+    return img
+
+
+def make_hc_sheet_item(rgb: tuple[int, int, int]) -> Image.Image:
+    """Folded dyed cloth sheet item sprite."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    ol = ca._outline(rgb)
+    hi = ca._tint(rgb, 1.24, 16)
+    mid = ca._tint(rgb, 1.0)
+    sh = ca._tint(rgb, 0.74)
+    d.rectangle([2, 4, 13, 12], fill=ol)
+    d.rectangle([3, 5, 12, 11], fill=mid)
+    d.rectangle([3, 5, 12, 6], fill=hi)
+    d.rectangle([3, 9, 12, 9], fill=sh)
+    d.rectangle([3, 10, 12, 11], fill=ca._tint(rgb, 0.86))
+    return img
+
+
+def make_petrified_honey(rgb: tuple[int, int, int], seed: bytes) -> Image.Image:
+    """Hexagonal crystallized honeycomb stone block."""
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    ridge = ca._tint(rgb, 0.68)
+    hi = ca._tint(rgb, 1.24, 14)
+    for y in range(16):
+        for x in range(16):
+            row = y // 4
+            ox = 0 if row % 2 == 0 else 2
+            cx = (x + ox) % 4
+            cy = y % 4
+            n = (ca._noise(seed, x, y) - 0.5) * 0.12
+            if cy == 0 or cx == 0:
+                px[x, y] = ridge
+            elif cy == 1 and cx == 1:
+                px[x, y] = hi
+            else:
+                px[x, y] = ca._tint(rgb, 0.96 + n)
+    return img
+
+
+def bs_axis(model: str) -> dict:
+    return {
+        "variants": {
+            "axis=x": {"model": model, "x": 90, "y": 90},
+            "axis=y": {"model": model},
+            "axis=z": {"model": model, "x": 90},
+        }
+    }
 
 
 def shade(rgb: tuple[int, int, int], factor: float, alpha: int = 255) -> tuple[int, int, int, int]:
@@ -583,12 +698,14 @@ def build_all_block_ids() -> list[str]:
 
 def generate_clean_room_data() -> dict[str, int]:
     data_dir = MOD_DIR / "data"
-    if data_dir.exists():
-        shutil.rmtree(data_dir)
+    recipe_dir = data_dir / "dyenamicsandfriends" / "recipe"
+    existing_recipes = len(list(recipe_dir.glob("*.json"))) if recipe_dir.is_dir() else 0
 
     # 1. Clean-room blue + yellow -> 2x green dye shapeless recipe (26.4.1 format)
+    # Existing clean-room self-contained recipes under recipe_dir are preserved without
+    # ever opening any upstream jar.
     cc.write_json(
-        data_dir / "dyenamicsandfriends" / "recipe" / "green_dye.json",
+        recipe_dir / "green_dye.json",
         {
             "type": "minecraft:crafting_shapeless",
             "group": "green_dye",
@@ -596,32 +713,19 @@ def generate_clean_room_data() -> dict[str, int]:
             "result": {"id": "minecraft:green_dye", "count": 2},
         },
     )
+    recipe_count = max(1, len(list(recipe_dir.glob("*.json"))))
+    if existing_recipes == 0:
+        print("[WARN] No pre-existing self-contained recipes found; emitted green_dye.json only")
 
-    # 2. Clean-room self-contained recipes from compat_packs (zero foreign deps / #c: tags)
-    recipe_count = 1
-    with zipfile.ZipFile(JAR_PATH, "r") as zf:
-        for mod in ("botanypots", "connectedglass", "luminax", "regions_unexplored"):
-            prefix = f"compat_packs/{mod}/data/dyenamicsandfriends/recipe/"
-            for name in sorted(zf.namelist()):
-                if not name.startswith(prefix) or not name.endswith(".json"):
-                    continue
-                raw = json.loads(zf.read(name).decode("utf-8"))
-                conv = convert_self_only_recipe(raw)
-                if conv is None:
-                    continue
-                stem = Path(name).stem
-                cc.write_json(
-                    data_dir / "dyenamicsandfriends" / "recipe" / f"{mod}_{stem}.json",
-                    conv,
-                )
-                recipe_count += 1
-
-    # 3. Clean-room MC 26.4.1 self-drop loot tables for all 936 blocks
+    # 2. Clean-room MC 26.4.1 self-drop loot tables for all 936 blocks
+    loot_dir = data_dir / "dyenamicsandfriends" / "loot_table" / "blocks"
+    if loot_dir.exists():
+        shutil.rmtree(loot_dir)
     all_ids = build_all_block_ids()
     for full_id in all_ids:
         _, path = full_id.split(":", 1)
         cc.write_json(
-            data_dir / "dyenamicsandfriends" / "loot_table" / "blocks" / f"{path}.json",
+            loot_dir / f"{path}.json",
             {
                 "type": "minecraft:block",
                 "pools": [
@@ -731,11 +835,17 @@ def generate_clean_room_assets() -> dict[str, int]:
     mi_dir = df_root / "models" / "item"
     it_dir = df_root / "items"
     tx_dir = df_root / "textures" / "block"
+    itx_dir = df_root / "textures" / "item"
 
     tex_count = 0
+    item_tex_count = 0
     bs_count = 0
     model_count = 0
     item_def_count = 0
+    lang: dict[str, str] = {
+        "itemGroup.dyenamicsandfriends": "Dyenamics and Friends",
+        "itemGroup.dyenamicsandfriends.dyenamicsandfriends": "Dyenamics and Friends",
+    }
 
     def emit_tex(name: str, pixels: list[list[tuple[int, int, int, int]]]) -> str:
         nonlocal tex_count
@@ -743,9 +853,22 @@ def generate_clean_room_assets() -> dict[str, int]:
         tex_count += 1
         return f"dyenamicsandfriends:block/{name}"
 
+    def emit_img(name: str, img: Image.Image) -> str:
+        nonlocal tex_count
+        ca.save_png(img, tx_dir / f"{name}.png")
+        tex_count += 1
+        return f"dyenamicsandfriends:block/{name}"
+
+    def emit_item_img(name: str, img: Image.Image) -> str:
+        nonlocal item_tex_count
+        ca.save_png(img, itx_dir / f"{name}.png")
+        item_tex_count += 1
+        return f"dyenamicsandfriends:item/{name}"
+
     def emit_bs(block_path: str, payload: dict) -> None:
         nonlocal bs_count
         cc.write_json(bs_dir / f"{block_path}.json", payload)
+        lang[f"block.dyenamicsandfriends.{block_path}"] = ca.title_case_id(block_path)
         bs_count += 1
 
     def emit_mb(name: str, payload: dict) -> str:
@@ -760,30 +883,28 @@ def generate_clean_room_assets() -> dict[str, int]:
         model_count += 1
         return f"dyenamicsandfriends:item/{name}"
 
-    def emit_item(item_path: str, model_ref: str) -> None:
+    def emit_item(item_path: str, model_ref: str, *, is_standalone_item: bool = False) -> None:
         nonlocal item_def_count
         cc.write_json(it_dir / f"{item_path}.json", item_def(model_ref))
+        if is_standalone_item:
+            lang[f"item.dyenamicsandfriends.{item_path}"] = ca.title_case_id(item_path)
         item_def_count += 1
 
     for c in COLORS:
-        rgb = rgb_tuple(COLOR_RGB[c])
+        rgb = COLOR_PALETTE[c]
 
-        # --- 1. Botany Pots (162 blocks; compat_packs-only) ---
+        # --- 1. Botany Pots (162 blocks; waxed shares base side texture -> 90 PNGs total) ---
         pot_top_norm = emit_tex(f"cr_bp_top_{c}", make_pot_top(rgb, False))
         pot_top_hop = emit_tex(f"cr_bp_top_hopper_{c}", make_pot_top(rgb, True))
         side_cache = {
-            ("terracotta", False): emit_tex(f"cr_bp_tc_{c}", make_pot_side(rgb, "terracotta", False)),
-            ("terracotta", True): emit_tex(f"cr_bp_tcw_{c}", make_pot_side(rgb, "terracotta", True)),
-            ("concrete", False): emit_tex(f"cr_bp_cc_{c}", make_pot_side(rgb, "concrete", False)),
-            ("concrete", True): emit_tex(f"cr_bp_ccw_{c}", make_pot_side(rgb, "concrete", True)),
-            ("glazed_terracotta", False): emit_tex(f"cr_bp_gt_{c}", make_pot_side(rgb, "glazed", False)),
-            ("glazed_terracotta", True): emit_tex(f"cr_bp_gtw_{c}", make_pot_side(rgb, "glazed", True)),
+            "terracotta": emit_tex(f"cr_bp_tc_{c}", make_pot_side(rgb, "terracotta", False)),
+            "concrete": emit_tex(f"cr_bp_cc_{c}", make_pot_side(rgb, "concrete", False)),
+            "glazed_terracotta": emit_tex(f"cr_bp_gt_{c}", make_pot_side(rgb, "glazed", False)),
         }
         for v in BOTANY_VARIANTS:
             base = "glazed_terracotta" if v.startswith("glazed_terracotta") else ("concrete" if v.startswith("concrete") else "terracotta")
-            waxed = "_waxed_" in v
             hopper = "_hopper_" in v
-            stex = side_cache[(base, waxed)]
+            stex = side_cache[base]
             ttex = pot_top_hop if hopper else pot_top_norm
             bpath = f"botanypots_{c}_{v}"
             mref = emit_mb(
@@ -821,7 +942,7 @@ def generate_clean_room_assets() -> dict[str, int]:
             emit_bs(bpath, bs_simple(mref))
             emit_item(bpath, mref)
 
-        # --- 2. Comforts (36 blocks; clean-room pad block model + [[jar]] item icons) ---
+        # --- 2. Comforts (36 blocks; 100% clean-room pad model & item def) ---
         wool_tex = emit_tex(f"cr_wool_{c}", make_wool_pad(rgb))
         for kind, h in (("hammock", 2), ("sleeping_bag", 2)):
             bpath = f"comforts_{c}_{kind}"
@@ -846,10 +967,9 @@ def generate_clean_room_assets() -> dict[str, int]:
                 },
             )
             emit_bs(bpath, bs_simple(mref))
-            # Item icon exists in top-level [[jar]] assets/dyenamicsandfriends/models/item/
-            emit_item(bpath, f"dyenamicsandfriends:item/{bpath}")
+            emit_item(bpath, mref)
 
-        # --- 3. Connected Glass (126 blocks; compat_packs-only, exact upstream IDs) ---
+        # --- 3. Connected Glass (126 blocks; 72 PNGs) ---
         cg_tex = {
             "borderless_glass": emit_tex(f"cr_cg_borderless_{c}", make_glass(rgb, "borderless")),
             "clear_glass": emit_tex(f"cr_cg_clear_{c}", make_glass(rgb, "clear")),
@@ -875,7 +995,7 @@ def generate_clean_room_assets() -> dict[str, int]:
                 im_ref = emit_mi(bpath, {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
                 emit_item(bpath, im_ref)
 
-        # --- 4. Cooking for Blockheads (144 blocks; compat_packs-only) ---
+        # --- 4. Cooking for Blockheads (144 blocks; 162 PNGs) ---
         cfb_top = emit_tex(f"cr_cfb_top_{c}", make_cfb_texture(rgb, "connector"))
         for v in CFB_VARIANTS:
             ftex = emit_tex(f"cr_cfb_{v}_{c}", make_cfb_texture(rgb, v))
@@ -893,16 +1013,16 @@ def generate_clean_room_assets() -> dict[str, int]:
             emit_bs(bpath, bs_simple(mref))
             emit_item(bpath, mref)
 
-        # --- 5. Create (36 blocks; clean-room models using top-level [[jar]] textures) ---
+        # --- 5. Create (36 blocks; 100% clean-room seat & sail textures -> 54 PNGs) ---
+        seat_top_tex = emit_img(f"cr_create_seat_top_{c}", make_create_seat_top(rgb, ca._hash_bytes(f"df:seat_top:{c}")))
+        seat_side_tex = emit_img(f"cr_create_seat_side_{c}", make_create_seat_side(rgb, ca._hash_bytes(f"df:seat_side:{c}")))
+        sail_tex = emit_img(f"cr_create_sail_{c}", make_create_sail(rgb, ca._hash_bytes(f"df:sail:{c}")))
+
         seat_path = f"create_{c}_seat"
         seat_m = emit_mb(
             seat_path,
             {
-                "textures": {
-                    "top": f"dyenamicsandfriends:block/create/seat/top_{c}",
-                    "side": f"dyenamicsandfriends:block/create/seat/side_{c}",
-                    "particle": f"dyenamicsandfriends:block/create/seat/top_{c}",
-                },
+                "textures": {"top": seat_top_tex, "side": seat_side_tex, "particle": seat_top_tex},
                 "elements": [
                     {
                         "from": [0, 0, 0],
@@ -925,26 +1045,25 @@ def generate_clean_room_assets() -> dict[str, int]:
         sail_path = f"create_{c}_sail"
         sail_m = emit_mb(
             sail_path,
-            {
-                "parent": "minecraft:block/cube_all",
-                "textures": {"all": f"dyenamicsandfriends:block/create/sail/canvas_{c}"},
-            },
+            {"parent": "minecraft:block/cube_all", "textures": {"all": sail_tex}},
         )
         emit_bs(sail_path, bs_simple(sail_m))
         emit_item(sail_path, sail_m)
 
-        # --- 6. ElevatorID (18 blocks; fully self-contained in top-level [[jar]]) ---
-        emit_item(f"elevatorid_{c}_elevator", f"dyenamicsandfriends:item/elevatorid_{c}_elevator")
+        # --- 6. ElevatorID (18 blocks; 100% clean-room elevator pad -> 18 PNGs) ---
+        elev_tex = emit_img(f"cr_elevator_{c}", make_elevator(rgb, ca._hash_bytes(f"df:elevator:{c}")))
+        elev_path = f"elevatorid_{c}_elevator"
+        elev_m = emit_mb(elev_path, {"parent": "minecraft:block/cube_all", "textures": {"all": elev_tex}})
+        emit_bs(elev_path, bs_simple(elev_m))
+        emit_item(elev_path, elev_m)
 
-        # --- 7. Handcrafted (18 blocks + 18 items; clean-room cushion model using [[jar]] texture) ---
+        # --- 7. Handcrafted (18 blocks + 18 items; 18 block PNGs + 18 item PNGs) ---
+        cush_tex = emit_img(f"cr_hc_cushion_{c}", make_hc_cushion(rgb, ca._hash_bytes(f"df:cushion:{c}")))
         cush_path = f"handcrafted_{c}_cushion"
         cush_m = emit_mb(
             cush_path,
             {
-                "textures": {
-                    "all": f"dyenamicsandfriends:block/handcrafted/cushion/{c}_cushion",
-                    "particle": f"dyenamicsandfriends:block/handcrafted/cushion/{c}_cushion",
-                },
+                "textures": {"all": cush_tex, "particle": cush_tex},
                 "elements": [
                     {
                         "from": [1, 0, 1],
@@ -962,10 +1081,14 @@ def generate_clean_room_assets() -> dict[str, int]:
             },
         )
         emit_bs(cush_path, bs_simple(cush_m))
-        emit_item(cush_path, f"dyenamicsandfriends:item/{cush_path}")
-        emit_item(f"handcrafted_{c}_sheet", f"dyenamicsandfriends:item/handcrafted_{c}_sheet")
+        emit_item(cush_path, cush_m)
 
-        # --- 8. Luminax (216 blocks; compat_packs-only, exact template-matching blockstates) ---
+        sheet_path = f"handcrafted_{c}_sheet"
+        sheet_tex = emit_item_img(sheet_path, make_hc_sheet_item(rgb))
+        sheet_im = emit_mi(sheet_path, {"parent": "minecraft:item/generated", "textures": {"layer0": sheet_tex}})
+        emit_item(sheet_path, sheet_im, is_standalone_item=True)
+
+        # --- 8. Luminax (216 blocks; 36 PNGs) ---
         for bright, prefix in ((True, f"luminax_{c}"), (False, f"luminax_dim_{c}")):
             tex = emit_tex(f"cr_lum_{'b' if bright else 'd'}_{c}", make_luminax(rgb, bright))
             t_all = {"all": tex}
@@ -973,25 +1096,21 @@ def generate_clean_room_assets() -> dict[str, int]:
             t_wall = {"wall": tex}
             t_tex = {"texture": tex}
 
-            # block
             b_m = emit_mb(f"{prefix}_luminax_block", {"parent": "minecraft:block/cube_all", "textures": t_all})
             emit_bs(f"{prefix}_luminax_block", bs_simple(b_m))
             emit_item(f"{prefix}_luminax_block", b_m)
 
-            # stairs
             st_s = emit_mb(f"{prefix}_luminax_stairs", {"parent": "minecraft:block/stairs", "textures": t_bst})
             st_i = emit_mb(f"{prefix}_luminax_stairs_inner", {"parent": "minecraft:block/inner_stairs", "textures": t_bst})
             st_o = emit_mb(f"{prefix}_luminax_stairs_outer", {"parent": "minecraft:block/outer_stairs", "textures": t_bst})
             emit_bs(f"{prefix}_luminax_stairs", bs_stairs(st_s, st_i, st_o))
             emit_item(f"{prefix}_luminax_stairs", st_s)
 
-            # slab
             sl_b = emit_mb(f"{prefix}_luminax_slab", {"parent": "minecraft:block/slab", "textures": t_bst})
             sl_t = emit_mb(f"{prefix}_luminax_slab_top", {"parent": "minecraft:block/slab_top", "textures": t_bst})
             emit_bs(f"{prefix}_luminax_slab", bs_slab(sl_b, sl_t, b_m))
             emit_item(f"{prefix}_luminax_slab", sl_b)
 
-            # wall
             w_p = emit_mb(f"{prefix}_luminax_wall_post", {"parent": "minecraft:block/template_wall_post", "textures": t_wall})
             w_s = emit_mb(f"{prefix}_luminax_wall_side", {"parent": "minecraft:block/template_wall_side", "textures": t_wall})
             w_st = emit_mb(f"{prefix}_luminax_wall_side_tall", {"parent": "minecraft:block/template_wall_side_tall", "textures": t_wall})
@@ -999,23 +1118,25 @@ def generate_clean_room_assets() -> dict[str, int]:
             emit_bs(f"{prefix}_luminax_wall", bs_wall(w_p, w_s, w_st))
             emit_item(f"{prefix}_luminax_wall", w_inv)
 
-            # pressure_plate
             pp_u = emit_mb(f"{prefix}_luminax_pressure_plate", {"parent": "minecraft:block/pressure_plate_up", "textures": t_tex})
             pp_d = emit_mb(f"{prefix}_luminax_pressure_plate_down", {"parent": "minecraft:block/pressure_plate_down", "textures": t_tex})
             emit_bs(f"{prefix}_luminax_pressure_plate", bs_pressure_plate(pp_u, pp_d))
             emit_item(f"{prefix}_luminax_pressure_plate", pp_u)
 
-            # button
             bt_u = emit_mb(f"{prefix}_luminax_button", {"parent": "minecraft:block/button", "textures": t_tex})
             bt_p = emit_mb(f"{prefix}_luminax_button_pressed", {"parent": "minecraft:block/button_pressed", "textures": t_tex})
             bt_inv = emit_mb(f"{prefix}_luminax_button_inventory", {"parent": "minecraft:block/button_inventory", "textures": t_tex})
             emit_bs(f"{prefix}_luminax_button", bs_button(bt_u, bt_p))
             emit_item(f"{prefix}_luminax_button", bt_inv)
 
-        # --- 9. Productive Bees (18 blocks; fully self-contained in top-level [[jar]]) ---
-        emit_item(f"productivebees_{c}_petrified_honey", f"dyenamicsandfriends:item/productivebees_{c}_petrified_honey")
+        # --- 9. Productive Bees (18 blocks; template=bone_block needs axis=x/y/z -> 18 PNGs) ---
+        pb_tex = emit_img(f"cr_pb_petrified_honey_{c}", make_petrified_honey(rgb, ca._hash_bytes(f"df:pb_honey:{c}")))
+        pb_path = f"productivebees_{c}_petrified_honey"
+        pb_m = emit_mb(pb_path, {"parent": "minecraft:block/cube_all", "textures": {"all": pb_tex}})
+        emit_bs(pb_path, bs_axis(pb_m))
+        emit_item(pb_path, pb_m)
 
-        # --- 10. Productive Metalworks (108 blocks; textures in compat_packs/, matching template) ---
+        # --- 10. Productive Metalworks (108 blocks; 108 PNGs) ---
         for v in PMW_VARIANTS:
             tex = emit_tex(f"cr_pmw_{v}_{c}", make_pmw_texture(rgb, v))
             bpath = f"productivemetalworks_{c}_{v}"
@@ -1023,47 +1144,49 @@ def generate_clean_room_assets() -> dict[str, int]:
             emit_bs(bpath, bs_simple(mref))
             emit_item(bpath, mref)
 
-        # --- 11. Regions Unexplored (54 blocks; fully self-contained in top-level [[jar]]) ---
-        for suffix in ("painted_planks", "painted_stairs", "painted_slab"):
-            emit_item(
-                f"regions_unexplored_{c}_{suffix}",
-                f"dyenamicsandfriends:item/regions_unexplored_{c}_{suffix}",
-            )
+        # --- 11. Regions Unexplored (54 blocks; shared painted planks texture -> 18 PNGs) ---
+        ru_tex = emit_img(
+            f"cr_ru_planks_{c}",
+            ca.make_texture("dyenamicsandfriends", f"{c}_painted_planks", is_block=True, category="planks", color=rgb),
+        )
+        ru_bst = {"bottom": ru_tex, "top": ru_tex, "side": ru_tex}
+        pl_path = f"regions_unexplored_{c}_painted_planks"
+        pl_m = emit_mb(pl_path, {"parent": "minecraft:block/cube_all", "textures": {"all": ru_tex}})
+        emit_bs(pl_path, bs_simple(pl_m))
+        emit_item(pl_path, pl_m)
 
-    # Clean-room blocks.json atlas listing comforts entity dirs + top-level nested block subdirs
-    cc.write_json(
-        assets_dir / "minecraft" / "atlases" / "blocks.json",
-        {
-            "sources": [
-                {"type": "directory", "source": "entity/comforts/hammock", "prefix": "entity/comforts/hammock/"},
-                {"type": "directory", "source": "entity/comforts/sleeping_bag", "prefix": "entity/comforts/sleeping_bag/"},
-                {"type": "directory", "source": "block/create", "prefix": "block/create/"},
-                {"type": "directory", "source": "block/elevatorid", "prefix": "block/elevatorid/"},
-                {"type": "directory", "source": "block/handcrafted", "prefix": "block/handcrafted/"},
-                {"type": "directory", "source": "block/productivebees", "prefix": "block/productivebees/"},
-                {"type": "directory", "source": "block/regions_unexplored", "prefix": "block/regions_unexplored/"},
-            ]
-        },
-    )
+        st_path = f"regions_unexplored_{c}_painted_stairs"
+        ru_st_s = emit_mb(st_path, {"parent": "minecraft:block/stairs", "textures": ru_bst})
+        ru_st_i = emit_mb(f"{st_path}_inner", {"parent": "minecraft:block/inner_stairs", "textures": ru_bst})
+        ru_st_o = emit_mb(f"{st_path}_outer", {"parent": "minecraft:block/outer_stairs", "textures": ru_bst})
+        emit_bs(st_path, bs_stairs(ru_st_s, ru_st_i, ru_st_o))
+        emit_item(st_path, ru_st_s)
+
+        sl_path = f"regions_unexplored_{c}_painted_slab"
+        ru_sl_b = emit_mb(sl_path, {"parent": "minecraft:block/slab", "textures": ru_bst})
+        ru_sl_t = emit_mb(f"{sl_path}_top", {"parent": "minecraft:block/slab_top", "textures": ru_bst})
+        emit_bs(sl_path, bs_slab(ru_sl_b, ru_sl_t, pl_m))
+        emit_item(sl_path, ru_sl_b)
+
+    # Complete clean-room lang/en_us.json (936 blocks + 18 standalone items + tab title).
+    cc.write_json(df_root / "lang" / "en_us.json", lang)
 
     return {
-        "textures": tex_count,
+        "block_pngs": tex_count,
+        "item_pngs": item_tex_count,
         "blockstates": bs_count,
         "models": model_count,
         "items": item_def_count,
+        "lang_keys": len(lang),
     }
 
 
 def main() -> None:
     data_counts = generate_clean_room_data()
     asset_counts = generate_clean_room_assets()
-    print(f"[ARR clean-room] data:   {data_counts}")
-    print(f"[ARR clean-room] assets: {asset_counts}")
-    print(
-        f"[ARR policy] Zero files extracted byte-identically from {JAR_PATH.name}. "
-        "Top-level jar assets (elevatorid, productivebees, regions_unexplored, lang/en_us.json, "
-        "comforts/handcrafted icons, create/handcrafted block textures) layer via [[jar]]."
-    )
+    print(f"[CLEAN_ROOM_ORIGINAL] data:   {data_counts}")
+    print(f"[CLEAN_ROOM_ORIGINAL] assets: {asset_counts}")
+    print("[CLEAN_ROOM_ORIGINAL] Zero [[jar]] deps; zero upstream jar reads or copies.")
 
 
 if __name__ == "__main__":

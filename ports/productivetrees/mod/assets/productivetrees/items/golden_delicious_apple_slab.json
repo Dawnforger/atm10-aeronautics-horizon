@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/golden_delicious_apple_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/golden_delicious_apple_slab"}}

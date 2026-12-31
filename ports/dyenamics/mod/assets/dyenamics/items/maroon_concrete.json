@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/maroon_concrete"
+    "model": "dyenamics:block/maroon_concrete"
   }
 }

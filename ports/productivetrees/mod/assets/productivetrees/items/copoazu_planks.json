@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/copoazu_planks"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/copoazu_planks"}}

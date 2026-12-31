@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/spring_green_concrete"
+    "model": "dyenamics:block/spring_green_concrete"
   }
 }

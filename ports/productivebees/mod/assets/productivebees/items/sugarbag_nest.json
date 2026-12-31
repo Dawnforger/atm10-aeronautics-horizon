@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/sugarbag_nest"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/sugarbag_nest"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/red_banana"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/red_banana"}}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/mangrove_picket_fence"
+    "model": "merrymaking:block/mangrove_picket_fence"
   }
 }

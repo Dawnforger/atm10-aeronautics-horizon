@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/quartz_platter"
+    "model": "merrymaking:block/quartz_platter"
   }
 }

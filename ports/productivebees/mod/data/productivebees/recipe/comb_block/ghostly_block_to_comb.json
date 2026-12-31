@@ -1,10 +1,1 @@
-{
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "productivebees:comb_ghostly"
-  ],
-  "result": {
-    "id": "productivebees:honeycomb_ghostly",
-    "count": 4
-  }
-}
+{"type":"minecraft:crafting_shapeless","ingredients":["productivebees:comb_ghostly"],"result":{"id":"productivebees:honeycomb_ghostly","count":4}}

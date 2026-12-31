@@ -2,7 +2,7 @@
   "port_id": "ars_technica",
   "pkg_id": "ars_technica",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "status": "approved",
   "declared_blocks": 3,
   "parity_pct": 58,

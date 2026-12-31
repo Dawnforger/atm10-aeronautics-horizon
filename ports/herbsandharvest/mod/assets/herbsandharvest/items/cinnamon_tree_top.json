@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/cinnamon_tree_top"
+    "model": "herbsandharvest:block/cinnamon_tree_top"
   }
 }

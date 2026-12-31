@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/wine_wool"
+    "model": "dyenamics:block/wine_wool"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cube_all",
   "textures": {
-    "all": "dyenamicsandfriends:block/create/sail/canvas_rose"
+    "all": "dyenamicsandfriends:block/cr_create_sail_rose"
   }
 }

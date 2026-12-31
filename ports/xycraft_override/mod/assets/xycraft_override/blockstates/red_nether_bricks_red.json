@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "xycraft_override:block/red_nether_bricks_red"
+    }
+  }
+}

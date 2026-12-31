@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/cave_dweller_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/cave_dweller_button_inventory"}}

@@ -4,7 +4,7 @@
 //! - Pure domain rules & recipe tables in `rules.rs` / `recipes.rs` (zero Horizon types).
 //! - Real Horizon block entities & ticking parts for Foundry Controller, Foundry Tank,
 //!   Foundry Capacitor, Foundry Tap, Casting Table, and Casting Basin.
-//! - Fluid model registration referencing the player's local jar passive visual layer (`[[jar]]`).
+//! - Fluid model registration using 100% standalone clean-room assets bundled in `.hmod`.
 //! - `/pmw` commands for inspection, unit conversion, alloy lookup, and cooling calculations.
 
 pub mod rules;

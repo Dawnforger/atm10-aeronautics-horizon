@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/birch_picket_fence_gate"
+    "model": "merrymaking:block/birch_picket_fence_gate"
   }
 }

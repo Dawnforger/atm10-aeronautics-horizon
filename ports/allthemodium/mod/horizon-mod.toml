@@ -11,10 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "allthemodium"
-version = "3.2.1"
-sha512 = "836967c2e535a27d35bd4db035d5006b122823a70caafe4a5cc1fc87b4b4e1082a30f6dc0794aac2f8be328358f2aa7a66837b15f5fc2acd40de62732f7a4a88"
-url = "https://mediafilez.forgecdn.net/files/9143/638/allthemodium-3.2.1_mc_1.21.1.jar"
-take = ["assets/allthemodium"]

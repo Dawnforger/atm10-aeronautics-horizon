@@ -14,10 +14,3 @@ ported_from = { id = "allthetweaks", version = "2.12.1", license = "All Rights R
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "allthetweaks"
-version = "2.12.1"
-sha512 = "0281a730712c191fe02078b0b2b27c9f38483b3d4c04be1c7b2210a3dbe4c1260d8a978747bdebce3035cdfb6270cce7998890ca699cf11ff36fd260d5bf0c55"
-url = "https://mediafilez.forgecdn.net/files/9047/119/allthetweaks-1.21.1-2.12.1.jar"
-take = ["assets/allthetweaks/blockstates", "assets/allthetweaks/models", "assets/allthetweaks/textures/block", "assets/allthetweaks/textures/item", "assets/allthetweaks/lang"]

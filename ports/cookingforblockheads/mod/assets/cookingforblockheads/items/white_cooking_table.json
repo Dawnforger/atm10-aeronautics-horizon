@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/white_cooking_table"
+    "model": "cookingforblockheads:block/white_cooking_table"
   }
 }

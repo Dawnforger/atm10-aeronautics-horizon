@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/yellow_connector"
+    "model": "cookingforblockheads:block/yellow_connector"
   }
 }

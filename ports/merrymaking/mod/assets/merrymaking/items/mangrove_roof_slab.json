@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/mangrove_roof_slab"
+    "model": "merrymaking:block/mangrove_roof_slab"
   }
 }

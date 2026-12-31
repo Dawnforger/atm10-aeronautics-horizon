@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/whitebeam_fence"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/whitebeam_fence_inventory"}}

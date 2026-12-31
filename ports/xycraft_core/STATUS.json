@@ -2,7 +2,7 @@
   "port_id": "xycraft_core",
   "pkg_id": "xycraft_core",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 58,
   "tests_summary": "11/11 logic tests + 11/11 FakeHost SDK tests + cargo-horizon-mod build/check passed (portable, 0 warnings); texture_audit tex=100% ok=True; 0 declared blocks, 2 items (errored, errored_bucket) + 1 fluid",

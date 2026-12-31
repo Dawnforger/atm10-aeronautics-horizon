@@ -1,15 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PPP",
-    "PHP",
-    "PPP"
-  ],
-  "key": {
-    "P": "minecraft:birch_planks",
-    "H": "minecraft:honeycomb"
-  },
-  "result": {
-    "id": "productivebees:expansion_box_birch"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["PPP","PHP","PPP"],"key":{"P":"minecraft:birch_planks","H":"minecraft:honeycomb"},"result":{"id":"productivebees:expansion_box_birch"}}

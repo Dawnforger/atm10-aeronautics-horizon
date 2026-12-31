@@ -2,7 +2,7 @@
   "port_id": "ftbultimine",
   "pkg_id": "ftbultimine",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 93,
   "tests_summary": "logic: 16/16 passed; FakeHost SDK: 8/8 passed (0 warnings); content: 8 clean-room tags (0 assets copied, mod_asset_file_count=0); texture_audit: 100% ok=True arr=0; cargo-horizon-mod build: PASS (portable native-1, 45073 bytes, 15 entries); check reports CurseForge-only jar not found by SHA-512 on Modrinth (local jar SHA-512 matches), headless 22/22 passed",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/bamboo_mantel"
+    "model": "merrymaking:block/bamboo_mantel"
   }
 }

@@ -2,7 +2,7 @@
   "port_id": "stevescarts",
   "pkg_id": "stevescarts",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 42,
   "tests_summary": "12/12 logic + 5/5 FakeHost SDK tests; 56/56 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[]); tex=100% ok=True arr=0",

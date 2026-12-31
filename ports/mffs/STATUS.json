@@ -2,7 +2,7 @@
   "port_id": "mffs",
   "pkg_id": "mffs",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 68,
   "tests_summary": "12/12 logic + 2/2 FakeHost SDK tests; 45/45 live headless steps passed (log_errors=[]); visual check 6/6 clean (texture_warnings=[]); tex=100% ok=True ldr=0 mtex=0 arr=0; NOTICE bundled",

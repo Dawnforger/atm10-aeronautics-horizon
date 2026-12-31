@@ -2,7 +2,7 @@
   "port_id": "sophisticatedbackpacks",
   "pkg_id": "sophisticatedbackpacks",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 76,
   "tests_summary": "13/13 logic + 7/7 FakeHost SDK tests; 39/39 live headless steps passed (log_errors=[]); visual check 6/6 clean (texture_warnings=[]); tex=100% ok=True arr=0",

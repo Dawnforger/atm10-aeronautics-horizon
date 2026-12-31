@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/water_wonder_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/water_wonder_door_bottom_left"}}

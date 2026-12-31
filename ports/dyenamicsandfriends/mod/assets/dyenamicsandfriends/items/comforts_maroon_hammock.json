@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamicsandfriends:item/comforts_maroon_hammock"
+    "model": "dyenamicsandfriends:block/cr/comforts_maroon_hammock"
   }
 }

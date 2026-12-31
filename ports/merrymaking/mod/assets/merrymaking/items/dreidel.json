@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/dreidel"
+    "model": "merrymaking:block/dreidel"
   }
 }

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/olive_trapdoor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/olive_trapdoor_bottom"}}

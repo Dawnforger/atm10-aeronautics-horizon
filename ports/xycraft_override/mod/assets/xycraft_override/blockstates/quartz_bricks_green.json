@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "xycraft_override:block/quartz_bricks_green"
+    }
+  }
+}

@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tcw_persimmon",
+    "side": "dyenamicsandfriends:block/cr_bp_tc_persimmon",
     "top": "dyenamicsandfriends:block/cr_bp_top_persimmon",
-    "particle": "dyenamicsandfriends:block/cr_bp_tcw_persimmon"
+    "particle": "dyenamicsandfriends:block/cr_bp_tc_persimmon"
   },
   "elements": [
     {

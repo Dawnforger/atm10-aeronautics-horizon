@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/pitcher"
+    "model": "herbsandharvest:block/pitcher"
   }
 }

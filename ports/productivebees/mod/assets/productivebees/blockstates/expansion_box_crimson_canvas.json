@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "productivebees:block/tinted_expansion_box/crimson/small"
-    }
-  }
-}
+{"variants":{"":{"model":"productivebees:block/expansion_box_crimson_canvas"}}}

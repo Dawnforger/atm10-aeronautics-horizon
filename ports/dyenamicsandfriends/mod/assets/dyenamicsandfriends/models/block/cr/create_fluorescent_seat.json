@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/create/seat/top_fluorescent",
-    "side": "dyenamicsandfriends:block/create/seat/side_fluorescent",
-    "particle": "dyenamicsandfriends:block/create/seat/top_fluorescent"
+    "top": "dyenamicsandfriends:block/cr_create_seat_top_fluorescent",
+    "side": "dyenamicsandfriends:block/cr_create_seat_side_fluorescent",
+    "particle": "dyenamicsandfriends:block/cr_create_seat_top_fluorescent"
   },
   "elements": [
     {

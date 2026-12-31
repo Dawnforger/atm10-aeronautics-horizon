@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/conifer_terracotta"
+    "model": "dyenamics:block/conifer_terracotta"
   }
 }

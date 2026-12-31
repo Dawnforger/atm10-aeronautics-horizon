@@ -1,7 +1,7 @@
 {
   "port_id": "starbunclemania",
   "pkg_id": "starbunclemania",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "starbunclemania"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 64,
+  "mod_asset_file_count": 159,
   "blocks": {
     "total": 9,
     "blockstates_present": 9,
@@ -52,7 +52,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/starbunclemania/lang/en_us.json",
       "mod:assets/starbunclemania/lang/en_us.json"
     ],
     "creative_tabs_total": 0,

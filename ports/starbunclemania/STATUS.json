@@ -2,7 +2,7 @@
   "port_id": "starbunclemania",
   "pkg_id": "starbunclemania",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "status": "approved",
   "parity_pct": 58,
   "tests_summary": "14/14 logic tests pass; 6/6 FakeHost SDK tests pass; texture_audit tex=100% ok=True blk=9/9 itm=32/32 furn=0 fb=0 ldr=0(up:1) mtex=0 arr=0; merged jar+hmod VFS MERGED_VFS_BAD=[]; portable native .so + 64,514 B .hmod (133 entries, NOTICE bundled, 0 foreign namespaces, 0 ARR leaks); horizon-mod check <hmod> reports CurseForge-only unpinned [[jar]] not indexed on Modrinth (jar staged locally in ~/.local/share/horizon/jars/)",

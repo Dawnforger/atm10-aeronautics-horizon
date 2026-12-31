@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/western_hemlock_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/western_hemlock_door_bottom_left"}}

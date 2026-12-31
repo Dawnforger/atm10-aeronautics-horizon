@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/conifer_concrete_powder"
+    "model": "dyenamics:block/conifer_concrete_powder"
   }
 }

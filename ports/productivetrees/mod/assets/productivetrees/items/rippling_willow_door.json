@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/rippling_willow_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/rippling_willow_door_bottom_left"}}

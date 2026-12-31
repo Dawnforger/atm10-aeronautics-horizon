@@ -1,11 +1,6 @@
 {
   "sources": [
     {
-      "type": "minecraft:directory",
-      "source": "tasks",
-      "prefix": "tasks/"
-    },
-    {
       "type": "minecraft:single",
       "resource": "ftbquests:block/barrier"
     },

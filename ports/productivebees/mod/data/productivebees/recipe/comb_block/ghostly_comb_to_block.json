@@ -1,13 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "CC",
-    "CC"
-  ],
-  "key": {
-    "C": "productivebees:honeycomb_ghostly"
-  },
-  "result": {
-    "id": "productivebees:comb_ghostly"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["CC","CC"],"key":{"C":"productivebees:honeycomb_ghostly"},"result":{"id":"productivebees:comb_ghostly"}}

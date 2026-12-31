@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/cobblestone_garland_multi_wall"
+    "model": "merrymaking:block/cobblestone_garland_multi_wall"
   }
 }

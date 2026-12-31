@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/sweet_potato_pie"
+    "model": "merrymaking:block/sweet_potato_pie"
   }
 }

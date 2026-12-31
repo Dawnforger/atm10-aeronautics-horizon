@@ -2,7 +2,7 @@
   "port_id": "mob_grinding_utils",
   "pkg_id": "mob_grinding_utils",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 80,
   "tests_summary": "9/9 logic + 5/5 FakeHost SDK + texture_audit 100% ok=True arr=0 + wave_verify 45/45 (7.92s, 0 log_errors) + visual PASS 20/20; cargo-horizon-mod build+check passed (jar SHA-512 verified)",

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/sparkle_cherry_trapdoor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/sparkle_cherry_trapdoor_bottom"}}

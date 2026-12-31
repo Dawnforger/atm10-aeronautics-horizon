@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "everythingcopper"
-version = "1.21.1-2.4.5"
-sha512 = "1ee693866bfd4e059340ff6d609b23bc8e28bd0054c4a980a46d1e7beb90ff361d1201647c1482d2d45be150ba37fbea8861c8d307f3b63b5996ac4804fa201e"
-take = ["assets/everythingcopper"]

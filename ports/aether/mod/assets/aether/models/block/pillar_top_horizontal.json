@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aether:block/pillar_top_horizontal_top",
+    "side": "aether:block/pillar_top_horizontal"
+  }
+}

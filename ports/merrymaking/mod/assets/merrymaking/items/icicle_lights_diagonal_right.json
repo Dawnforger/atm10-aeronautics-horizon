@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/icicle_lights_diagonal_right"
+    "model": "merrymaking:block/icicle_lights_diagonal_right"
   }
 }

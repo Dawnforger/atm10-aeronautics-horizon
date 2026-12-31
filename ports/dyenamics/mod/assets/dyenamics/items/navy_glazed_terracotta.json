@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/navy_glazed_terracotta"
+    "model": "dyenamics:block/navy_glazed_terracotta"
   }
 }

@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "treetap"
-version = "1.21.1-0.4.6"
-sha512 = "1cbe5140866c676317c2aa2604878ccbf39b92266a2a0d2fd53579571d49ea4c4e337b42d3d4e424df50e8256ac2c14b3721e91c12d056d1ac2b6b9e4139ea91"
-take = ["assets/treetap"]

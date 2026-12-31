@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_ccw_spring_green",
+    "side": "dyenamicsandfriends:block/cr_bp_cc_spring_green",
     "top": "dyenamicsandfriends:block/cr_bp_top_spring_green",
-    "particle": "dyenamicsandfriends:block/cr_bp_ccw_spring_green"
+    "particle": "dyenamicsandfriends:block/cr_bp_cc_spring_green"
   },
   "elements": [
     {

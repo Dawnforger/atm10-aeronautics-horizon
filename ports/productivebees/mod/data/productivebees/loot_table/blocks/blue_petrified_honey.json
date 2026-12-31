@@ -1,18 +1,1 @@
-{
-  "type": "minecraft:block",
-  "pools": [
-    {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "productivebees:blue_petrified_honey"
-        }
-      ],
-      "rolls": 1
-    }
-  ],
-  "random_sequence": "productivebees:blocks/blue_petrified_honey"
-}
+{"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"productivebees:blue_petrified_honey"}],"rolls":1}],"random_sequence":"productivebees:blocks/blue_petrified_honey"}

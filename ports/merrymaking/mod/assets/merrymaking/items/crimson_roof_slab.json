@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/crimson_roof_slab"
+    "model": "merrymaking:block/crimson_roof_slab"
   }
 }

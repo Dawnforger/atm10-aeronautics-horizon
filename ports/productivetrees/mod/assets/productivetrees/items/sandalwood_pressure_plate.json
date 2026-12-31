@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/sandalwood_pressure_plate"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/sandalwood_pressure_plate"}}

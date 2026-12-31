@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/gene"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:item/gene"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/boxwood_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/boxwood_button_inventory"}}

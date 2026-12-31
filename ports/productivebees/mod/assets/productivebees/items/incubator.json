@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/incubator"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/incubator"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/apricot_trapdoor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/apricot_trapdoor_bottom"}}

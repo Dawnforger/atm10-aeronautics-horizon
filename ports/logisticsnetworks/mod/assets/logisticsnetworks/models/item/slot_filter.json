@@ -1,0 +1,6 @@
+{
+    "textures": {
+        "layer0": "logisticsnetworks:item/slot_filter"
+    },
+    "parent": "minecraft:item/generated"
+}

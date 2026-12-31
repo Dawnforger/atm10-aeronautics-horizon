@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/orientable_with_bottom","textures":{"top":"productivebees:block/hive/mangrove_end","bottom":"productivebees:block/hive/mangrove_end","side":"productivebees:block/hive/mangrove_side","front":"productivebees:block/hive/mangrove_front_honey","particle":"productivebees:block/hive/mangrove_side"}}

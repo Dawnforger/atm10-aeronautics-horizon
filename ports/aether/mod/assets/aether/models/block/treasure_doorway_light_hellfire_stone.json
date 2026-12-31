@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "aether:block/treasure_doorway_light_hellfire_stone"
+  }
+}

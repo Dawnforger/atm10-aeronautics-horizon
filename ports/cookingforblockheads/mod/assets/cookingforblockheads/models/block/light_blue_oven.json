@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "top": "cookingforblockheads:block/light_blue_oven_top",
+    "front": "cookingforblockheads:block/light_blue_oven_front",
+    "side": "cookingforblockheads:block/light_blue_oven_side"
+  }
+}

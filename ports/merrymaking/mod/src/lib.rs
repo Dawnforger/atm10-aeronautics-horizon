@@ -1,8 +1,8 @@
 //! Horizon port of Mama's MerryMaking (`merrymaking`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: `ARR_USE_JAR` — zero upstream textures/models/sounds/lang are embedded in this mod;
-//! client assets load passively from the player's local jar via `[[jar]]` in `horizon-mod.toml`.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` — 100% standalone clean-room procedural pixel-art assets;
+//! zero upstream jar dependencies.
 
 pub mod rules;
 mod game;

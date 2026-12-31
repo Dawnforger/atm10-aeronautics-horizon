@@ -630,7 +630,6 @@ def build_clean_room_assets() -> None:
 
 
 def main() -> None:
-    ensure_use_jar()
     build_data()
     build_clean_room_assets()
 

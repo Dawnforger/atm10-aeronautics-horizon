@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/whitebeam_leaves"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/whitebeam_leaves"}}

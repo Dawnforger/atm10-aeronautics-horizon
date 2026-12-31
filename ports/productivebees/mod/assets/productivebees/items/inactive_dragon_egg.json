@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/inactive_dragon_egg"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/inactive_dragon_egg"}}

@@ -1,14 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "F  ",
-    " T "
-  ],
-  "key": {
-    "F": "minecraft:fishing_rod",
-    "T": "productivebees:honey_treat"
-  },
-  "result": {
-    "id": "productivebees:treat_on_a_stick"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["F  "," T "],"key":{"F":"minecraft:fishing_rod","T":"productivebees:honey_treat"},"result":{"id":"productivebees:treat_on_a_stick"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/banana_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/banana_door_bottom_left"}}

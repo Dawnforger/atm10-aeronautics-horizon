@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "xycraft_override:block/bricks_light"
+    }
+  }
+}

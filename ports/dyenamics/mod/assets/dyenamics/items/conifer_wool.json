@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/conifer_wool"
+    "model": "dyenamics:block/conifer_wool"
   }
 }

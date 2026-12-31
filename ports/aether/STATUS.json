@@ -2,7 +2,7 @@
   "port_id": "aether",
   "pkg_id": "aether",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 58,
   "tests_summary": "17/17 logic + 6/6 FakeHost SDK + build green (990 .hmod entries, 324,075 B, sha256=e82be40e..., NOTICE bundled, 0 media, 0 ARR leaks; 812/812 effective models checked: 0 nitrogen_internals, 0 missing mc parents; 131/131 blocks, 260/260 items, 0 furn, 0 prop mismatches, 130/130 MC 26.4.1 loot tables, 194/194 recipes, 13/13 tags)",
@@ -16,7 +16,6 @@
     "Gravitite tool right-click shifts eligible blocks upward by 1 block instead of spawning a FloatingBlockEntity.",
     "Present loot functions aether:spawn_tnt and aether:spawn_xp were replaced with minecraft:empty entries (aether:double_drops is reimplemented in Hooks::loot_drops).",
     "Vampire Blade lifesteal is computed in rules.rs but not yet applied to the attacker inside living_incoming_damage (no ServerHost heal handle on LevelRandomHost).",
-    "Life Shard max-health target is tracked per player via ItemPart/commands, pending persistent attribute modifier write API on PlayerRef.",
-    "horizon-mod.toml [[jar]] pins the local ATM10A CurseForge aether 1.5.10 SHA-512 (6265af9d4bb6..., 40,223,909 B, staged in ~/.local/share/horizon/jars/) so runtime layering and texture_audit verify cleanly; `cargo-horizon-mod check` only queries Modrinth API by SHA-512 and therefore reports not found for the CurseForge hash."
+    "Life Shard max-health target is tracked per player via ItemPart/commands, pending persistent attribute modifier write API on PlayerRef."
   ]
 }

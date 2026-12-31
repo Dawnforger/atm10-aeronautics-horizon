@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "cobblegengalore"
-version = "1.21.1-0.2.9"
-sha512 = "529af287a9cf8ad4aa0d9b423c67e98e4a450875e42161458e663440d0fb7e60b3641a3957da29d22dbeeb1ca266b0c6d41cc05186e831bc115bee85b6068e02"
-take = ["assets/cobblegengalore"]

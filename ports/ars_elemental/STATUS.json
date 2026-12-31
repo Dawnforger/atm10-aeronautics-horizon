@@ -2,7 +2,7 @@
   "port_id": "ars_elemental",
   "pkg_id": "ars_elemental",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "status": "approved",
   "parity_pct": 58,
   "declared_blocks": 31,

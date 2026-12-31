@@ -1,7 +1,7 @@
 {
   "port_id": "allthetweaks",
   "pkg_id": "allthetweaks",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -10,7 +10,7 @@
     "c"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 22,
+  "mod_asset_file_count": 81,
   "blocks": {
     "total": 8,
     "blockstates_present": 8,
@@ -48,7 +48,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/allthetweaks/lang/en_us.json"
+      "mod:assets/allthetweaks/lang/en_us.json"
     ],
     "creative_tabs_total": 1,
     "raw_creative_tab_titles": [],

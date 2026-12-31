@@ -1,13 +1,1 @@
-{
-  "variants": {
-    "type=bottom": {
-      "model": "productivebees:block/feeder"
-    },
-    "type=double": {
-      "model": "productivebees:block/feeder"
-    },
-    "type=top": {
-      "model": "productivebees:block/feeder"
-    }
-  }
-}
+{"variants":{"type=bottom":{"model":"productivebees:block/feeder"},"type=top":{"model":"productivebees:block/feeder_top"},"type=double":{"model":"productivebees:block/feeder_double"}}}

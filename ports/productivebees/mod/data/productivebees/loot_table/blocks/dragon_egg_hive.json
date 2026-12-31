@@ -1,18 +1,1 @@
-{
-  "type": "minecraft:block",
-  "pools": [
-    {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "productivebees:dragon_egg_hive"
-        }
-      ],
-      "rolls": 1
-    }
-  ],
-  "random_sequence": "productivebees:blocks/dragon_egg_hive"
-}
+{"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"productivebees:dragon_egg_hive"}],"rolls":1}],"random_sequence":"productivebees:blocks/dragon_egg_hive"}

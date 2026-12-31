@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/snow_height8",
-  "textures": {
-    "particle": "productivetrees:block/leaves/brown_amber",
-    "texture": "productivetrees:block/leaves/brown_amber"
-  }
-}

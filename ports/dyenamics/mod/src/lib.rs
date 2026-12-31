@@ -4,9 +4,9 @@
 //! `game.rs`; Horizon `Hooks`, `BlockPart`, `CraftingRecipeKindV2`, and cauldron interactions live
 //! here.
 //!
-//! Asset policy: `ARR_USE_JAR`. Zero upstream textures/models/sounds/lang files are bundled;
-//! `horizon-mod.toml` declares `[[jar]]` with `take = ["assets/dyenamics"]` as a client-only
-//! external layer from the player's local jar.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL`. 100% standalone `.hmod` with zero `[[jar]]` dependencies;
+//! all textures, models, blockstates, item definitions, and lang entries are clean-room originals
+//! generated via `scaffold/cleanroom_art.py`.
 
 mod game;
 pub mod rules;

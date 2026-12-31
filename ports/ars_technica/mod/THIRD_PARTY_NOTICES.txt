@@ -1,0 +1,17 @@
+Third-Party Notices
+===================
+
+This standalone Horizon mod bundles visual/audio/localization assets from:
+  Mod:      Ars Technica (ars_technica)
+  Version:  2.7.6
+  Authors:  zeroregard
+  License:  GNU Lesser General Public License v3.0 (LGPL-3.0)
+  Upstream: https://www.curseforge.com/minecraft/mc-mods/ars-technica
+
+The bundled assets under assets/ars_technica/ are unmodified or minimally adapted
+from the upstream 2.7.6 release (SHA-512: 5b2e8f46fde75912...).
+Unused GeckoLib geometry/animation files (and Ponder files, if any) were
+omitted. Horizon 26.4.1 model/blockstate/item-def overrides are maintained
+separately without overwriting compatibility fixes.
+
+Full license text: see LICENSE in this directory (GNU LGPL v3.0).

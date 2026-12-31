@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/handcrafted/cushion/maroon_cushion",
-    "particle": "dyenamicsandfriends:block/handcrafted/cushion/maroon_cushion"
+    "all": "dyenamicsandfriends:block/cr_hc_cushion_maroon",
+    "particle": "dyenamicsandfriends:block/cr_hc_cushion_maroon"
   },
   "elements": [
     {

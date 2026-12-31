@@ -1,0 +1,18 @@
+{
+  "itemGroup.ftbquests.ftbquests": "FTB Quests",
+  "itemGroup.ftbquests": "FTB Quests",
+  "block.ftbquests.aux_task_screen": "Aux Task Screen",
+  "block.ftbquests.barrier": "Barrier",
+  "block.ftbquests.detector": "Detector",
+  "block.ftbquests.loot_crate_opener": "Loot Crate Opener",
+  "block.ftbquests.screen_1": "Screen 1",
+  "block.ftbquests.screen_3": "Screen 3",
+  "block.ftbquests.screen_5": "Screen 5",
+  "block.ftbquests.screen_7": "Screen 7",
+  "block.ftbquests.stage_barrier": "Stage Barrier",
+  "item.ftbquests.book": "Book",
+  "item.ftbquests.custom_icon": "Custom Icon",
+  "item.ftbquests.lootcrate": "Lootcrate",
+  "item.ftbquests.missing_item": "Missing Item",
+  "item.ftbquests.task_screen_configurator": "Task Screen Configurator"
+}

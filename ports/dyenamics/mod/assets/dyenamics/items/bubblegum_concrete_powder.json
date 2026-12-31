@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/bubblegum_concrete_powder"
+    "model": "dyenamics:block/bubblegum_concrete_powder"
   }
 }

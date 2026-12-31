@@ -2,7 +2,7 @@
   "port_id": "ftbquests",
   "pkg_id": "ftbquests",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 54,
   "tests_summary": "11/11 logic + 9/9 FakeHost SDK tests; 59/59 live headless steps passed (log_errors=[]); visual check 9/9 clean (texture_warnings=[]); tex=100% ok=True arr=0",

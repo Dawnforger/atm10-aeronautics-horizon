@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/create/seat/top_maroon",
-    "side": "dyenamicsandfriends:block/create/seat/side_maroon",
-    "particle": "dyenamicsandfriends:block/create/seat/top_maroon"
+    "top": "dyenamicsandfriends:block/cr_create_seat_top_maroon",
+    "side": "dyenamicsandfriends:block/cr_create_seat_side_maroon",
+    "particle": "dyenamicsandfriends:block/cr_create_seat_top_maroon"
   },
   "elements": [
     {

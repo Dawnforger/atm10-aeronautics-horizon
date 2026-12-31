@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/cashew_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/cashew_slab"}}

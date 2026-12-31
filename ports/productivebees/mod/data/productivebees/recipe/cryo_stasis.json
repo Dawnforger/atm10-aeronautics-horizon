@@ -1,16 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "IPI",
-    "ICI",
-    "III"
-  ],
-  "key": {
-    "I": "minecraft:iron_ingot",
-    "P": "minecraft:packed_ice",
-    "C": "productivebees:sturdy_bee_cage"
-  },
-  "result": {
-    "id": "productivebees:cryo_stasis"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["IPI","ICI","III"],"key":{"I":"minecraft:iron_ingot","P":"minecraft:packed_ice","C":"productivebees:sturdy_bee_cage"},"result":{"id":"productivebees:cryo_stasis"}}

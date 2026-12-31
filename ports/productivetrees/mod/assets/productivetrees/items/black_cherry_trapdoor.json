@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/black_cherry_trapdoor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/black_cherry_trapdoor_bottom"}}

@@ -1,15 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PPP",
-    "PHP",
-    "PPP"
-  ],
-  "key": {
-    "P": "minecraft:bamboo_planks",
-    "H": "minecraft:honeycomb"
-  },
-  "result": {
-    "id": "productivebees:expansion_box_bamboo"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["PPP","PHP","PPP"],"key":{"P":"minecraft:bamboo_planks","H":"minecraft:honeycomb"},"result":{"id":"productivebees:expansion_box_bamboo"}}

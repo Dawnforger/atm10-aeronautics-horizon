@@ -1044,7 +1044,7 @@ pub fn info_summary(volume_count: usize) -> String {
         .count();
     let immortal = blocks.iter().filter(|b| is_immortal_block(&b.id)).count();
     format!(
-        "XyCraft World: {} blocks, {} standalone items, {} ore features, {} lamp blocks, {} glass viewers, {} immortal blocks, {} atmosphere volumes (ARR_USE_JAR)",
+        "XyCraft World: {} blocks, {} standalone items, {} ore features, {} lamp blocks, {} glass viewers, {} immortal blocks, {} atmosphere volumes (CLEAN_ROOM_ORIGINAL)",
         blocks.len(),
         items.len(),
         ORE_FEATURES.len(),

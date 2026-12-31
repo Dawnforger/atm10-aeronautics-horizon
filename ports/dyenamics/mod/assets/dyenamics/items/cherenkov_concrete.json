@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/cherenkov_concrete"
+    "model": "dyenamics:block/cherenkov_concrete"
   }
 }

@@ -2,7 +2,7 @@
   "port_id": "trophymanager",
   "pkg_id": "trophymanager",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "declared_blocks": 1,
   "parity_pct": 72,

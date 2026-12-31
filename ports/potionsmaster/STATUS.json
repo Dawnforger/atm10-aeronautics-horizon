@@ -2,7 +2,7 @@
   "port_id": "potionsmaster",
   "pkg_id": "potionsmaster",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 95,
   "tests_summary": "9/9 logic tests, 9/9 FakeHost SDK tests, 0 warnings, texture_audit ok=True (tex=100%, blk=1/1, itm=50/50, arr=0), 236/236 static JSON clean, cargo-horizon-mod build + check passed (portable, 122505 bytes, 318 entries, SHA-256 b1512cc2f053b40e9fc350967e43e082c875b73990127d28d6bea6c3b07cc00f)",

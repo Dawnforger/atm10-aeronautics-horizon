@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/stripper"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/stripper"}}

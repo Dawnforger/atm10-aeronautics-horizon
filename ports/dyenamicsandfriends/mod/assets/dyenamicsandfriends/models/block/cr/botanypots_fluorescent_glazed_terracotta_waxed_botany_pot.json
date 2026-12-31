@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_gtw_fluorescent",
+    "side": "dyenamicsandfriends:block/cr_bp_gt_fluorescent",
     "top": "dyenamicsandfriends:block/cr_bp_top_fluorescent",
-    "particle": "dyenamicsandfriends:block/cr_bp_gtw_fluorescent"
+    "particle": "dyenamicsandfriends:block/cr_bp_gt_fluorescent"
   },
   "elements": [
     {

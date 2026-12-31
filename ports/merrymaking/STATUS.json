@@ -2,7 +2,7 @@
   "port_id": "merrymaking",
   "pkg_id": "merrymaking",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 85,
   "tests_summary": "13 logic tests passed, 8 FakeHost SDK tests passed, 50/50 live headless steps passed (log_errors=[]), visual check 12/12 clean (texture_warnings=[]), tex=100% ok=True mtex=0 arr=0",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/maroon_wool"
+    "model": "dyenamics:block/maroon_wool"
   }
 }

@@ -1,17 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "CHC",
-    "HBP",
-    "CHC"
-  ],
-  "key": {
-    "C": "minecraft:honeycomb_block",
-    "H": "minecraft:honey_bottle",
-    "B": "productivebees:upgrade_base",
-    "P": "minecraft:copper_ingot"
-  },
-  "result": {
-    "id": "productivebees:upgrade_productivity"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["CHC","HBP","CHC"],"key":{"C":"minecraft:honeycomb_block","H":"minecraft:honey_bottle","B":"productivebees:upgrade_base","P":"minecraft:copper_ingot"},"result":{"id":"productivebees:upgrade_productivity"}}

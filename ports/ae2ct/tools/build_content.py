@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon assets for AE2:Crafting Tree (`ae2ct`).
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 IMPORTANT: We NEVER copy upstream textures, models, sounds, screen JSONs, or
 lang files from ae2ct-1.21.1-1.1.1.jar into mod/assets/ or the .hmod.
 All GUI frames/connectors are rendered procedurally in Rust (mod/src/ui.rs),

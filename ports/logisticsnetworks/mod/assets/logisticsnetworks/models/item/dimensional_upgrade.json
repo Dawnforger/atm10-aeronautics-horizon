@@ -1,0 +1,6 @@
+{
+    "textures": {
+        "layer0": "logisticsnetworks:item/dimensional_upgrade"
+    },
+    "parent": "minecraft:item/generated"
+}

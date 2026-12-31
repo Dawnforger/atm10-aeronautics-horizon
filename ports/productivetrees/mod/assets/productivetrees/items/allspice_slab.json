@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/allspice_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/allspice_slab"}}

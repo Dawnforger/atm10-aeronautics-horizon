@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/date_palm_juice"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/date_palm_juice"}}

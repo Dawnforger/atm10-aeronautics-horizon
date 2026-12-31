@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_ccw_aquamarine",
+    "side": "dyenamicsandfriends:block/cr_bp_cc_aquamarine",
     "top": "dyenamicsandfriends:block/cr_bp_top_aquamarine",
-    "particle": "dyenamicsandfriends:block/cr_bp_ccw_aquamarine"
+    "particle": "dyenamicsandfriends:block/cr_bp_cc_aquamarine"
   },
   "elements": [
     {

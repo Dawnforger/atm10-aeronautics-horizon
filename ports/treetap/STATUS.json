@@ -2,7 +2,7 @@
   "port_id": "treetap",
   "pkg_id": "treetap",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 95,
   "tests_summary": "12/12 logic unit tests + 5/5 FakeHost SDK tests pass; 23 clean-room assets + 16 Horizon 26.4.1 data files; dist/treetap.hmod (57729 bytes, 46 entries, portable, 0 warnings, 0 ARR leaks); tex=100% ok=True blk=4/4 itm=1/1, headless 24/24 passed, visual check PASS 4/4 (attached setup + colored_drip_particle)",

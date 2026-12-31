@@ -1,16 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "RCR",
-    "CBC",
-    "RCR"
-  ],
-  "key": {
-    "R": "minecraft:redstone",
-    "C": "minecraft:sugar",
-    "B": "productivebees:upgrade_base"
-  },
-  "result": {
-    "id": "productivebees:upgrade_time"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["RCR","CBC","RCR"],"key":{"R":"minecraft:redstone","C":"minecraft:sugar","B":"productivebees:upgrade_base"},"result":{"id":"productivebees:upgrade_time"}}

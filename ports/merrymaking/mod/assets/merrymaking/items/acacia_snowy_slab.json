@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/acacia_snowy_slab"
+    "model": "merrymaking:block/acacia_snowy_slab"
   }
 }

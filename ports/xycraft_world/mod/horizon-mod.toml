@@ -13,10 +13,3 @@ ported_from = { id = "xycraft_world", version = "0.7.53", license = "All rights 
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "xycraft_world"
-version = "0.7.53"
-sha512 = "1cc6d20e2e7570d78783ed17cbed1b3168d85a5f52cfa2f348ab2f75956a504c48a1e6a3db7e0c5180d2ac06ed7ec73253163bcb7cb720484a50db85459a0b72"
-url = "https://mediafilez.forgecdn.net/files/6872/532/xycraft_world-0.7.53.jar"
-take = ["assets/xycraft_world"]

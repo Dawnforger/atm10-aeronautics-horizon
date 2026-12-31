@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/pomelo_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/pomelo_slab"}}

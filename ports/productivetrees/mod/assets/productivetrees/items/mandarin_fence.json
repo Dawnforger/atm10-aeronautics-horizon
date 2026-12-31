@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/mandarin_fence"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/mandarin_fence_inventory"}}

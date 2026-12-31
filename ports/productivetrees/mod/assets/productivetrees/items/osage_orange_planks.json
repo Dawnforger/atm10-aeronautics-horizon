@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/osage_orange_planks"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/osage_orange_planks"}}

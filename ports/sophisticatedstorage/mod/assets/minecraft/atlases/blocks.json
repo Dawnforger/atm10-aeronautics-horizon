@@ -1,24 +1,6 @@
 {
   "sources": [
     {
-      "type": "minecraft:directory",
-      "source": "block",
-      "prefix": "block/"
-    },
-    {
-      "type": "minecraft:directory",
-      "source": "entity/conduit",
-      "prefix": "entity/conduit/"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "minecraft:entity/bell/bell_body"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "minecraft:entity/enchantment/enchanting_table_book"
-    },
-    {
       "type": "minecraft:single",
       "resource": "sophisticatedstorage:block/acacia_storage_connector"
     },
@@ -56,6 +38,30 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_chest_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_chest_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_chest_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_shulker_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_shulker_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/copper_shulker_top"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "sophisticatedstorage:block/crimson_storage_connector"
     },
     {
@@ -64,7 +70,11 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:block/decoration_table"
+      "resource": "sophisticatedstorage:block/decoration_table_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/decoration_table_top"
     },
     {
       "type": "minecraft:single",
@@ -80,6 +90,30 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_chest_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_chest_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_chest_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_shulker_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_shulker_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/diamond_shulker_top"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "sophisticatedstorage:block/gold_barrel_bottom"
     },
     {
@@ -92,6 +126,30 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_chest_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_chest_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_chest_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_shulker_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_shulker_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/gold_shulker_top"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "sophisticatedstorage:block/iron_barrel_bottom"
     },
     {
@@ -101,6 +159,30 @@
     {
       "type": "minecraft:single",
       "resource": "sophisticatedstorage:block/iron_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_chest_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_chest_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_chest_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_shulker_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_shulker_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/iron_shulker_top"
     },
     {
       "type": "minecraft:single",
@@ -140,6 +222,30 @@
     },
     {
       "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_chest_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_chest_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_chest_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_shulker_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_shulker_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/netherite_shulker_top"
+    },
+    {
+      "type": "minecraft:single",
       "resource": "sophisticatedstorage:block/oak_barrel_bottom"
     },
     {
@@ -149,6 +255,30 @@
     {
       "type": "minecraft:single",
       "resource": "sophisticatedstorage:block/oak_barrel_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_chest_front"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_chest_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_chest_top"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_shulker_bottom"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_shulker_side"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:block/oak_shulker_top"
     },
     {
       "type": "minecraft:single",
@@ -200,55 +330,319 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/chest/copper_tier"
+      "resource": "sophisticatedstorage:item/advanced_alchemy_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/chest/diamond_tier"
+      "resource": "sophisticatedstorage:item/advanced_compacting_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/chest/gold_tier"
+      "resource": "sophisticatedstorage:item/advanced_feeding_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/chest/iron_tier"
+      "resource": "sophisticatedstorage:item/advanced_filter_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/chest/netherite_tier"
+      "resource": "sophisticatedstorage:item/advanced_hopper_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/chest/oak"
+      "resource": "sophisticatedstorage:item/advanced_jukebox_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/chest/wood_tier"
+      "resource": "sophisticatedstorage:item/advanced_magnet_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/shulker_box/copper_tier"
+      "resource": "sophisticatedstorage:item/advanced_pickup_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/shulker_box/diamond_tier"
+      "resource": "sophisticatedstorage:item/advanced_pump_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/shulker_box/gold_tier"
+      "resource": "sophisticatedstorage:item/advanced_void_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/shulker_box/iron_tier"
+      "resource": "sophisticatedstorage:item/alchemy_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/shulker_box/netherite_tier"
+      "resource": "sophisticatedstorage:item/auto_blasting_upgrade"
     },
     {
       "type": "minecraft:single",
-      "resource": "sophisticatedstorage:entity/shulker_box/no_tint"
+      "resource": "sophisticatedstorage:item/auto_smelting_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/auto_smoking_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/basic_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/basic_to_copper_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/basic_to_diamond_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/basic_to_gold_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/basic_to_iron_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/basic_to_netherite_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/blasting_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/compacting_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/compression_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/copper_to_diamond_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/copper_to_gold_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/copper_to_iron_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/copper_to_netherite_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/crafting_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/debug_tool"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/diamond_to_netherite_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/feeding_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/filter_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/gold_to_diamond_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/gold_to_netherite_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/hopper_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/infinity_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/iron_to_diamond_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/iron_to_gold_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/iron_to_netherite_tier_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/jukebox_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/magnet_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/packing_tape"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/paintbrush"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/pickup_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/pump_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/smelting_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/smoking_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_downgrade_tier_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_downgrade_tier_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_downgrade_tier_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_omega_tier"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_plus"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_plus_to_tier_2_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_plus_to_tier_3_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_plus_to_tier_4_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_plus_to_tier_5_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_to_tier_1_plus_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_to_tier_2_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_to_tier_3_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_to_tier_4_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_1_to_tier_5_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_2"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_2_to_tier_3_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_2_to_tier_4_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_2_to_tier_5_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_3"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_3_to_tier_4_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_3_to_tier_5_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_4"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_4_to_tier_5_conversion"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stack_upgrade_tier_5"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/stonecutter_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/storage_tool"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/super_packing_tape"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/survival_infinity_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/upgrade_base"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/void_upgrade"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "sophisticatedstorage:item/xp_pump_upgrade"
     }
   ]
 }

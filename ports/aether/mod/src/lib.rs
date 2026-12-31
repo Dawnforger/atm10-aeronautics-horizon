@@ -2,7 +2,7 @@
 //!
 //! Pure domain rules live in `catalog`, `rules`, `portal`, `machines`, `world`, and `dungeons`
 //! (zero Horizon types, unit-tested in `tests/logic/`). Horizon host glue lives in `game` and here.
-//! Assets are wired strictly via the client-only `[[jar]]` layer in `horizon-mod.toml` (`ARR_USE_JAR`).
+//! Assets are 100% clean-room original PNGs, models, blockstates, and lang (`CLEAN_ROOM_ORIGINAL`).
 
 pub mod catalog;
 pub mod dungeons;

@@ -2,7 +2,7 @@
   "port_id": "xycraft_override",
   "pkg_id": "xycraft_override",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 85,
   "tests_summary": "13/13 logic, 8/8 FakeHost, 44/44 headless (7.43s, 0 log errors, 3/3 loot give mine + assert_inventory), visual_block_check PASS (12/12 crisp CloudFX + cutout blocks, 0 warnings), texture_audit 100% (132/132 blks, 132/132 itms, 0 ARR leaks), dist/xycraft_override.hmod 238,140 B portable",

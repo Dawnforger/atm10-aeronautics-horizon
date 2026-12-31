@@ -1,18 +1,1 @@
-{
-  "type": "minecraft:block",
-  "pools": [
-    {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "productivebees:expansion_box_dark_oak_canvas"
-        }
-      ],
-      "rolls": 1
-    }
-  ],
-  "random_sequence": "productivebees:blocks/expansion_box_dark_oak_canvas"
-}
+{"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"productivebees:expansion_box_dark_oak_canvas"}],"rolls":1}],"random_sequence":"productivebees:blocks/expansion_box_dark_oak_canvas"}

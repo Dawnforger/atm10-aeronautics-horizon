@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "productivebees:block/centrifuge/powered_idle"
-    }
-  }
-}
+{"variants":{"":{"model":"productivebees:block/powered_centrifuge"}}}

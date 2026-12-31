@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "productivebees:block/tinted_expansion_box/spruce/small"
-    }
-  }
-}
+{"variants":{"":{"model":"productivebees:block/expansion_box_spruce_canvas"}}}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "aeroworks:item/copper_throttle_quadrant_module"
+  }
+}

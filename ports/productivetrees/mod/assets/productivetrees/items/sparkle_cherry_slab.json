@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/sparkle_cherry_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/sparkle_cherry_slab"}}

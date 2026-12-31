@@ -1,8 +1,8 @@
 //! Horizon port of Ars Elemancy (`ars_elemancy`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: `ARR_USE_JAR` — zero upstream textures/models/sounds/lang files are bundled;
-//! client assets are layered passively from the player's local jar via `[[jar]]`.
+//! Asset policy: `COPY_ASSETS` (LGPL-3.0) — standalone mod bundling upstream assets
+//! alongside `LICENSE` and `THIRD_PARTY_NOTICES.txt` (zero `[[jar]]` dependency).
 
 pub mod rules;
 mod game;

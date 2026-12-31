@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "productivetrees:block/empty"
-  }
-}
+{"parent":"minecraft:block/cube_all","textures":{"all":"productivetrees:block/entity_spawner"}}

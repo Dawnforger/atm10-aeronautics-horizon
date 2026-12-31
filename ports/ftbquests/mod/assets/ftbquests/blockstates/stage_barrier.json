@@ -1,7 +1,7 @@
 {
   "variants": {
     "": {
-      "model": "ftbquests:block/barrier"
+      "model": "ftbquests:block/stage_barrier"
     }
   }
 }

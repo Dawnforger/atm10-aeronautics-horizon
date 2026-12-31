@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/orientable_with_bottom","textures":{"top":"productivebees:block/hive/canvas_end","bottom":"productivebees:block/hive/canvas_end","side":"productivebees:block/hive/oak_canvas_side","front":"productivebees:block/hive/oak_canvas_front","particle":"productivebees:block/hive/oak_canvas_side"}}

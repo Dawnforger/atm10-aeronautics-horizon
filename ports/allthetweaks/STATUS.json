@@ -2,7 +2,7 @@
   "port_id": "allthetweaks",
   "pkg_id": "allthetweaks",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 64,
   "tests_summary": "logic: 15/15 passed (9 rules + 6 data-schema); FakeHost: 7/7 passed; content: 8 blocks, 13 items, 21 item_defs, 8 loot (26.4.1 schema), 8 recipes, 8 advancements, 11 tags, block atlas (5 textures), use-jar verified (SHA-512 0281a730712c); texture_audit tex=100% ok=True; check.sh PASSED (portable native-1); dist/allthetweaks.hmod 43,367 B SHA-256 2c47c242...",

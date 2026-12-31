@@ -4,9 +4,8 @@
 //! molten fluid interactions, and command formatting live in `rules.rs` (zero Horizon types).
 //! Horizon host wiring lives here and in `game.rs`.
 //!
-//! Asset policy: `ARR_USE_JAR`. No upstream textures, models, blockstates, or lang files
-//! are bundled inside this package; the player's local jar is referenced passively via
-//! `[[jar]]` (`take = ["assets/alltheores"]`).
+//! Asset policy: `CLEAN_ROOM_ORIGINAL`. All textures, models, blockstates, and lang files
+//! are 100% clean-room original assets bundled inside this standalone package.
 
 pub mod rules;
 mod game;

@@ -1,7 +1,7 @@
 //! Horizon port of XyCraft World (`xycraft_world`).
 //!
 //! Pure rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here and in `game.rs`.
-//! Asset policy: `ARR_USE_JAR` — original client assets load via `[[jar]]` taking `assets/xycraft_world`.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` — 100% standalone clean-room assets bundled in `.hmod`.
 
 pub mod rules;
 mod game;

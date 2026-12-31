@@ -11,10 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "fireproofboats"
-version = "1.21.1-1.0.4"
-sha512 = "9222f8abe4da9372e84f14be96f1f68991da93d07ce2552f9d0c197803d0ba86783ec42eed4b31328330c4baa8ea20cd35d40007b7a125f8582fed3c134deff8"
-url = "https://mediafilez.forgecdn.net/files/6426/55/fireproofboats-1.21.1-1.0.4.jar"
-take = ["assets/fireproofboats", "assets/minecraft/textures/entity/boat", "assets/minecraft/textures/entity/chest_boat"]

@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_ccw_bubblegum",
+    "side": "dyenamicsandfriends:block/cr_bp_cc_bubblegum",
     "top": "dyenamicsandfriends:block/cr_bp_top_bubblegum",
-    "particle": "dyenamicsandfriends:block/cr_bp_ccw_bubblegum"
+    "particle": "dyenamicsandfriends:block/cr_bp_cc_bubblegum"
   },
   "elements": [
     {

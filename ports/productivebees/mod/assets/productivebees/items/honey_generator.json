@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/honey_generator"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/honey_generator"}}

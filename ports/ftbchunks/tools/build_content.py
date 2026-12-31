@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Prepare mod/assets and mod/data for FTB Chunks.
 
-Asset policy: ARR_USE_JAR (All Rights Reserved).
+Asset policy: CLEAN_ROOM_ORIGINAL (All Rights Reserved).
 Never extracts textures, models, sounds, lang files, or foreign-namespace data
 from the upstream jar. Clean-room defaults live directly in mod/src/rules.rs.
 """
@@ -11,7 +11,7 @@ from pathlib import Path
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 ALLOWED_NAMESPACES = {"ftbchunks"}
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 
 def clean_foreign_namespaces(root: Path) -> int:
@@ -31,7 +31,7 @@ def main() -> None:
     (MOD_DIR / "data").mkdir(parents=True, exist_ok=True)
     (MOD_DIR / "assets").mkdir(parents=True, exist_ok=True)
     print(
-        f"[ARR_USE_JAR] Clean-room native mod; no upstream assets/data extracted. "
+        f"[CLEAN_ROOM_ORIGINAL] Clean-room native mod; no upstream assets/data extracted. "
         f"(cleaned foreign dirs: data={removed_data}, assets={removed_assets})"
     )
 

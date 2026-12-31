@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/christmas_tree_spruce"
+    "model": "merrymaking:block/christmas_tree_spruce"
   }
 }

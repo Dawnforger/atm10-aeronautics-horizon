@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/aspen_fence"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/aspen_fence_inventory"}}

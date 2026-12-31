@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/peach_carpet"
+    "model": "dyenamics:block/peach_carpet"
   }
 }

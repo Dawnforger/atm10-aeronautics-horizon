@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/whitebeam_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/whitebeam_button_inventory"}}

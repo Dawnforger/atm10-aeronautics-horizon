@@ -1,7 +1,7 @@
 id = "herbsandharvest"
 name = "Mama's Herbs and Harvest"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Mama's Herbs and Harvest (All Rights Reserved). Clean-room Rust rewrite with procedural placeholder assets; wire your local jar via `cargo horizon-mod use-jar` for original assets."
+description = "Unofficial Horizon port of Mama's Herbs and Harvest (All Rights Reserved). Clean-room Rust rewrite with 100% original procedural pixel-art assets."
 authors = ["Original Author", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
@@ -13,9 +13,3 @@ ported_from = { id = "herbsandharvest", version = "1.21.1-24", license = "All Ri
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "herbsandharvest"
-version = "1.21.1-24"
-sha512 = "b2e404800392f8ddbffe3ee47053ef5cd8c8feb6e23581317acffdc683122955ee08e3f304587fdb2b3e403ebc7f30a005cab16a03cd72673c9b341e76eb79ef"
-take = ["assets/herbsandharvest"]

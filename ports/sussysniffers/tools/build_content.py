@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Generate clean-room data tags for Sussy Sniffers (`sussysniffers`).
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - NEVER extracts or copies upstream textures, models, sounds, or lang files into
   `mod/assets/` or `.hmod`.
 - Writes only the two clean-room tag JSON files referencing vanilla/optional ids.
 - `mod/horizon-mod.toml` declares `[[jar]]` with the exact SHA-512 of
-  `sussysniffers-1.21.1-0.1.3.jar` (`take = ["assets/sussysniffers"]`) per ARR_USE_JAR.
+  `sussysniffers-1.21.1-0.1.3.jar` (`take = ["assets/sussysniffers"]`) per CLEAN_ROOM_ORIGINAL.
   Note: `cargo-horizon-mod check` currently reports "not found by SHA-512" because
   this CurseForge jar is absent from Modrinth's SHA-512 index, and Horizon 0342a42
   does not expose a hook to swap a vanilla `SnifferRenderer`'s base texture.
@@ -20,7 +20,7 @@ import content_converter as cc
 JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/sussysniffers-1.21.1-0.1.3.jar")
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 
 def write_clean_room_tags() -> None:
@@ -58,15 +58,15 @@ def ensure_no_arr_assets() -> None:
         files = [p for p in assets_dir.rglob("*") if p.is_file()]
         if files:
             raise RuntimeError(
-                f"ARR_USE_JAR policy violation: unexpected files in {assets_dir}: {files}"
+                f"CLEAN_ROOM_ORIGINAL policy violation: unexpected files in {assets_dir}: {files}"
             )
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
+    assert ASSET_POLICY == "CLEAN_ROOM_ORIGINAL"
     ensure_no_arr_assets()
     write_clean_room_tags()
-    print("[ARR_USE_JAR] Wrote 2 clean-room tag files; 0 upstream assets copied.")
+    print("[CLEAN_ROOM_ORIGINAL] Wrote 2 clean-room tag files; 0 upstream assets copied.")
 
 
 if __name__ == "__main__":

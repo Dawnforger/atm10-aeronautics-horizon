@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "minecraft:item/shears"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:item/upgrade_gene_sampler"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/expansion_box_birch"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/expansion_box_birch"}}

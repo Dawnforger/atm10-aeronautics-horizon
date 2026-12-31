@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "productivebees:block/nest/coarse_dirt_nest_vertical"
-    }
-  }
-}
+{"variants":{"":{"model":"productivebees:block/coarse_dirt_nest"}}}

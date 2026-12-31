@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/clove_stairs"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/clove_stairs"}}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/wine_carpet"
+    "model": "dyenamics:block/wine_carpet"
   }
 }

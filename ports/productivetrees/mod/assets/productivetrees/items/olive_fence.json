@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/olive_fence"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/olive_fence_inventory"}}

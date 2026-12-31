@@ -2,7 +2,7 @@
   "port_id": "hardenedarmadillos",
   "pkg_id": "hardenedarmadillos",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 97,
   "tests_summary": "logic: 12 passed; host/FakeHost: 8 passed; cargo-horizon-mod build+check (project): OK (native libhardenedarmadillos.so built, Nightly compatibility: portable, 172 API items); texture_audit: 100% ok=True arr=0; wave_verify.py 12/12 passed (3.84s, 0 log errors, shed/brush 0 drops, kill drop >= 1 scute)",

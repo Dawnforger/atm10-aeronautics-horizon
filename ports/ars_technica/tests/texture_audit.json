@@ -1,7 +1,7 @@
 {
   "port_id": "ars_technica",
   "pkg_id": "ars_technica",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "COPY_ASSETS",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -10,7 +10,7 @@
     "c"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 116,
+  "mod_asset_file_count": 244,
   "blocks": {
     "total": 3,
     "blockstates_present": 3,
@@ -48,7 +48,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/ars_technica/lang/en_us.json",
       "mod:assets/ars_technica/lang/en_us.json"
     ],
     "creative_tabs_total": 1,

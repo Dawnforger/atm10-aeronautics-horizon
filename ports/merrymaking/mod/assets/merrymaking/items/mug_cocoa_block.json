@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/mug_cocoa_block"
+    "model": "merrymaking:block/mug_cocoa_block"
   }
 }

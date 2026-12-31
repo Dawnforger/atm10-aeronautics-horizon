@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/handcrafted/cushion/peach_cushion",
-    "particle": "dyenamicsandfriends:block/handcrafted/cushion/peach_cushion"
+    "all": "dyenamicsandfriends:block/cr_hc_cushion_peach",
+    "particle": "dyenamicsandfriends:block/cr_hc_cushion_peach"
   },
   "elements": [
     {

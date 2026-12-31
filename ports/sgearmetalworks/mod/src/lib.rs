@@ -1,7 +1,7 @@
 //! Horizon port of Silent Gear Metalworks (`sgearmetalworks`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: `ARR_USE_JAR` — authentic upstream assets served via `[[jar]]` layer;
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` — 100% standalone clean-room assets bundled in `.hmod`;
 //! clean-room Rust behavior plus MC 26.4.1 `items/*.json` and molten fluid sprite fallbacks.
 
 pub mod rules;

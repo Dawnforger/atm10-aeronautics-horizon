@@ -2,7 +2,7 @@
   "port_id": "productivemetalworks",
   "pkg_id": "productivemetalworks",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 72,
   "declared_blocks": 104,

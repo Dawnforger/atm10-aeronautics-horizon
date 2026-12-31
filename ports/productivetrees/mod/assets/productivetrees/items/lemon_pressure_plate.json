@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/lemon_pressure_plate"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/lemon_pressure_plate"}}

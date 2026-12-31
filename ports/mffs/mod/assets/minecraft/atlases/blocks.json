@@ -2,47 +2,27 @@
   "sources": [
     {
       "type": "minecraft:single",
-      "resource": "mffs:model/biometric_identifier_off"
+      "resource": "mffs:block/biometric_identifier"
     },
     {
       "type": "minecraft:single",
-      "resource": "mffs:model/biometric_identifier_on"
+      "resource": "mffs:block/coercion_deriver"
     },
     {
       "type": "minecraft:single",
-      "resource": "mffs:model/coercion_deriver_off"
+      "resource": "mffs:block/force_field"
     },
     {
       "type": "minecraft:single",
-      "resource": "mffs:model/coercion_deriver_on"
+      "resource": "mffs:block/fortron_capacitor"
     },
     {
       "type": "minecraft:single",
-      "resource": "mffs:model/force_cube"
+      "resource": "mffs:block/interdiction_matrix"
     },
     {
       "type": "minecraft:single",
-      "resource": "mffs:model/fortron_capacitor_off"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "mffs:model/fortron_capacitor_on"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "mffs:model/holo_screen"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "mffs:model/noise"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "mffs:model/projector_off"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "mffs:model/projector_on"
+      "resource": "mffs:block/projector"
     },
     {
       "type": "minecraft:single",

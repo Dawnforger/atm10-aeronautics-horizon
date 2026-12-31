@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/snowy_polished_blackstone_brick_stairs"
+    "model": "merrymaking:block/snowy_polished_blackstone_brick_stairs"
   }
 }

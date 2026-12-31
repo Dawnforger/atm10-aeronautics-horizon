@@ -1,0 +1,6 @@
+{
+    "textures": {
+        "layer0": "logisticsnetworks:item/big_filter"
+    },
+    "parent": "minecraft:item/generated"
+}

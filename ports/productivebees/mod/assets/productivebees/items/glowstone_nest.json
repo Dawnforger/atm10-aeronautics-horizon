@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/glowstone_nest"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/glowstone_nest"}}

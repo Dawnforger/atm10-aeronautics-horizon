@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "productivebees:block/nest/nether_gold_nest_vertical"
-    }
-  }
-}
+{"variants":{"":{"model":"productivebees:block/nether_gold_nest"}}}

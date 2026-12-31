@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "ftbquests:item/barrier"
+    "model": "ftbquests:block/barrier"
   }
 }

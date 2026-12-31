@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/peach_concrete_powder"
+    "model": "dyenamics:block/peach_concrete_powder"
   }
 }

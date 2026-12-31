@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/purple_kitchen_floor"
+    "model": "cookingforblockheads:block/purple_kitchen_floor"
   }
 }

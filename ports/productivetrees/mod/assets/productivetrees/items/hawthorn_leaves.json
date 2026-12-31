@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/hawthorn_leaves"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/hawthorn_leaves"}}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "xycraft_world:block/matte_xychorium_layers_shiny_light"
+  }
+}

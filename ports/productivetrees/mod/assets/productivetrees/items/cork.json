@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/cork"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/cork"}}

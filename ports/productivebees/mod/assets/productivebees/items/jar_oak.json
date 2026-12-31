@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/jar_oak"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/jar_oak"}}

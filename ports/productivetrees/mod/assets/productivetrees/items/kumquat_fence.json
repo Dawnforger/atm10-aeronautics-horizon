@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/kumquat_fence"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/kumquat_fence_inventory"}}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/conifer_stained_glass"
+    "model": "dyenamics:block/conifer_stained_glass"
   }
 }

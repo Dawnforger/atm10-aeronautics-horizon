@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/create/seat/top_ultramarine",
-    "side": "dyenamicsandfriends:block/create/seat/side_ultramarine",
-    "particle": "dyenamicsandfriends:block/create/seat/top_ultramarine"
+    "top": "dyenamicsandfriends:block/cr_create_seat_top_ultramarine",
+    "side": "dyenamicsandfriends:block/cr_create_seat_side_ultramarine",
+    "particle": "dyenamicsandfriends:block/cr_create_seat_top_ultramarine"
   },
   "elements": [
     {

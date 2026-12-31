@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/handcrafted/cushion/aquamarine_cushion",
-    "particle": "dyenamicsandfriends:block/handcrafted/cushion/aquamarine_cushion"
+    "all": "dyenamicsandfriends:block/cr_hc_cushion_aquamarine",
+    "particle": "dyenamicsandfriends:block/cr_hc_cushion_aquamarine"
   },
   "elements": [
     {

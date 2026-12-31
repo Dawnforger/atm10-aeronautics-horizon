@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tcw_conifer",
+    "side": "dyenamicsandfriends:block/cr_bp_tc_conifer",
     "top": "dyenamicsandfriends:block/cr_bp_top_conifer",
-    "particle": "dyenamicsandfriends:block/cr_bp_tcw_conifer"
+    "particle": "dyenamicsandfriends:block/cr_bp_tc_conifer"
   },
   "elements": [
     {

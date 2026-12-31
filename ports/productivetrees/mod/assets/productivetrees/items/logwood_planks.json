@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/logwood_planks"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/logwood_planks"}}

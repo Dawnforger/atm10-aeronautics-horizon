@@ -23,7 +23,7 @@ DATA_DIR = MOD_DIR / "data"
 ASSETS_DIR = MOD_DIR / "assets"
 HORIZON_HOME = PORT_DIR / ".work" / "horizon-home"
 NAMESPACES = ["trophymanager"]
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 
 def write_clean_room_data() -> int:
@@ -127,14 +127,12 @@ def write_clean_room_data() -> int:
     return written
 
 
-def wire_arr_jar() -> None:
-    """Wire the player's local jar as a client-only external [[jar]] layer (no bytes copied to mod/)."""
-    # Ensure no upstream assets were ever copied into mod/assets/.
+def write_clean_room_assets() -> None:
+    """Write standalone clean-room vanilla fallback model defs and lang (0 [[jar]] deps)."""
     if ASSETS_DIR.exists():
         shutil.rmtree(ASSETS_DIR)
     ASSETS_DIR.mkdir(parents=True, exist_ok=True)
 
-    # Clean-room item definition fallback referencing ONLY vanilla smooth_stone_slab model.
     cc.write_json(
         ASSETS_DIR / "trophymanager" / "items" / "trophy.json",
         {
@@ -144,8 +142,6 @@ def wire_arr_jar() -> None:
             }
         },
     )
-    # Clean-room blockstate fallback referencing ONLY vanilla smooth_stone_slab model.
-    # Uses multipart so every {facing, waterlogged} state resolves cleanly without upstream assets.
     cc.write_json(
         ASSETS_DIR / "trophymanager" / "blockstates" / "trophy.json",
         {
@@ -154,37 +150,16 @@ def wire_arr_jar() -> None:
             ]
         },
     )
-
-    # Optional: pass `--use-jar` to invoke `cargo-horizon-mod use-jar` against a local HORIZON_HOME.
-    # The default horizon-mod.toml already declares the passive client-only [[jar]] entry
-    # with exact SHA-512 and `take = ["assets/trophymanager"]`.
-    if "--use-jar" in sys.argv:
-        HORIZON_HOME.mkdir(parents=True, exist_ok=True)
-        env = os.environ.copy()
-        env["HORIZON_HOME"] = str(HORIZON_HOME)
-        env["PATH"] = f"{cc.PORTABLE_RUST_BIN}:{env.get('PATH', '')}"
-        env["CARGO_HOME"] = str(cc.SHARED_CARGO_HOME)
-        cmd = [
-            str(cc.CARGO_HORIZON_MOD),
-            "horizon-mod",
-            "use-jar",
-            str(JAR_PATH),
-            "--take",
-            "assets/trophymanager",
-        ]
-        res = subprocess.run(cmd, cwd=str(MOD_DIR), env=env, text=True, capture_output=True)
-        if res.returncode != 0:
-            raise RuntimeError(f"use-jar failed: {res.stderr.strip() or res.stdout.strip()}")
-        print(f"[ARR] use-jar ok: {res.stdout.strip()}")
-    else:
-        print("[ARR] Clean-room vanilla fallback model defs written (pass --use-jar for local external [[jar]] layer).")
+    sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
+    import cleanroom_art as ca
+    ca.write_lang(MOD_DIR, "trophymanager", ["trophy"], [])
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR", f"unexpected asset policy: {ASSET_POLICY}"
+    assert ASSET_POLICY == "CLEAN_ROOM_ORIGINAL", f"unexpected asset policy: {ASSET_POLICY}"
     count = write_clean_room_data()
-    wire_arr_jar()
-    print(f"[ARR_USE_JAR] wrote {count} clean-room data files and clean-room vanilla fallback model defs (0 upstream assets copied).")
+    write_clean_room_assets()
+    print(f"[CLEAN_ROOM_ORIGINAL] wrote {count} clean-room data files, fallback model defs, and lang (0 [[jar]] deps).")
 
 
 if __name__ == "__main__":

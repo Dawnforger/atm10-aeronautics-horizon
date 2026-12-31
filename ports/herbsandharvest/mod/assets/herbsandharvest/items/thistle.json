@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/thistle"
+    "model": "herbsandharvest:block/thistle"
   }
 }

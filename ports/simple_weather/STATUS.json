@@ -2,7 +2,7 @@
   "port_id": "simple_weather",
   "pkg_id": "simple_weather",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 90,
   "tests_summary": "logic: 14/14 passed; FakeHost/SDK: 12/12 passed; horizon-mod check --uses & fits: pass (portable native-1 .hmod, 30551B, SHA-256 95ee0151cc80cd90a8fecd163e94af7e9a17dfa0c9493f52a2f42a1d129bd951); texture_audit: 100% ok=True arr=0; wave_verify.py 29/29 passed (6.14s, 0 log errors)",

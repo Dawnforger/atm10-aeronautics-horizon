@@ -1,10 +1,1 @@
-{
-  "type": "minecraft:crafting_shapeless",
-  "ingredients": [
-    "productivebees:bee_bomb",
-    "minecraft:redstone"
-  ],
-  "result": {
-    "id": "productivebees:bee_bomb_angry"
-  }
-}
+{"type":"minecraft:crafting_shapeless","ingredients":["productivebees:bee_bomb","minecraft:redstone"],"result":{"id":"productivebees:bee_bomb_angry"}}

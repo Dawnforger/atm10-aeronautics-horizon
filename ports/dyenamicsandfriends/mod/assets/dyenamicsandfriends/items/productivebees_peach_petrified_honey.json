@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamicsandfriends:item/productivebees_peach_petrified_honey"
+    "model": "dyenamicsandfriends:block/cr/productivebees_peach_petrified_honey"
   }
 }

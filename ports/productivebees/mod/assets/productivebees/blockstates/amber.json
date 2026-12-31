@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "productivebees:block/amber"
-    }
-  }
-}
+{"variants":{"":{"model":"productivebees:block/amber"}}}

@@ -19,10 +19,10 @@ use rfd::{FileDialog, MessageButtons, MessageDialog, MessageDialogResult, Messag
 use sha2::{Digest, Sha256, Sha512};
 use zip::ZipArchive;
 
-const DEFAULT_ZIP_NAME: &str = "atm10a-tester-instance-v0.2.1.zip";
+const DEFAULT_ZIP_NAME: &str = "atm10a-tester-instance-v0.3.0.zip";
 const DEFAULT_ZIP_URL: &str =
-    "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.2.1-alpha.1/atm10a-tester-instance-v0.2.1.zip";
-const DEFAULT_ZIP_SHA256: &str = "6cf02688f811b638f80ebc9a871220fc0e67eb803aac38d4fbc94b89f10508f4";
+    "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.3.0-alpha.1/atm10a-tester-instance-v0.3.0.zip";
+const DEFAULT_ZIP_SHA256: &str = "bd2f726286921df126641a1f42c90b589a50e81fd41c39bc293044aa102fe113";
 const COMPAT_PACK_ENTRY: &str = "file/atm10a_26_4_1_registry_item_models.zip";
 const HORIZON_TARGET_VERSION: &str = "nightly-2026-12-25-0342a42";
 const INSTALLER_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -107,71 +107,6 @@ fn default_instance_dir() -> PathBuf {
         }
         PathBuf::from("horizon/instances/atm10a-live")
     }
-}
-
-fn guess_atm10a_mods_dirs() -> Vec<PathBuf> {
-    let mut roots = Vec::new();
-    #[cfg(target_os = "windows")]
-    {
-        if let Some(profile) = env::var_os("USERPROFILE") {
-            let p = PathBuf::from(profile);
-            roots.push(p.join("curseforge").join("minecraft").join("Instances"));
-            roots.push(
-                p.join("Documents")
-                    .join("curseforge")
-                    .join("minecraft")
-                    .join("Instances"),
-            );
-        }
-        if let Some(appdata) = env::var_os("APPDATA") {
-            let a = PathBuf::from(appdata);
-            roots.push(a.join("PrismLauncher").join("instances"));
-            roots.push(a.join("ATLauncher").join("instances"));
-            roots.push(a.join("ModrinthApp").join("profiles"));
-            roots.push(a.join("com.modrinth.theseus").join("profiles"));
-        }
-    }
-    #[cfg(not(target_os = "windows"))]
-    {
-        if let Some(home) = env::var_os("HOME") {
-            let h = PathBuf::from(home);
-            roots.push(h.join("curseforge/minecraft/Instances"));
-            roots.push(h.join("Documents/curseforge/minecraft/Instances"));
-            roots.push(h.join(".local/share/PrismLauncher/instances"));
-            roots.push(h.join(".local/share/ATLauncher/instances"));
-            roots.push(h.join(".var/app/org.prismlauncher.PrismLauncher/data/PrismLauncher/instances"));
-            roots.push(h.join(".local/share/ModrinthApp/profiles"));
-            roots.push(h.join("Library/Application Support/PrismLauncher/instances"));
-        }
-    }
-
-    let mut found = Vec::new();
-    for root in roots {
-        let Ok(entries) = fs::read_dir(&root) else {
-            continue;
-        };
-        for entry in entries.flatten() {
-            let child = entry.path();
-            if !child.is_dir() {
-                continue;
-            }
-            let name = child
-                .file_name()
-                .map(|s| s.to_string_lossy().to_lowercase())
-                .unwrap_or_default();
-            if name.contains("atm10") || name.contains("aeronautics") || name.contains("all the mods") {
-                for rel in ["mods", "minecraft/mods", ".minecraft/mods"] {
-                    let cand = child.join(rel);
-                    if cand.is_dir() {
-                        found.push(cand);
-                    }
-                }
-            }
-        }
-    }
-    found.sort();
-    found.dedup();
-    found
 }
 
 fn sha512_file(path: &Path) -> io::Result<String> {
@@ -632,51 +567,22 @@ fn run() -> io::Result<()> {
         let _ = fs::remove_file(tmp);
     }
 
-    // 4. Stage any required upstream [[jar]] files (skipped cleanly when none exist!).
+    // 4. Optional silent jar staging (0 CurseForge jars needed in v0.3.0+!).
     let needed = collect_needed_jars(&instance_dir);
     let jar_summary = if needed.is_empty() {
         "All mods are 100% standalone — 0 upstream jars required!".to_string()
-    } else {
-        let mut sources = Vec::new();
-        if let Some(s) = args.mods_source {
-            sources.push(s);
-        } else {
-            sources.extend(guess_atm10a_mods_dirs());
-        }
+    } else if let Some(src) = args.mods_source {
         let jars_out = instance_dir.join("jars");
-        let (mut already, mut copied, mut remaining) = stage_jars_from_dirs(&sources, &needed, &jars_out)?;
-
-        if remaining > 0 && !args.no_gui {
-            let msg = format!(
-                "Staged {}/{} required upstream jars automatically.\n\nIf you have ATM10 Aeronautics installed in CurseForge / Prism / ATLauncher, click Yes to select its 'mods' folder and copy the remaining jars.\n\nClick No to skip (Horizon Launcher 0.2.168+ will auto-download any Modrinth jars when you click Play).",
-                already + copied,
-                needed.len()
-            );
-            let choice = MessageDialog::new()
-                .set_level(MessageLevel::Info)
-                .set_title("Stage ATM10A Mod Jars")
-                .set_description(&msg)
-                .set_buttons(MessageButtons::YesNo)
-                .show();
-            if choice == MessageDialogResult::Yes
-                && let Some(picked) = FileDialog::new()
-                    .set_title("Select your ATM10 Aeronautics 'mods' folder")
-                    .pick_folder()
-            {
-                let (_a2, c2, rem2) = stage_jars_from_dirs(&[picked], &needed, &jars_out)?;
-                copied += c2;
-                remaining = rem2;
-                already = needed.len().saturating_sub(copied + remaining);
-            }
-        }
-
+        let (already, copied, remaining) = stage_jars_from_dirs(&[src], &needed, &jars_out)?;
         format!(
-            "Upstream jars staged: {} / {} ({} newly copied, {} already present).\nRemaining ({} jars): Horizon Launcher 0.2.168+ auto-downloads Modrinth-hosted jars when you click Play.",
+            "0 CurseForge jars required! Staged {}/{} local jars ({copied} copied, {already} already present).\nRemaining ({remaining} Modrinth jars): Horizon Launcher 0.2.168+ downloads them in 1 click when you press Play.",
             already + copied,
-            needed.len(),
-            copied,
-            already,
-            remaining
+            needed.len()
+        )
+    } else {
+        format!(
+            "0 CurseForge jars required — no ATM10A install needed!\nHorizon Launcher 0.2.168+ downloads all {} remaining Modrinth jars automatically in 1 click when you press Play.",
+            needed.len()
         )
     };
 

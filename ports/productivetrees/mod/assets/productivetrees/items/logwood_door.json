@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/logwood_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/logwood_door_bottom_left"}}

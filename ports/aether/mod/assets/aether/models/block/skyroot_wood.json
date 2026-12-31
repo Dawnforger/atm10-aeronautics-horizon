@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aether:block/skyroot_wood_top",
+    "side": "aether:block/skyroot_wood"
+  }
+}

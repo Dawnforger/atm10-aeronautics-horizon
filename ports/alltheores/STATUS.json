@@ -2,7 +2,7 @@
   "port_id": "alltheores",
   "pkg_id": "alltheores",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 90,
   "tests_summary": "11/11 logic tests + 13/13 FakeHost/data-integrity SDK tests (0 warnings); content build (23 fluids, 17 features, 17 placed, 121 loot, 394 tags, 378 recipes, 378 recipe advancements, 358 creative tab items, 358 items/*.json, 337-texture blocks atlas); tools/audit_assets.py: 358 items + 23 fluids + 144 jar blockstates, 0 errors (models, textures, atlas, lang, ARR byte-leak); texture_audit ok=True tex=100% arr=0; .hmod built & checked portable (576672 bytes, SHA-256 b63a4ce108624a95bbb229695bf5ad923379f0ddb45854b61dd88306bb7b7def, jar SHA-512 verified)",

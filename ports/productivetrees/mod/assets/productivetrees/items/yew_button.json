@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/yew_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/yew_button_inventory"}}

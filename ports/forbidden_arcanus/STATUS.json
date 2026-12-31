@@ -2,7 +2,7 @@
   "port_id": "forbidden_arcanus",
   "pkg_id": "forbidden_arcanus",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 72,
   "tests_summary": "14 logic tests passed, 6 FakeHost SDK tests passed; cargo-horizon-mod build+check passed (343,216 bytes, SHA-256 2417ba1eb7f8..., jar SHA-512 verified); 25 block templates fixed, 22 clean-room blockstates, 9 clean-room models, 31 missing lang keys, 373-sprite blocks.json atlas, 139 block loot tables, 168 recipes, 77 tags, 168 advancements (0 c:/forge:/neoforge: refs); visual check PASS 12/12, 46/46 headless steps passed",

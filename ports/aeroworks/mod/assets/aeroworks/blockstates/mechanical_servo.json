@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "aeroworks:block/mechanical_servo"
+    }
+  }
+}

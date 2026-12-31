@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/brown_amber_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/brown_amber_slab"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/bamboo_hive"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/bamboo_hive"}}

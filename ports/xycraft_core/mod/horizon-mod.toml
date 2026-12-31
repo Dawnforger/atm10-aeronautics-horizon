@@ -12,10 +12,3 @@ namespaces = ["xycraft"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "xycraft_core"
-version = "0.7.53"
-sha512 = "745676905fa84c980cf0840e05ea9cfd0d957bd6cb213d6a815a67ace255682d5ef30d73e6e0e50372ff9dad134193d0efc23cc4e285e2ecaffb03e67ccd2cac"
-url = "https://mediafilez.forgecdn.net/files/6872/525/xycraft_core-0.7.53-all.jar"
-take = ["assets/xycraft_core"]

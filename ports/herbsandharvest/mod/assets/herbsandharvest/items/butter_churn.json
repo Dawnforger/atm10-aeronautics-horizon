@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/butter_churn"
+    "model": "herbsandharvest:block/butter_churn"
   }
 }

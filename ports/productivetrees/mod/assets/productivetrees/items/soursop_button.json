@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/soursop_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/soursop_button_inventory"}}

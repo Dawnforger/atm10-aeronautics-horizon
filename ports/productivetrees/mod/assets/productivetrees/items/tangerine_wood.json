@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/tangerine_wood"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/tangerine_wood"}}

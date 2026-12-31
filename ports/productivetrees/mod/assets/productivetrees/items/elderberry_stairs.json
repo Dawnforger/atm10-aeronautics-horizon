@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/elderberry_stairs"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/elderberry_stairs"}}

@@ -1,18 +1,1 @@
-{
-  "type": "minecraft:block",
-  "pools": [
-    {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "productivebees:advanced_mangrove_beehive"
-        }
-      ],
-      "rolls": 1
-    }
-  ],
-  "random_sequence": "productivebees:blocks/advanced_mangrove_beehive"
-}
+{"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"productivebees:advanced_mangrove_beehive"}],"rolls":1}],"random_sequence":"productivebees:blocks/advanced_mangrove_beehive"}

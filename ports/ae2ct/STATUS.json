@@ -2,7 +2,7 @@
   "port_id": "ae2ct",
   "pkg_id": "ae2ct",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 78,
   "tests_summary": "21/21 logic, 13/13 FakeHost/UI, 23/23 headless (7.07s, 0 log errors; loose/compact tree, unique tooltips, PNG export 644,573 B), texture_audit 100% (0 blocks, 0 ARR leaks), dist/ae2ct.hmod 37,881 B portable",

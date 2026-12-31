@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/mini_lights_horizontal"
+    "model": "merrymaking:block/mini_lights_horizontal"
   }
 }

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/coconut_sprout"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/coconut_sprout"}}

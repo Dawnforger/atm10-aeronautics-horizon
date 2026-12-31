@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/cyan_counter"
+    "model": "cookingforblockheads:block/cyan_counter"
   }
 }

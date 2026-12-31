@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/cherry_mantel"
+    "model": "merrymaking:block/cherry_mantel"
   }
 }

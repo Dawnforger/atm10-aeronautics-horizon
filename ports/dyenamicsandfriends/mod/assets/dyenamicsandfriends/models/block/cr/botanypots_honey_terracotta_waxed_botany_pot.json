@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tcw_honey",
+    "side": "dyenamicsandfriends:block/cr_bp_tc_honey",
     "top": "dyenamicsandfriends:block/cr_bp_top_honey",
-    "particle": "dyenamicsandfriends:block/cr_bp_tcw_honey"
+    "particle": "dyenamicsandfriends:block/cr_bp_tc_honey"
   },
   "elements": [
     {

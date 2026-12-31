@@ -20,11 +20,19 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/peach_candle"
+      "resource": "dyenamics:block/peach_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/peach_candle_lit"
+      "resource": "dyenamics:block/peach_rockwool"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dyenamics:block/peach_terracotta"
+    },
+    {
+      "type": "minecraft:single",
+      "resource": "dyenamics:block/peach_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -36,7 +44,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/peach_glazed_terracotta"
+      "resource": "dyenamics:block/peach_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -44,35 +52,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/peach_stained_glass"
+      "resource": "dyenamics:block/peach_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/peach_stained_glass_pane_top"
+      "resource": "dyenamics:block/aquamarine_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/peach_terracotta"
+      "resource": "dyenamics:block/aquamarine_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/peach_wool"
+      "resource": "dyenamics:block/aquamarine_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/peach"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/peach"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/aquamarine_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/aquamarine_candle_lit"
+      "resource": "dyenamics:block/aquamarine_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -84,7 +80,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/aquamarine_glazed_terracotta"
+      "resource": "dyenamics:block/aquamarine_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -92,35 +88,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/aquamarine_stained_glass"
+      "resource": "dyenamics:block/aquamarine_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/aquamarine_stained_glass_pane_top"
+      "resource": "dyenamics:block/fluorescent_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/aquamarine_terracotta"
+      "resource": "dyenamics:block/fluorescent_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/aquamarine_wool"
+      "resource": "dyenamics:block/fluorescent_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/aquamarine"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/aquamarine"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/fluorescent_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/fluorescent_candle_lit"
+      "resource": "dyenamics:block/fluorescent_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -132,7 +116,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/fluorescent_glazed_terracotta"
+      "resource": "dyenamics:block/fluorescent_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -140,35 +124,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/fluorescent_stained_glass"
+      "resource": "dyenamics:block/fluorescent_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/fluorescent_stained_glass_pane_top"
+      "resource": "dyenamics:block/mint_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/fluorescent_terracotta"
+      "resource": "dyenamics:block/mint_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/fluorescent_wool"
+      "resource": "dyenamics:block/mint_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/fluorescent"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/fluorescent"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/mint_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/mint_candle_lit"
+      "resource": "dyenamics:block/mint_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -180,7 +152,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/mint_glazed_terracotta"
+      "resource": "dyenamics:block/mint_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -188,35 +160,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/mint_stained_glass"
+      "resource": "dyenamics:block/mint_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/mint_stained_glass_pane_top"
+      "resource": "dyenamics:block/maroon_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/mint_terracotta"
+      "resource": "dyenamics:block/maroon_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/mint_wool"
+      "resource": "dyenamics:block/maroon_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/mint"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/mint"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/maroon_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/maroon_candle_lit"
+      "resource": "dyenamics:block/maroon_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -228,7 +188,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/maroon_glazed_terracotta"
+      "resource": "dyenamics:block/maroon_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -236,35 +196,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/maroon_stained_glass"
+      "resource": "dyenamics:block/maroon_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/maroon_stained_glass_pane_top"
+      "resource": "dyenamics:block/bubblegum_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/maroon_terracotta"
+      "resource": "dyenamics:block/bubblegum_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/maroon_wool"
+      "resource": "dyenamics:block/bubblegum_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/maroon"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/maroon"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/bubblegum_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/bubblegum_candle_lit"
+      "resource": "dyenamics:block/bubblegum_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -276,7 +224,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/bubblegum_glazed_terracotta"
+      "resource": "dyenamics:block/bubblegum_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -284,35 +232,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/bubblegum_stained_glass"
+      "resource": "dyenamics:block/bubblegum_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/bubblegum_stained_glass_pane_top"
+      "resource": "dyenamics:block/lavender_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/bubblegum_terracotta"
+      "resource": "dyenamics:block/lavender_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/bubblegum_wool"
+      "resource": "dyenamics:block/lavender_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/bubblegum"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/bubblegum"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/lavender_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/lavender_candle_lit"
+      "resource": "dyenamics:block/lavender_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -324,7 +260,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/lavender_glazed_terracotta"
+      "resource": "dyenamics:block/lavender_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -332,35 +268,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/lavender_stained_glass"
+      "resource": "dyenamics:block/lavender_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/lavender_stained_glass_pane_top"
+      "resource": "dyenamics:block/persimmon_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/lavender_terracotta"
+      "resource": "dyenamics:block/persimmon_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/lavender_wool"
+      "resource": "dyenamics:block/persimmon_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/lavender"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/lavender"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/persimmon_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/persimmon_candle_lit"
+      "resource": "dyenamics:block/persimmon_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -372,7 +296,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/persimmon_glazed_terracotta"
+      "resource": "dyenamics:block/persimmon_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -380,35 +304,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/persimmon_stained_glass"
+      "resource": "dyenamics:block/persimmon_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/persimmon_stained_glass_pane_top"
+      "resource": "dyenamics:block/cherenkov_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/persimmon_terracotta"
+      "resource": "dyenamics:block/cherenkov_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/persimmon_wool"
+      "resource": "dyenamics:block/cherenkov_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/persimmon"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/persimmon"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/cherenkov_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/cherenkov_candle_lit"
+      "resource": "dyenamics:block/cherenkov_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -420,7 +332,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/cherenkov_glazed_terracotta"
+      "resource": "dyenamics:block/cherenkov_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -428,35 +340,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/cherenkov_stained_glass"
+      "resource": "dyenamics:block/cherenkov_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/cherenkov_stained_glass_pane_top"
+      "resource": "dyenamics:block/amber_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/cherenkov_terracotta"
+      "resource": "dyenamics:block/amber_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/cherenkov_wool"
+      "resource": "dyenamics:block/amber_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/cherenkov"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/cherenkov"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/amber_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/amber_candle_lit"
+      "resource": "dyenamics:block/amber_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -468,7 +368,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/amber_glazed_terracotta"
+      "resource": "dyenamics:block/amber_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -476,35 +376,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/amber_stained_glass"
+      "resource": "dyenamics:block/amber_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/amber_stained_glass_pane_top"
+      "resource": "dyenamics:block/honey_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/amber_terracotta"
+      "resource": "dyenamics:block/honey_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/amber_wool"
+      "resource": "dyenamics:block/honey_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/amber"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/amber"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/honey_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/honey_candle_lit"
+      "resource": "dyenamics:block/honey_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -516,7 +404,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/honey_glazed_terracotta"
+      "resource": "dyenamics:block/honey_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -524,35 +412,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/honey_stained_glass"
+      "resource": "dyenamics:block/honey_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/honey_stained_glass_pane_top"
+      "resource": "dyenamics:block/ultramarine_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/honey_terracotta"
+      "resource": "dyenamics:block/ultramarine_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/honey_wool"
+      "resource": "dyenamics:block/ultramarine_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/honey"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/honey"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/ultramarine_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/ultramarine_candle_lit"
+      "resource": "dyenamics:block/ultramarine_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -564,7 +440,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/ultramarine_glazed_terracotta"
+      "resource": "dyenamics:block/ultramarine_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -572,35 +448,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/ultramarine_stained_glass"
+      "resource": "dyenamics:block/ultramarine_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/ultramarine_stained_glass_pane_top"
+      "resource": "dyenamics:block/spring_green_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/ultramarine_terracotta"
+      "resource": "dyenamics:block/spring_green_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/ultramarine_wool"
+      "resource": "dyenamics:block/spring_green_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/ultramarine"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/ultramarine"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/spring_green_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/spring_green_candle_lit"
+      "resource": "dyenamics:block/spring_green_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -612,7 +476,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/spring_green_glazed_terracotta"
+      "resource": "dyenamics:block/spring_green_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -620,35 +484,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/spring_green_stained_glass"
+      "resource": "dyenamics:block/spring_green_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/spring_green_stained_glass_pane_top"
+      "resource": "dyenamics:block/rose_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/spring_green_terracotta"
+      "resource": "dyenamics:block/rose_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/spring_green_wool"
+      "resource": "dyenamics:block/rose_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/spring_green"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/spring_green"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/rose_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/rose_candle_lit"
+      "resource": "dyenamics:block/rose_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -660,7 +512,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/rose_glazed_terracotta"
+      "resource": "dyenamics:block/rose_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -668,35 +520,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/rose_stained_glass"
+      "resource": "dyenamics:block/rose_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/rose_stained_glass_pane_top"
+      "resource": "dyenamics:block/navy_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/rose_terracotta"
+      "resource": "dyenamics:block/navy_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/rose_wool"
+      "resource": "dyenamics:block/navy_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/rose"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/rose"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/navy_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/navy_candle_lit"
+      "resource": "dyenamics:block/navy_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -708,7 +548,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/navy_glazed_terracotta"
+      "resource": "dyenamics:block/navy_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -716,35 +556,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/navy_stained_glass"
+      "resource": "dyenamics:block/navy_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/navy_stained_glass_pane_top"
+      "resource": "dyenamics:block/icy_blue_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/navy_terracotta"
+      "resource": "dyenamics:block/icy_blue_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/navy_wool"
+      "resource": "dyenamics:block/icy_blue_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/navy"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/navy"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/icy_blue_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/icy_blue_candle_lit"
+      "resource": "dyenamics:block/icy_blue_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -756,7 +584,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/icy_blue_glazed_terracotta"
+      "resource": "dyenamics:block/icy_blue_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -764,35 +592,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/icy_blue_stained_glass"
+      "resource": "dyenamics:block/icy_blue_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/icy_blue_stained_glass_pane_top"
+      "resource": "dyenamics:block/wine_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/icy_blue_terracotta"
+      "resource": "dyenamics:block/wine_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/icy_blue_wool"
+      "resource": "dyenamics:block/wine_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/icy_blue"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/icy_blue"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/wine_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/wine_candle_lit"
+      "resource": "dyenamics:block/wine_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -804,7 +620,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/wine_glazed_terracotta"
+      "resource": "dyenamics:block/wine_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -812,35 +628,23 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/wine_stained_glass"
+      "resource": "dyenamics:block/wine_candle"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/wine_stained_glass_pane_top"
+      "resource": "dyenamics:block/conifer_wool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/wine_terracotta"
+      "resource": "dyenamics:block/conifer_rockwool"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/wine_wool"
+      "resource": "dyenamics:block/conifer_terracotta"
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/wine"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/wine"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/conifer_candle"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/conifer_candle_lit"
+      "resource": "dyenamics:block/conifer_glazed_terracotta"
     },
     {
       "type": "minecraft:single",
@@ -852,7 +656,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/conifer_glazed_terracotta"
+      "resource": "dyenamics:block/conifer_stained_glass"
     },
     {
       "type": "minecraft:single",
@@ -860,27 +664,7 @@
     },
     {
       "type": "minecraft:single",
-      "resource": "dyenamics:block/conifer_stained_glass"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/conifer_stained_glass_pane_top"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/conifer_terracotta"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:block/conifer_wool"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/bed/conifer"
-    },
-    {
-      "type": "minecraft:single",
-      "resource": "dyenamics:entity/shulker/conifer"
+      "resource": "dyenamics:block/conifer_candle"
     }
   ]
 }

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/aquamarine_rockwool"
+    "model": "dyenamics:block/aquamarine_rockwool"
   }
 }

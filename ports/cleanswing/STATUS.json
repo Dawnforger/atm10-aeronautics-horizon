@@ -2,7 +2,7 @@
   "port_id": "cleanswing",
   "pkg_id": "cleanswing",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "ready_for_review",
   "parity_pct": 95,
   "tests_summary": "14 logic tests passed; 7 FakeHost/SDK tests passed; cargo-horizon-mod build + check (incl. verified [[jar]] SHA-512) passed; 0 warnings; texture_audit 100% (0 ARR leaks); wave_verify.py 42/42 passed (8.95s, 0 log errors)",

@@ -3,7 +3,7 @@
 //! Pure domain rules live in `rules.rs` (zero Horizon types, unit-tested in `tests/logic/`).
 //! Horizon host glue and event handlers live here and in `game.rs`.
 //!
-//! Asset policy: `ARR_USE_JAR` — zero upstream textures/models/sounds/lang files are copied.
+//! Asset policy: `CLEAN_ROOM_ORIGINAL` — 100% standalone clean-room assets (zero `[[jar]]`).
 //! Shiny mobs are marked with the persistent `shiny:shiny` tag, display name `"Shiny <Mob>"`,
 //! glowing outline, amethyst spawn chime, and a clean-room animated golden-iridescent client
 //! tint via `render_living_tint`. The 5 shiny mob buckets use clean-room procedural icons.

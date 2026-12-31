@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/fruit_leaves"
+    "model": "herbsandharvest:block/fruit_leaves"
   }
 }

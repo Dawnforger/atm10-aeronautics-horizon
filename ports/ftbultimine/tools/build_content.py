@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room functional data tags for FTB Ultimine (`ftbultimine`).
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 No upstream textures, models, sounds, lang files, or tag files are copied from the jar.
 Only clean-room functional JSON tags under `data/ftbultimine/tags/` are generated so
 server/data-pack integrations can customize block/tool allow & deny lists.
@@ -95,7 +95,7 @@ def main():
         entries = list(assets_dir.rglob("*"))
         if any(p.is_file() for p in entries):
             raise SystemExit(
-                f"ARR_USE_JAR violation: unexpected asset files in {assets_dir}"
+                f"CLEAN_ROOM_ORIGINAL violation: unexpected asset files in {assets_dir}"
             )
 
     written = 0

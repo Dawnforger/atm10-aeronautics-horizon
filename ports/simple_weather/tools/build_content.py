@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon assets for Simple Weather (`simple_weather`).
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 IMPORTANT: This script NEVER reads or copies any texture, model, sound, or lang
 file from the upstream jar. It synthesizes 100% original clean-room procedural
 particle assets required by Horizon's particle provider system.

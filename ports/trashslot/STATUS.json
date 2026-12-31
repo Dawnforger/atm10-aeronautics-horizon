@@ -2,7 +2,7 @@
   "port_id": "trashslot",
   "pkg_id": "trashslot",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 93,
   "declared_blocks": 0,

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/candlenut_log"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/candlenut_log"}}

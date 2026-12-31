@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/nether_brick_nest"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/nether_brick_nest"}}

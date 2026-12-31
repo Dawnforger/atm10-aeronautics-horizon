@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/blackthorn_fence"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/blackthorn_fence_inventory"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/clove_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/clove_button_inventory"}}

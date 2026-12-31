@@ -2,7 +2,7 @@
   "port_id": "sussysniffers",
   "pkg_id": "sussysniffers",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 72,
   "tests_summary": "13 logic tests passed, 9 FakeHost SDK tests passed; content build + horizon-mod build (portable) passed; texture_audit 100% (arr_leaks=0); wave_verify.py 24/24 passed (5.22s, 0 log errors, live bedrock variant tag + tracked=1); horizon-mod check fails solely on Modrinth SHA-512 lookup for CurseForge jar",

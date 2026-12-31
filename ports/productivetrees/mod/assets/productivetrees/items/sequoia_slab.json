@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/sequoia_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/sequoia_slab"}}

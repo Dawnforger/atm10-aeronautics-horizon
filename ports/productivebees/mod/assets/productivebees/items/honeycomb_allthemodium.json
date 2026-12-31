@@ -1,16 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/configurable_honeycomb",
-    "tints": [
-      {
-        "type": "minecraft:constant",
-        "value": -855473
-      },
-      {
-        "type": "minecraft:constant",
-        "value": -3123169
-      }
-    ]
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:item/configurable_honeycomb","tints":[{"type":"minecraft:constant","value":-855473},{"type":"minecraft:constant","value":-3123169}]}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/nutmeg_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/nutmeg_slab"}}

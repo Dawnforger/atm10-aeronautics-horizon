@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/almond_log"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/almond_log"}}

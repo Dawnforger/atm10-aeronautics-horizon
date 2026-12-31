@@ -1,6 +1,1 @@
-{
-  "parent": "minecraft:item/generated",
-  "textures": {
-    "layer0": "productivetrees:item/pollen_sieve"
-  }
-}
+{"parent":"minecraft:item/generated","textures":{"layer0":"productivetrees:item/upgrade_pollen_sieve"}}

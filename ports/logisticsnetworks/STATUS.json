@@ -2,7 +2,7 @@
   "port_id": "logisticsnetworks",
   "pkg_id": "logisticsnetworks",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 62,
   "declared_blocks": 2,

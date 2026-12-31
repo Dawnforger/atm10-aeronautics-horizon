@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/holly_sapling"
+    "model": "merrymaking:block/holly_sapling"
   }
 }

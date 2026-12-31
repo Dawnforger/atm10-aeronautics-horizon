@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamicsandfriends:item/handcrafted_peach_cushion"
+    "model": "dyenamicsandfriends:block/cr/handcrafted_peach_cushion"
   }
 }

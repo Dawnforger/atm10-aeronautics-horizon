@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/cherry_wood_nest"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/cherry_wood_nest"}}

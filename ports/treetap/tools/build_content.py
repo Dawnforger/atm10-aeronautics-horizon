@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate clean-room Horizon 26.4.1 content & procedural assets for Tree Tap (`treetap`).
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 STRICTLY CLEAN-ROOM: This script NEVER copies textures, models, sounds, or lang files
 from the upstream jar. Every asset under `mod/assets/treetap/` is procedurally generated
 here, and every declaration under `mod/data/` is authored clean-room in Horizon 26.4.1 format.

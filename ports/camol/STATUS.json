@@ -2,7 +2,7 @@
   "port_id": "camol",
   "pkg_id": "camol",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 84,
   "tests_summary": "13/13 logic + 10/10 FakeHost SDK + content build (29 files) + texture_audit 100% ok=True + portable .hmod rebuilt (0 warnings, NOTICE bundled)",

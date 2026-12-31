@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/cryo_stasis"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/cryo_stasis"}}

@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_tcw_ultramarine",
+    "side": "dyenamicsandfriends:block/cr_bp_tc_ultramarine",
     "top": "dyenamicsandfriends:block/cr_bp_top_ultramarine",
-    "particle": "dyenamicsandfriends:block/cr_bp_tcw_ultramarine"
+    "particle": "dyenamicsandfriends:block/cr_bp_tc_ultramarine"
   },
   "elements": [
     {

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/topper"
+    "model": "merrymaking:block/topper"
   }
 }

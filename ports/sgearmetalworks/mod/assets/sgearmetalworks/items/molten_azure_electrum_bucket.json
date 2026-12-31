@@ -1,11 +1,6 @@
 {
   "model": {
-    "type": "neoforge:fluid_container",
-    "fluid": "sgearmetalworks:molten_azure_electrum",
-    "textures": {
-      "base": "minecraft:item/bucket",
-      "fluid": "neoforge:item/mask/bucket_fluid",
-      "cover": "neoforge:item/mask/bucket_fluid_cover"
-    }
+    "type": "minecraft:model",
+    "model": "sgearmetalworks:item/molten_azure_electrum_bucket"
   }
 }

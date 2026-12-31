@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "reliquary"
-version = "2.0.81"
-sha512 = "da8683e2ce9fee8f3eef3c057e2125c7b0b53a28547e6b58336b7399e876c8734d5b81e2059b4e50ac1e87ff4ff246b0b69833b41e36eb675a5a3e0f2d6e5e32"
-take = ["assets/reliquary", "assets/minecraft/atlases"]

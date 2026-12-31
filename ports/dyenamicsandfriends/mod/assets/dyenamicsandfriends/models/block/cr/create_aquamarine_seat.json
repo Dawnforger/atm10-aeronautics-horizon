@@ -1,8 +1,8 @@
 {
   "textures": {
-    "top": "dyenamicsandfriends:block/create/seat/top_aquamarine",
-    "side": "dyenamicsandfriends:block/create/seat/side_aquamarine",
-    "particle": "dyenamicsandfriends:block/create/seat/top_aquamarine"
+    "top": "dyenamicsandfriends:block/cr_create_seat_top_aquamarine",
+    "side": "dyenamicsandfriends:block/cr_create_seat_side_aquamarine",
+    "particle": "dyenamicsandfriends:block/cr_create_seat_top_aquamarine"
   },
   "elements": [
     {

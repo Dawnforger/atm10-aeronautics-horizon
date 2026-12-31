@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/yew_stairs"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/yew_stairs"}}

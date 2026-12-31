@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/grapefruit_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/grapefruit_door_bottom_left"}}

@@ -1,16 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GIG",
-    "GNG",
-    "GGG"
-  ],
-  "key": {
-    "G": "minecraft:gold_nugget",
-    "I": "minecraft:iron_bars",
-    "N": "minecraft:note_block"
-  },
-  "result": {
-    "id": "productivebees:nest_locator"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["GIG","GNG","GGG"],"key":{"G":"minecraft:gold_nugget","I":"minecraft:iron_bars","N":"minecraft:note_block"},"result":{"id":"productivebees:nest_locator"}}

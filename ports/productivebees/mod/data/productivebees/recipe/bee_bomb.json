@@ -1,14 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "GCP"
-  ],
-  "key": {
-    "G": "minecraft:glass_bottle",
-    "C": "productivebees:bee_cage",
-    "P": "minecraft:gunpowder"
-  },
-  "result": {
-    "id": "productivebees:bee_bomb"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["GCP"],"key":{"G":"minecraft:glass_bottle","C":"productivebees:bee_cage","P":"minecraft:gunpowder"},"result":{"id":"productivebees:bee_bomb"}}

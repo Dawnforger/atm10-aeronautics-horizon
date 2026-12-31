@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/bull_pine_fence"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/bull_pine_fence_inventory"}}

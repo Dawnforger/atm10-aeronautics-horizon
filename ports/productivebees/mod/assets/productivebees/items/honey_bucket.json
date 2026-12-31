@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "minecraft:item/honey_bottle"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:item/honey_bucket"}}

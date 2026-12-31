@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/iron_wreath_door"
+    "model": "merrymaking:block/iron_wreath_door"
   }
 }

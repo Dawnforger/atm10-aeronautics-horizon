@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "minecraft:item/netherite_ingot"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:item/upgrade_productivity_4"}}

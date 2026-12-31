@@ -1,16 +1,1 @@
-{
-  "variants": {
-    "axis=y": {
-      "model": "productivebees:block/nest/jungle_wood_nest"
-    },
-    "axis=z": {
-      "model": "productivebees:block/nest/jungle_wood_nest",
-      "x": 90
-    },
-    "axis=x": {
-      "model": "productivebees:block/nest/jungle_wood_nest",
-      "x": 90,
-      "y": 90
-    }
-  }
-}
+{"variants":{"axis=y":{"model":"productivebees:block/jungle_wood_nest"},"axis=z":{"model":"productivebees:block/jungle_wood_nest","x":90},"axis=x":{"model":"productivebees:block/jungle_wood_nest","x":90,"y":90}}}

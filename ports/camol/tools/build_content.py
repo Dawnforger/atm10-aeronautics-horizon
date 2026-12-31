@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate 100% clean-room mod/assets and mod/data for Camol (`camol`).
 
-Asset policy: ARR_USE_JAR
+Asset policy: CLEAN_ROOM_ORIGINAL
 - Upstream JAR assets (textures, models, sounds, lang) are NEVER extracted or copied.
 - All textures are procedurally generated pixel art (clean-room).
 - All models, blockstates, lang strings, Horizon declarations, tags, recipes,
@@ -17,7 +17,7 @@ from pathlib import Path
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
 NS = "camol"
-ASSET_POLICY = "ARR_USE_JAR"
+ASSET_POLICY = "CLEAN_ROOM_ORIGINAL"
 
 
 def write_json(path: Path, data: object) -> None:

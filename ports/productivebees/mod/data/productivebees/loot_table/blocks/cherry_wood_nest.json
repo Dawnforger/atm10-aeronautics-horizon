@@ -1,18 +1,1 @@
-{
-  "type": "minecraft:block",
-  "pools": [
-    {
-      "condition": {
-        "type": "minecraft:survives_explosion"
-      },
-      "entries": [
-        {
-          "type": "minecraft:item",
-          "name": "productivebees:cherry_wood_nest"
-        }
-      ],
-      "rolls": 1
-    }
-  ],
-  "random_sequence": "productivebees:blocks/cherry_wood_nest"
-}
+{"type":"minecraft:block","pools":[{"condition":{"type":"minecraft:survives_explosion"},"entries":[{"type":"minecraft:item","name":"productivebees:cherry_wood_nest"}],"rolls":1}],"random_sequence":"productivebees:blocks/cherry_wood_nest"}

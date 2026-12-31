@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/kumquat"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/kumquat"}}

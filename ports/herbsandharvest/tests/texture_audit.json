@@ -1,7 +1,7 @@
 {
   "port_id": "herbsandharvest",
   "pkg_id": "herbsandharvest",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": false,
   "texture_score_pct": 100,
   "ok": true,
@@ -9,7 +9,7 @@
     "herbsandharvest"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 435,
+  "mod_asset_file_count": 1534,
   "blocks": {
     "total": 0,
     "blockstates_present": 0,
@@ -60,7 +60,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/herbsandharvest/lang/en_us.json",
       "mod:assets/herbsandharvest/lang/en_us.json"
     ],
     "creative_tabs_total": 0,

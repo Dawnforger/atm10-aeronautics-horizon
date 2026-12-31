@@ -2,7 +2,7 @@
   "port_id": "ftbfiltersystem",
   "pkg_id": "ftbfiltersystem",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 82,
   "tests_summary": "logic 14/14 passed; FakeHost SDK 11/11 passed; check.sh .hmod build + SHA-512 jar check passed (31770 bytes, portable native); texture_audit 100% ok=True (blk=0/0 itm=1/1 arr=0), headless 13/13 passed",

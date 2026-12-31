@@ -2,10 +2,10 @@
   "port_id": "shiny",
   "pkg_id": "shiny",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 85,
-  "tests_summary": "15/15 logic tests, 15/15 FakeHost SDK tests, clean-room content build (5 items + 1 data map + 6 en_us keys), texture_audit 100% ok=True arr=0, cargo-horizon-mod build+project-check PASS (34,459 B, 30 entries incl. NOTICE, portable)",
+  "tests_summary": "15/15 logic + 15/15 FakeHost SDK; CLEAN_ROOM_ORIGINAL standalone (5 itm PNGs, 5 item defs, 8 en_us keys, 0 [[jar]]); texture_audit ok=True tex=100% arr=0 furn=0 fb=0 mtex=0; dist/shiny.hmod 35228 B sha256=6115806023df92cb",
   "headless": "pass",
   "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/shiny.hmod",
   "gaps": [

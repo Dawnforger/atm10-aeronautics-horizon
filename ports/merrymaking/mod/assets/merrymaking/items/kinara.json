@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/kinara"
+    "model": "merrymaking:block/kinara"
   }
 }

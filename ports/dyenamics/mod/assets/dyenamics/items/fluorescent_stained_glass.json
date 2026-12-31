@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/fluorescent_stained_glass"
+    "model": "dyenamics:block/fluorescent_stained_glass"
   }
 }

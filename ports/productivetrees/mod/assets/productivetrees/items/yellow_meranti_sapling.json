@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/yellow_meranti_sapling"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/yellow_meranti_sapling"}}

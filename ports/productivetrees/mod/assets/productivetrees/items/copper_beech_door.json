@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/copper_beech_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/copper_beech_door_bottom_left"}}

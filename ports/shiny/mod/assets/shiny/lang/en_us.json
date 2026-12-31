@@ -4,5 +4,7 @@
   "item.shiny.shiny_cod_bucket": "Bucket of Shiny Cod",
   "item.shiny.shiny_tropical_fish_bucket": "Bucket of Shiny Tropical Fish",
   "item.shiny.shiny_axolotl_bucket": "Bucket of Shiny Axolotl",
-  "entity.shiny.shiny_ender_dragon": "Shiny Ender Dragon"
+  "entity.shiny.shiny_ender_dragon": "Shiny Ender Dragon",
+  "itemGroup.shiny": "Shiny!",
+  "itemGroup.shiny.shiny": "Shiny!"
 }

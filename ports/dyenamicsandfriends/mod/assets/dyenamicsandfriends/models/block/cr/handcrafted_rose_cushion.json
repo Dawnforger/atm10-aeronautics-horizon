@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/handcrafted/cushion/rose_cushion",
-    "particle": "dyenamicsandfriends:block/handcrafted/cushion/rose_cushion"
+    "all": "dyenamicsandfriends:block/cr_hc_cushion_rose",
+    "particle": "dyenamicsandfriends:block/cr_hc_cushion_rose"
   },
   "elements": [
     {

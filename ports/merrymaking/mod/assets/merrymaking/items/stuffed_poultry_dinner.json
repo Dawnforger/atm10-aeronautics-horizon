@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/stuffed_poultry_dinner"
+    "model": "merrymaking:block/stuffed_poultry_dinner"
   }
 }

@@ -1,7 +1,7 @@
 //! Horizon port of Mahou Tsukai (`mahoutsukai`).
 //!
 //! Clean-room Rust rewrite matching ATM10 Aeronautics `mahoutsukai-1.21.1-v1.36.29.jar`
-//! (`ARR_USE_JAR`: zero upstream asset bytes copied; client-only `[[jar]]` layer).
+//! (`CLEAN_ROOM_ORIGINAL`: zero upstream asset bytes copied; 100% original bundled assets).
 //! Pure rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
 
 pub mod rules;

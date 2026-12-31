@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/orange_petrified_honey"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/orange_petrified_honey"}}

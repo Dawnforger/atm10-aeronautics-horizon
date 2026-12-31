@@ -1,7 +1,7 @@
 {
   "port_id": "ftbchunks",
   "pkg_id": "ftbchunks",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": false,
   "texture_score_pct": 100,
   "ok": true,
@@ -46,9 +46,7 @@
     "samples": []
   },
   "lang": {
-    "sources": [
-      "jar:assets/ftbchunks/lang/en_us.json"
-    ],
+    "sources": [],
     "creative_tabs_total": 0,
     "raw_creative_tab_titles": [],
     "missing_block_keys": 0,

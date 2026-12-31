@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/rose_concrete"
+    "model": "dyenamics:block/rose_concrete"
   }
 }

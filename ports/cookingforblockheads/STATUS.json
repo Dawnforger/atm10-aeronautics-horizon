@@ -2,7 +2,7 @@
   "port_id": "cookingforblockheads",
   "pkg_id": "cookingforblockheads",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 76,
   "tests_summary": "19/19 logic + 7/7 FakeHost SDK tests; 58/58 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[]); tex=100% ok=True mtex=0 arr=0",

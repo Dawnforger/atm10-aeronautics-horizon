@@ -1,7 +1,7 @@
 {
   "port_id": "sophisticatedstorage",
   "pkg_id": "sophisticatedstorage",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -10,7 +10,7 @@
     "sophisticatedstorage"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 315,
+  "mod_asset_file_count": 557,
   "blocks": {
     "total": 59,
     "blockstates_present": 59,
@@ -97,7 +97,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/sophisticatedstorage/lang/en_us.json",
       "mod:assets/sophisticatedstorage/lang/en_us.json"
     ],
     "creative_tabs_total": 1,

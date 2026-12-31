@@ -1,16 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "HHH",
-    "HDH",
-    "HHH"
-  ],
-  "key": {
-    "H": "productivebees:petrified_honey",
-    "D": "minecraft:brown_dye"
-  },
-  "result": {
-    "id": "productivebees:brown_petrified_honey",
-    "count": 8
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["HHH","HDH","HHH"],"key":{"H":"productivebees:petrified_honey","D":"minecraft:brown_dye"},"result":{"id":"productivebees:brown_petrified_honey","count":8}}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/acacia_wreath_lights_fence"
+    "model": "merrymaking:block/acacia_wreath_lights_fence"
   }
 }

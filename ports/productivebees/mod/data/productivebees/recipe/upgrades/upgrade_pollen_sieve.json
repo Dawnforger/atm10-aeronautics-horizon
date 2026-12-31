@@ -1,15 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "FFF",
-    "FBF",
-    "FFF"
-  ],
-  "key": {
-    "F": "minecraft:string",
-    "B": "productivebees:upgrade_base"
-  },
-  "result": {
-    "id": "productivebees:upgrade_pollen_sieve"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["FFF","FBF","FFF"],"key":{"F":"minecraft:string","B":"productivebees:upgrade_base"},"result":{"id":"productivebees:upgrade_pollen_sieve"}}

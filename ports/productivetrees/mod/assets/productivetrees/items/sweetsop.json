@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/sweetsop"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/sweetsop"}}

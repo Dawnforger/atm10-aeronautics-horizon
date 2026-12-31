@@ -1,7 +1,7 @@
 {
   "port_id": "shiny",
   "pkg_id": "shiny",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -47,7 +47,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/shiny/lang/en_us.json",
       "mod:assets/shiny/lang/en_us.json"
     ],
     "creative_tabs_total": 0,

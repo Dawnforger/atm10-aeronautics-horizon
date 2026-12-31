@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "sophisticateditemactions"
-version = "0.5.18"
-sha512 = "d9b4e07e82b5213c5a9ca65704e43b2b1c9a2aac8daf31cb518cd687adc6ab07a09600adefa773f53f9d2c926b9a59682a0c9b480621828175f63887d312c8b0"
-take = ["assets/sophisticateditemactions"]

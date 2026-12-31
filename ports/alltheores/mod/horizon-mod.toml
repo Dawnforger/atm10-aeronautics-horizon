@@ -11,10 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "alltheores"
-version = "3.2.0"
-sha512 = "91df44b657455ed9ea5d532f5ea8a75bb6d0eff452c70a3aef887b90a4da37e8cb2c60442181001c7a2b56d0e2c0e8e205256eb3327fd6e0f6c96f1a5f38f0c9"
-take = ["assets/alltheores"]
-url = "https://mediafilez.forgecdn.net/files/7825/464/alltheores-3.2.0_neoforge_1.21.1.jar"

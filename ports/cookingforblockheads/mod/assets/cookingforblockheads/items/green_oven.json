@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/green_oven"
+    "model": "cookingforblockheads:block/green_oven"
   }
 }

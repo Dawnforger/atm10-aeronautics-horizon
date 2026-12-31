@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/chalice"
+    "model": "merrymaking:block/chalice"
   }
 }

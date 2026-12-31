@@ -3,7 +3,7 @@
 //! - Pure-Rust domain rules live in [`rules`] (zero Horizon types, unit-tested in `tests/logic/`).
 //! - Complete clean-room block/item catalog lives in [`catalog`].
 //! - Horizon host glue lives here and in `game.rs`.
-//! - Asset policy: `ARR_USE_JAR` — client assets come from the player's local jar via `[[jar]]`.
+//! - Asset policy: `CLEAN_ROOM_ORIGINAL` — 100% clean-room original assets bundled in `assets/`.
 
 pub mod catalog;
 pub mod rules;

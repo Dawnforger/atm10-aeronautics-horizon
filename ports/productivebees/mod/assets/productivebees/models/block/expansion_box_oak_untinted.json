@@ -1,7 +1,0 @@
-{
-  "parent": "minecraft:block/cube_column",
-  "textures": {
-    "end": "productivebees:block/advanced_beehive/oak_beehive_end",
-    "side": "productivebees:block/advanced_beehive/oak_beehive_side"
-  }
-}

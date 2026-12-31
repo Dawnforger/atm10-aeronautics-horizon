@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/oak_picket_fence_gate"
+    "model": "merrymaking:block/oak_picket_fence_gate"
   }
 }

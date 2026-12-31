@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/fluorescent_concrete"
+    "model": "dyenamics:block/fluorescent_concrete"
   }
 }

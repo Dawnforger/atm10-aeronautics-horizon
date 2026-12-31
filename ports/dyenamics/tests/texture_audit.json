@@ -1,7 +1,7 @@
 {
   "port_id": "dyenamics",
   "pkg_id": "dyenamics",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -10,7 +10,7 @@
     "dyenamics"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 343,
+  "mod_asset_file_count": 1280,
   "blocks": {
     "total": 270,
     "blockstates_present": 270,
@@ -48,7 +48,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/dyenamics/lang/en_us.json"
+      "mod:assets/dyenamics/lang/en_us.json"
     ],
     "creative_tabs_total": 1,
     "raw_creative_tab_titles": [],

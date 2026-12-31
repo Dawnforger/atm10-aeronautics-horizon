@@ -2,7 +2,7 @@
 //!
 //! Covers all 146 blocks (including 4 multiblock/entity blocks without standalone
 //! blockstates and 6 wall skulls) and all 113 non-block items from v2.6.2.
-//! Zero upstream assets/data are copied (ARR_USE_JAR policy).
+//! Zero upstream assets/data are copied (`CLEAN_ROOM_ORIGINAL` policy).
 //! Every `sounds` value is a real vanilla block ID (never a sound-group name).
 
 /// Specification of one declared block.

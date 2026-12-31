@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/pandanus_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/pandanus_button_inventory"}}

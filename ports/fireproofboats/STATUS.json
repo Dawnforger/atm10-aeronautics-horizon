@@ -2,7 +2,7 @@
   "port_id": "fireproofboats",
   "pkg_id": "fireproofboats",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 82,
   "tests_summary": "14/14 logic tests, 10/10 FakeHost SDK tests, check.sh green (build + check + jar SHA-512 verified, portable native-1, 34708 B), texture_audit 100% ok=True itm=4/4 arr=0; wave_verify.py 44/44 passed (8.45s, 0 log errors)",

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/mandarin_log"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/mandarin_log"}}

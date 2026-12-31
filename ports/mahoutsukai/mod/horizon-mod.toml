@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "mahoutsukai"
-version = "1.21.1-v1.36.29"
-sha512 = "32d4e76e1f1a1bce1517aff1b135ae558e0121331bd222f3238880cc153ac802222cf97bd48c0ddb288ae29fd28e2a2c245171f0a5d2f40bb5cd1389c54fcc4f"
-take = ["assets/mahoutsukai"]

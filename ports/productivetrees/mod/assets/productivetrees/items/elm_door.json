@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/elm_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/elm_door_bottom_left"}}

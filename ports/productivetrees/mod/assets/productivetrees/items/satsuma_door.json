@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/satsuma_door"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/satsuma_door_bottom_left"}}

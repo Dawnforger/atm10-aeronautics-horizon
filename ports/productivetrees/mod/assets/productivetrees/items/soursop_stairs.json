@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/soursop_stairs"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/soursop_stairs"}}

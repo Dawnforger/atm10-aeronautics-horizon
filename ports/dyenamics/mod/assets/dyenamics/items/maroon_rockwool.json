@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/maroon_rockwool"
+    "model": "dyenamics:block/maroon_rockwool"
   }
 }

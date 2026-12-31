@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/cookie_tray"
+    "model": "merrymaking:block/cookie_tray"
   }
 }

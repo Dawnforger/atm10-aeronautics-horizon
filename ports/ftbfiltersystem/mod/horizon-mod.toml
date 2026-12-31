@@ -11,10 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "ftbfiltersystem"
-version = "21.1.4"
-sha512 = "7c0228b58f7085a3af929052f6baf93a6a29f2c39c51525630745b34d1c5b12fe8364184ad2ba06b7ecd2225e8ee3b577269f6ee0e5266f8e338756f78cce076"
-url = "https://mediafilez.forgecdn.net/files/7429/11/ftb-filter-system-neoforge-21.1.4.jar"
-take = ["assets/ftbfiltersystem"]

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/christmas_wreath_white_lights"
+    "model": "merrymaking:block/christmas_wreath_white_lights"
   }
 }

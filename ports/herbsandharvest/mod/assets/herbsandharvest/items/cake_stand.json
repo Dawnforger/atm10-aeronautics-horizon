@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/cake_stand"
+    "model": "herbsandharvest:block/cake_stand"
   }
 }

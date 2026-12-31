@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/cyan_fridge"
+    "model": "cookingforblockheads:block/cyan_fridge"
   }
 }

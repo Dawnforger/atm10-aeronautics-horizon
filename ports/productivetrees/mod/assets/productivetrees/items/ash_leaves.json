@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/ash_leaves"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/ash_leaves"}}

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/pistachio_planks"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/pistachio_planks"}}

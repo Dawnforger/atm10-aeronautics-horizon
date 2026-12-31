@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/cherry_wreath_fence"
+    "model": "merrymaking:block/cherry_wreath_fence"
   }
 }

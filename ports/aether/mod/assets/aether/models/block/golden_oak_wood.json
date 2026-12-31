@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "aether:block/golden_oak_wood_top",
+    "side": "aether:block/golden_oak_wood"
+  }
+}

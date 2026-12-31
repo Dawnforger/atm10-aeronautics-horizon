@@ -1,8 +1,1 @@
-{
-  "parent": "minecraft:block/cube_bottom_top",
-  "textures": {
-    "bottom": "minecraft:block/beehive_end",
-    "side": "minecraft:block/cauldron_side",
-    "top": "minecraft:block/piston_top_sticky"
-  }
-}
+{"parent":"minecraft:block/cube_bottom_top","textures":{"bottom":"productivetrees:block/machine_top","top":"productivetrees:block/machine_top","side":"productivetrees:block/pollen_sifter"}}

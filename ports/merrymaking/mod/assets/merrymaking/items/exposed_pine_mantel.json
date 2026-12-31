@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/exposed_pine_mantel"
+    "model": "merrymaking:block/exposed_pine_mantel"
   }
 }

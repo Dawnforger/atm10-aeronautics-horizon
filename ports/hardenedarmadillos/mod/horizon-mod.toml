@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "hardenedarmadillos"
-version = "1.21.1-0.2.0"
-sha512 = "a9215451dcbf424ec7fb1c2a13bbc327bd627f5b889aa001746953d6ce92b1f9ec25c18af160c487c84ce60df58ba433994b37b5084ea24dccd53cdff3600efe"
-take = ["assets/hardenedarmadillos"]

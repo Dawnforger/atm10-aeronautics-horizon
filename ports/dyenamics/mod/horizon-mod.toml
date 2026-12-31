@@ -1,7 +1,7 @@
 id = "dyenamics"
 name = "Dyenamics"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Dyenamics (All Rights Reserved). Clean-room Rust rewrite matching ATM10 Aeronautics behavior, using the player's local jar for client assets."
+description = "Unofficial standalone Horizon port of Dyenamics. Clean-room Rust rewrite matching ATM10 Aeronautics behavior with 100% clean-room original art."
 authors = ["LobsterJonn, Hekera, Reda, Cait", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
@@ -11,10 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "dyenamics"
-version = "1.21.1-3.5.0"
-sha512 = "276fc939ea4d9b19503d5a34d74240b020efba481b46704193a71aae52705fdcd70e6e419007a0338a945ee11a320239543f580e5af56afa1fad99f438b23d6d"
-url = "https://mediafilez.forgecdn.net/files/9011/797/dyenamics-1.21.1-3.5.0.jar"
-take = ["assets/dyenamics"]

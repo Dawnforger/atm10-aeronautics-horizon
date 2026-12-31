@@ -1,1016 +1,529 @@
 #!/usr/bin/env python3
-"""Generate clean-room Horizon 26.4.1 declarations, data, and catalog.rs for Productive Trees.
+"""Generate 100% standalone clean-room assets for Productive Trees.
 
-Asset policy: ARR_USE_JAR
-- NEVER copies textures, models, blockstates, sounds, or lang files into mod/assets/ or .hmod.
-- Wires the player's local jar via `[[jar]]` `take = ["assets/productivetrees"]` (client-only layer).
-- Reads only factual game mechanics/numbers (trees.json, pollination & sawmill recipe specs)
-  to emit clean-room Rust tables (mod/src/catalog.rs) and Horizon 26.4.1 data/ definitions.
+Asset policy: CLEAN_ROOM_ORIGINAL
+- ZERO [[jar]] dependencies.
+- NEVER opens, reads, traces, or copies any upstream ARR jar!
+- Reads factual tree colors/fruit specs exclusively from mod/src/catalog.rs and
+  block/item declarations from mod/data/productivetrees/horizon/{block,item}/*.json.
+- Uses smart per-species texture sharing via scaffold/cleanroom_art.py so all
+  2,537 blocks + 106 standalone items look rich & distinct while staying super compact:
+    * 163 species x 6 (planks, log, log_top, stripped, leaves, sapling) = 978 block PNGs
+    * 83 fruiting species x 1 (fruit cutout overlay) = 83 block PNGs
+    * 10 non-tree block PNGs (machines, spawner, display, amber puddle, sprout, pollinated leaves)
+    * Total block PNGs = 1,071 (+ 106 item PNGs = 1,177 total PNGs)
 """
 from __future__ import annotations
 
 import json
+import re
 import shutil
 import sys
-import zipfile
 from pathlib import Path
+from typing import Any
+
+from PIL import Image, ImageDraw
 
 sys.path.insert(0, "/home/dawn/Documents/Claude/atm10a-horizon-ports/scaffold")
-import content_converter as cc
+import cleanroom_art as art
 
-JAR_PATH = Path("/home/dawn/Desktop/atm10A server files/mods/productivetrees-1.21.1-1.1.1.jar")
+VANILLA_RES = Path(
+    "/home/dawn/.local/share/horizon-launcher/versions/"
+    "nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1"
+)
 PORT_DIR = Path(__file__).resolve().parent.parent
 MOD_DIR = PORT_DIR / "mod"
+ASSETS_DIR = MOD_DIR / "assets"
+NS_ASSETS = ASSETS_DIR / "productivetrees"
 DATA_DIR = MOD_DIR / "data"
 CATALOG_RS = MOD_DIR / "src" / "catalog.rs"
-ASSET_POLICY = "ARR_USE_JAR"
 NS = "productivetrees"
 
-STANDALONE_ITEMS = [
-    "pollen",
-    "upgrade_pollen_sieve",
-    "sawdust",
-    "fustic",
-    "haematoxylin",
-    "dracaena_sap",
-    "rubber",
-    "cured_rubber",
-    "maple_syrup",
-    "sandalwood_oil",
-    "date_palm_juice",
-    "coffee_bean",
-    "carob",
-    "allspice",
-    "clove",
-    "cinnamon",
-    "nutmeg",
-    "star_anise",
-    "bay_leaf",
-    "cork",
-    "planet_peach",
-    "maple_sap_bucket",
-]
 
-ROASTED_ITEMS = [
-    "roasted_almond",
-    "roasted_beechnut",
-    "roasted_brazil_nut",
-    "roasted_butternut",
-    "roasted_candlenut",
-    "roasted_cashew",
-    "roasted_chestnut",
-    "roasted_coffee_bean",
-    "roasted_ginkgo_nut",
-    "roasted_hazelnut",
-    "roasted_pecan",
-    "roasted_pistachio",
-    "roasted_walnut",
-]
-
-# Vanilla block IDs used strictly as sound sets (never sound-group names like "wood"/"metal").
-SOUND_WOOD = "minecraft:oak_planks"
-SOUND_LOG = "minecraft:oak_log"
-SOUND_LEAVES = "minecraft:oak_leaves"
-SOUND_SAPLING = "minecraft:oak_sapling"
-SOUND_METAL = "minecraft:iron_block"
-SOUND_HONEY = "minecraft:honey_block"
-
-# Upstream trees.json references `minecraft:firework`, which does not exist in MC 1.21.1 / 26.4.1.
-FRUIT_ITEM_REMAPPING = {
-    "minecraft:firework": "minecraft:firework_rocket",
-}
+def hex_to_rgb(h: int) -> tuple[int, int, int]:
+    return ((h >> 16) & 0xFF, (h >> 8) & 0xFF, h & 0xFF)
 
 
-def remap_fruit_item(item_id: str) -> str:
-    return FRUIT_ITEM_REMAPPING.get(item_id, item_id)
-
-
-def parse_hex_color(s: str | None) -> int:
-    if not s:
-        return 0xFFFFFF
-    raw = s.lstrip("#")
-    try:
-        return int(raw, 16) & 0xFFFFFF
-    except ValueError:
-        return 0xFFFFFF
-
-
-def rust_str(s: str) -> str:
-    return json.dumps(s)
-
-
-def rust_opt_str(s: str | None) -> str:
-    return f"Some({rust_str(s)})" if s else "None"
-
-
-def expand_ingredient(entry: object) -> list[str]:
-    if isinstance(entry, dict):
-        if "item" in entry:
-            return [entry["item"]]
-        if "tag" in entry:
-            return ["#" + entry["tag"]]
-    if isinstance(entry, list):
-        out: list[str] = []
-        for sub in entry:
-            out.extend(expand_ingredient(sub))
-        return out
-    return []
-
-
-def load_facts(jar_path: Path) -> tuple[dict, list[dict], list[dict]]:
-    with zipfile.ZipFile(jar_path) as z:
-        trees = json.loads(z.read("data/productivetrees/trees.json"))
-        poll_recipes = []
-        for name in sorted(z.namelist()):
-            if name.startswith("data/productivetrees/recipe/pollination/") and name.endswith(".json"):
-                rec = json.loads(z.read(name))
-                la = expand_ingredient(rec.get("leafA"))
-                lb = expand_ingredient(rec.get("leafB"))
-                res = rec.get("result", {})
-                res_id = res.get("id", "")
-                chance = float(rec.get("chance", 0.0))
-                if la and lb and res_id:
-                    poll_recipes.append(
-                        {
-                            "id": Path(name).stem,
-                            "leaf_a": la,
-                            "leaf_b": lb,
-                            "result": res_id,
-                            "count": int(res.get("count", 1)),
-                            "chance": chance,
-                        }
-                    )
-        saw_recipes = []
-        for name in sorted(z.namelist()):
-            if name.startswith("data/productivetrees/recipe/sawmill/") and name.endswith(".json"):
-                rec = json.loads(z.read(name))
-                inp = rec.get("input", {})
-                in_id = ""
-                if "tag" in inp:
-                    in_id = "#" + inp["tag"]
-                elif "item" in inp:
-                    in_id = inp["item"]
-                out = rec.get("output", {}) or {}
-                sec = rec.get("secondary", {}) or {}
-                tert = rec.get("tertiary", {}) or {}
-                if in_id and out.get("id"):
-                    saw_recipes.append(
-                        {
-                            "id": Path(name).stem,
-                            "input": in_id,
-                            "output": out["id"],
-                            "output_count": int(out.get("count", 1)),
-                            "secondary": sec.get("id"),
-                            "secondary_count": int(sec.get("count", 0)) if sec.get("id") else 0,
-                            "tertiary": tert.get("id"),
-                            "tertiary_count": int(tert.get("count", 0)) if tert.get("id") else 0,
-                        }
-                    )
-    return trees, poll_recipes, saw_recipes
-
-
-def generate_catalog_rs(trees: dict, poll_recipes: list[dict], saw_recipes: list[dict]) -> None:
-    lines: list[str] = [
-        "// @generated by tools/build_content.py — clean-room factual catalog (zero Horizon types, zero ARR assets).",
-        "",
-        "/// Fruit metadata for a fruiting Productive Trees species.",
-        "#[derive(Debug, Clone, Copy, PartialEq)]",
-        "pub struct FruitSpec {",
-        "    pub item: &'static str,",
-        "    pub count: u8,",
-        "    pub growth_speed: f32,",
-        "    pub unripe_color: u32,",
-        "    pub ripe_color: u32,",
-        "}",
-        "",
-        "/// Factual definition of one Productive Trees species.",
-        "#[derive(Debug, Clone, Copy, PartialEq)]",
-        "pub struct TreeSpec {",
-        "    pub id: &'static str,",
-        "    pub leaf_color: u32,",
-        "    pub log_color: u32,",
-        "    pub plank_color: u32,",
-        "    pub fireproof: bool,",
-        "    pub falling_leaves: bool,",
-        "    pub strip_drop: Option<&'static str>,",
-        "    pub mutation_target: Option<&'static str>,",
-        "    pub mutation_chance: f32,",
-        "    pub fruit: Option<FruitSpec>,",
-        "}",
-        "",
-        "/// Cross-pollination recipe mapping two leaves to a sapling result.",
-        "#[derive(Debug, Clone, Copy, PartialEq)]",
-        "pub struct PollinationSpec {",
-        "    pub id: &'static str,",
-        "    pub leaf_a: &'static [&'static str],",
-        "    pub leaf_b: &'static [&'static str],",
-        "    pub result: &'static str,",
-        "    pub count: u8,",
-        "    pub chance: f32,",
-        "}",
-        "",
-        "/// Sawmill processing recipe turning a log tag/item into planks + sawdust (+ optional dye).",
-        "#[derive(Debug, Clone, Copy, PartialEq, Eq)]",
-        "pub struct SawmillSpec {",
-        "    pub id: &'static str,",
-        "    pub input: &'static str,",
-        "    pub output: &'static str,",
-        "    pub output_count: u8,",
-        "    pub secondary: Option<&'static str>,",
-        "    pub secondary_count: u8,",
-        "    pub tertiary: Option<&'static str>,",
-        "    pub tertiary_count: u8,",
-        "}",
-        "",
-        f"pub const TREES: &[TreeSpec] = &[",
-    ]
-    for tid in sorted(trees.keys()):
-        data = trees[tid]
-        colors = data.get("colors", {}) or {}
-        leaf_c = parse_hex_color(colors.get("leafColor"))
-        log_c = parse_hex_color(colors.get("logColor"))
-        plank_c = parse_hex_color(colors.get("plankColor"))
-        fireproof = bool(data.get("fireproof", False))
-        falling = bool(data.get("fallingLeaves", False))
-        strip_drop = data.get("stripDrop")
-        mut = data.get("mutation_info") or {}
-        mut_target = mut.get("target")
-        mut_chance = float(mut.get("chance", 0.0)) if mut_target else 0.0
-        fruit_raw = data.get("fruit")
-        if isinstance(fruit_raw, dict) and fruit_raw.get("item") and fruit_raw["item"] != "minecraft:air":
-            f_item = remap_fruit_item(fruit_raw["item"])
-            f_count = int(fruit_raw.get("count", 1))
-            f_speed = float(fruit_raw.get("growthSpeed", 0.5))
-            f_unripe = parse_hex_color(fruit_raw.get("unripeColor"))
-            f_ripe = parse_hex_color(fruit_raw.get("ripeColor"))
-            fruit_expr = (
-                f"Some(FruitSpec {{ item: {rust_str(f_item)}, count: {f_count}, "
-                f"growth_speed: {f_speed:.4f}_f32, unripe_color: 0x{f_unripe:06x}, ripe_color: 0x{f_ripe:06x} }})"
-            )
-        else:
-            fruit_expr = "None"
-        lines.append(
-            f"    TreeSpec {{ id: {rust_str(tid)}, leaf_color: 0x{leaf_c:06x}, log_color: 0x{log_c:06x}, "
-            f"plank_color: 0x{plank_c:06x}, fireproof: {'true' if fireproof else 'false'}, "
-            f"falling_leaves: {'true' if falling else 'false'}, strip_drop: {rust_opt_str(strip_drop)}, "
-            f"mutation_target: {rust_opt_str(mut_target)}, mutation_chance: {mut_chance:.4f}_f32, "
-            f"fruit: {fruit_expr} }},"
-        )
-    lines.append("];")
-    lines.append("")
-    lines.append("pub const POLLINATION_RECIPES: &[PollinationSpec] = &[")
-    for p in poll_recipes:
-        la = ", ".join(rust_str(x) for x in p["leaf_a"])
-        lb = ", ".join(rust_str(x) for x in p["leaf_b"])
-        lines.append(
-            f"    PollinationSpec {{ id: {rust_str(p['id'])}, leaf_a: &[{la}], leaf_b: &[{lb}], "
-            f"result: {rust_str(p['result'])}, count: {p['count']}, chance: {p['chance']:.4f}_f32 }},"
-        )
-    lines.append("];")
-    lines.append("")
-    lines.append("pub const SAWMILL_RECIPES: &[SawmillSpec] = &[")
-    for s in saw_recipes:
-        lines.append(
-            f"    SawmillSpec {{ id: {rust_str(s['id'])}, input: {rust_str(s['input'])}, "
-            f"output: {rust_str(s['output'])}, output_count: {s['output_count']}, "
-            f"secondary: {rust_opt_str(s['secondary'])}, secondary_count: {s['secondary_count']}, "
-            f"tertiary: {rust_opt_str(s['tertiary'])}, tertiary_count: {s['tertiary_count']} }},"
-        )
-    lines.append("];")
-    lines.append("")
-    CATALOG_RS.write_text("\n".join(lines), encoding="utf-8")
-
-
-def write_loot_simple(block_id: str, drop_id: str | None = None) -> None:
-    item = drop_id or f"{NS}:{block_id}"
-    table = {
-        "type": "minecraft:block",
-        "pools": [
-            {
-                "rolls": 1,
-                "entries": [{"type": "minecraft:item", "name": item}],
-                "condition": {"type": "minecraft:survives_explosion"},
+def parse_catalog_rs() -> dict[str, dict[str, Any]]:
+    txt = CATALOG_RS.read_text(encoding="utf-8")
+    trees: dict[str, dict[str, Any]] = {}
+    pat = re.compile(
+        r'TreeSpec\s*\{\s*id:\s*"([^"]+)",\s*'
+        r'leaf_color:\s*0x([0-9a-fA-F]+),\s*'
+        r'log_color:\s*0x([0-9a-fA-F]+),\s*'
+        r'plank_color:\s*0x([0-9a-fA-F]+),.*?'
+        r'fruit:\s*(None|Some\(FruitSpec\s*\{([^}]+)\}\))'
+    )
+    for m in pat.finditer(txt):
+        tid = m.group(1)
+        fruit = None
+        if m.group(5) != "None":
+            fbody = m.group(6) or ""
+            fi = re.search(r'item:\s*"([^"]+)"', fbody)
+            fu = re.search(r'unripe_color:\s*0x([0-9a-fA-F]+)', fbody)
+            fr = re.search(r'ripe_color:\s*0x([0-9a-fA-F]+)', fbody)
+            fruit = {
+                "item": fi.group(1) if fi else "",
+                "unripe": hex_to_rgb(int(fu.group(1), 16)) if fu else (112, 168, 56),
+                "ripe": hex_to_rgb(int(fr.group(1), 16)) if fr else (218, 72, 54),
             }
-        ],
-        "random_sequence": f"{NS}:blocks/{block_id}",
-    }
-    cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
-
-
-def write_loot_slab(block_id: str) -> None:
-    item = f"{NS}:{block_id}"
-    table = {
-        "type": "minecraft:block",
-        "pools": [
-            {
-                "rolls": 1,
-                "entries": [
-                    {
-                        "type": "minecraft:item",
-                        "name": item,
-                        "modifier": [
-                            {
-                                "type": "minecraft:set_count",
-                                "count": 2,
-                                "condition": {
-                                    "type": "minecraft:match_block",
-                                    "blocks": item,
-                                    "state": {"type": "double"},
-                                },
-                            },
-                            {"type": "minecraft:explosion_decay"},
-                        ],
-                    }
-                ],
-            }
-        ],
-        "random_sequence": f"{NS}:blocks/{block_id}",
-    }
-    cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
-
-
-def write_loot_door(block_id: str) -> None:
-    item = f"{NS}:{block_id}"
-    table = {
-        "type": "minecraft:block",
-        "pools": [
-            {
-                "rolls": 1,
-                "condition": {"type": "minecraft:survives_explosion"},
-                "entries": [
-                    {
-                        "type": "minecraft:item",
-                        "name": item,
-                        "condition": {
-                            "type": "minecraft:match_block",
-                            "blocks": item,
-                            "state": {"half": "lower"},
-                        },
-                    }
-                ],
-            }
-        ],
-        "random_sequence": f"{NS}:blocks/{block_id}",
-    }
-    cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
-
-
-def write_loot_fruit(block_id: str, leaf_drop: str, fruit_item: str, fruit_count: int) -> None:
-    pools: list[dict] = [
-        {
-            "rolls": 1,
-            "entries": [{"type": "minecraft:item", "name": leaf_drop}],
-            "condition": {"type": "minecraft:survives_explosion"},
+        trees[tid] = {
+            "leaf": hex_to_rgb(int(m.group(2), 16)),
+            "log": hex_to_rgb(int(m.group(3), 16)),
+            "plank": hex_to_rgb(int(m.group(4), 16)),
+            "fruit": fruit,
         }
-    ]
-    if fruit_item != "minecraft:air":
-        pools.append(
-            {
-                "rolls": 1,
-                "condition": {
-                    "type": "minecraft:match_block",
-                    "blocks": f"{NS}:{block_id}",
-                    "state": {"age": "7"},
-                },
-                "entries": [{"type": "minecraft:item", "name": fruit_item}],
-                "modifier": [{"type": "minecraft:set_count", "count": fruit_count}],
-            }
-        )
-    table = {
-        "type": "minecraft:block",
-        "pools": pools,
-        "random_sequence": f"{NS}:blocks/{block_id}",
-    }
-    cc.write_json(DATA_DIR / NS / "loot_table" / "blocks" / f"{block_id}.json", table)
+    return trees
 
 
-def generate_horizon_data(trees: dict) -> dict[str, int]:
-    if DATA_DIR.exists():
-        shutil.rmtree(DATA_DIR)
-    block_dir = DATA_DIR / NS / "horizon" / "block"
-    item_dir = DATA_DIR / NS / "horizon" / "item"
-    recipe_dir = DATA_DIR / NS / "recipe"
-    mc_block_tags = DATA_DIR / "minecraft" / "tags" / "block"
-    mc_item_tags = DATA_DIR / "minecraft" / "tags" / "item"
-
-    counts = {"blocks": 0, "items": 0, "recipes": 0, "loot": 0, "tags": 0}
-
-    def add_block(name: str, spec: dict, loot_drop: str | None = None) -> None:
-        cc.write_json(block_dir / f"{name}.json", spec)
-        counts["blocks"] += 1
-        if loot_drop != "":
-            write_loot_simple(name, loot_drop)
-            counts["loot"] += 1
-
-    def add_item(name: str, template: str = "minecraft:paper", **extra: object) -> None:
-        spec = {"template": template, **extra}
-        cc.write_json(item_dir / f"{name}.json", spec)
-        counts["items"] += 1
-
-    # 1. Core machines & special blocks
-    for machine in ("sawmill", "stripper", "pollen_sifter", "wood_worker"):
-        add_block(
-            machine,
-            {
-                "template": "minecraft:oak_planks",
-                "item": True,
-                "properties": {"hardness": 2.0, "explosion_resistance": 3.0, "sounds": SOUND_WOOD},
-            },
-        )
-    add_block(
-        "pollinated_leaves",
-        {
-            "template": "minecraft:oak_leaves",
-            "item": False,
-            "properties": {"hardness": 0.2, "sounds": SOUND_LEAVES, "occludes": False},
-        },
-        loot_drop="",
-    )
-    add_block(
-        "entity_spawner",
-        {
-            "template": "minecraft:spawner",
-            "item": True,
-            "properties": {"hardness": 5.0, "explosion_resistance": 5.0, "sounds": SOUND_METAL, "occludes": False},
-        },
-    )
-    add_block(
-        "time_traveller_display",
-        {
-            "template": "minecraft:oak_log",
-            "item": True,
-            "properties": {"hardness": 2.0, "sounds": SOUND_LOG},
-        },
-    )
-    add_block(
-        "brown_amber_puddle",
-        {
-            "template": "minecraft:snow",
-            "item": True,
-            "properties": {"hardness": 0.1, "sounds": SOUND_HONEY, "occludes": False},
-        },
-    )
-    add_block(
-        "coconut_sprout",
-        {
-            "template": "minecraft:oak_sapling",
-            "item": True,
-            "properties": {"hardness": 0.0, "sounds": SOUND_SAPLING, "occludes": False},
-        },
-    )
-
-    # 2. All 163 tree wood sets + leaves + saplings + fruit blocks
-    tags_blocks: dict[str, list[str]] = {
-        "logs": [],
-        "planks": [],
-        "leaves": [],
-        "saplings": [],
-        "fences": [],
-        "wooden_fences": [],
-        "fence_gates": [],
-        "doors": [],
-        "wooden_doors": [],
-        "trapdoors": [],
-        "wooden_trapdoors": [],
-        "stairs": [],
-        "wooden_stairs": [],
-        "slabs": [],
-        "wooden_slabs": [],
-        "buttons": [],
-        "wooden_buttons": [],
-        "pressure_plates": [],
-        "wooden_pressure_plates": [],
-        "mineable/axe": [
-            f"{NS}:sawmill",
-            f"{NS}:stripper",
-            f"{NS}:pollen_sifter",
-            f"{NS}:wood_worker",
-            f"{NS}:time_traveller_display",
-        ],
-        "mineable/pickaxe": [f"{NS}:entity_spawner"],
-    }
-    tags_items: dict[str, list[str]] = {
-        "logs": [],
-        "planks": [],
-        "leaves": [],
-        "saplings": [],
-        "wooden_fences": [],
-        "fence_gates": [],
-        "wooden_doors": [],
-        "wooden_trapdoors": [],
-        "wooden_stairs": [],
-        "wooden_slabs": [],
-        "wooden_buttons": [],
-        "wooden_pressure_plates": [],
-    }
-    fruit_item_ids: set[str] = set()
-
-    wood_parts = [
-        ("log", "minecraft:oak_log", SOUND_LOG, 2.0, "logs"),
-        ("wood", "minecraft:oak_wood", SOUND_LOG, 2.0, "logs"),
-        ("stripped_log", "minecraft:stripped_oak_log", SOUND_LOG, 2.0, "logs"),
-        ("stripped_wood", "minecraft:stripped_oak_wood", SOUND_LOG, 2.0, "logs"),
-        ("planks", "minecraft:oak_planks", SOUND_WOOD, 2.0, "planks"),
-        ("stairs", "minecraft:oak_stairs", SOUND_WOOD, 2.0, "wooden_stairs"),
-        ("slab", "minecraft:oak_slab", SOUND_WOOD, 2.0, "wooden_slabs"),
-        ("fence", "minecraft:oak_fence", SOUND_WOOD, 2.0, "wooden_fences"),
-        ("fence_gate", "minecraft:oak_fence_gate", SOUND_WOOD, 2.0, "fence_gates"),
-        ("door", "minecraft:oak_door", SOUND_WOOD, 3.0, "wooden_doors"),
-        ("trapdoor", "minecraft:oak_trapdoor", SOUND_WOOD, 3.0, "wooden_trapdoors"),
-        ("pressure_plate", "minecraft:oak_pressure_plate", SOUND_WOOD, 0.5, "wooden_pressure_plates"),
-        ("button", "minecraft:oak_button", SOUND_WOOD, 0.5, "wooden_buttons"),
-        ("leaves", "minecraft:oak_leaves", SOUND_LEAVES, 0.2, "leaves"),
-        ("sapling", "minecraft:oak_sapling", SOUND_SAPLING, 0.0, "saplings"),
-    ]
-
-    for tid in sorted(trees.keys()):
-        data = trees[tid]
-        for suffix, template, sound, hardness, tag in wood_parts:
-            bid = f"{tid}_{suffix}"
-            props: dict[str, object] = {"hardness": hardness, "sounds": sound}
-            if suffix in ("leaves", "sapling", "door", "trapdoor", "fence", "fence_gate"):
-                props["occludes"] = False
-            if suffix == "slab":
-                add_block(bid, {"template": template, "item": True, "properties": props}, loot_drop="")
-                write_loot_slab(bid)
-                counts["loot"] += 1
-            elif suffix == "door":
-                add_block(bid, {"template": template, "item": True, "properties": props}, loot_drop="")
-                write_loot_door(bid)
-                counts["loot"] += 1
+def _draw_log_top(seed: bytes, bark_col: tuple[int, int, int], wood_col: tuple[int, int, int]) -> Image.Image:
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    for y in range(16):
+        for x in range(16):
+            n = (art._noise(seed, x, y) - 0.5) * 0.14
+            edge = min(x, y, 15 - x, 15 - y)
+            if edge == 0:
+                px[x, y] = art._tint(bark_col, 0.72 + n)
+            elif edge == 1:
+                px[x, y] = art._tint(bark_col, 0.96 + n)
             else:
-                add_block(bid, {"template": template, "item": True, "properties": props})
-            fq = f"{NS}:{bid}"
-            tags_blocks[tag].append(fq)
-            tags_items[tag].append(fq)
-            if suffix == "stairs":
-                tags_blocks["stairs"].append(fq)
-            elif suffix in ("fence", "door", "trapdoor", "slab", "button", "pressure_plate"):
-                tags_blocks[f"{suffix}s"].append(fq)
-            if suffix not in ("leaves", "sapling"):
-                tags_blocks["mineable/axe"].append(fq)
-
-        # Clean-room wood set crafting recipes (planks from log, slab, stairs, fence, wood)
-        cc.write_json(
-            recipe_dir / f"{tid}_planks.json",
-            {
-                "type": "minecraft:crafting_shapeless",
-                "ingredients": [f"{NS}:{tid}_log"],
-                "result": {"id": f"{NS}:{tid}_planks", "count": 4},
-            },
-        )
-        cc.write_json(
-            recipe_dir / f"{tid}_slab.json",
-            {
-                "type": "minecraft:crafting_shaped",
-                "pattern": ["###"],
-                "key": {"#": f"{NS}:{tid}_planks"},
-                "result": {"id": f"{NS}:{tid}_slab", "count": 6},
-            },
-        )
-        cc.write_json(
-            recipe_dir / f"{tid}_stairs.json",
-            {
-                "type": "minecraft:crafting_shaped",
-                "pattern": ["#  ", "## ", "###"],
-                "key": {"#": f"{NS}:{tid}_planks"},
-                "result": {"id": f"{NS}:{tid}_stairs", "count": 4},
-            },
-        )
-        cc.write_json(
-            recipe_dir / f"{tid}_wood.json",
-            {
-                "type": "minecraft:crafting_shaped",
-                "pattern": ["##", "##"],
-                "key": {"#": f"{NS}:{tid}_log"},
-                "result": {"id": f"{NS}:{tid}_wood", "count": 3},
-            },
-        )
-        counts["recipes"] += 4
-
-        fruit_raw = data.get("fruit")
-        if isinstance(fruit_raw, dict) and fruit_raw.get("item"):
-            f_item = remap_fruit_item(fruit_raw["item"])
-            f_count = int(fruit_raw.get("count", 1))
-            if f_item.startswith(f"{NS}:"):
-                fruit_item_ids.add(f_item.split(":", 1)[1])
-            fid = f"{tid}_fruit"
-            add_block(
-                fid,
-                {
-                    "template": "minecraft:oak_leaves",
-                    "item": False,
-                    "properties": {"hardness": 0.2, "sounds": SOUND_LEAVES, "occludes": False},
-                    "state_properties": {
-                        "age": {"type": "enum", "values": ["0", "1", "2", "3", "4", "5", "6", "7"]}
-                    },
-                    "default_state": {"age": "0"},
-                },
-                loot_drop="",
-            )
-            write_loot_fruit(fid, f"{NS}:{tid}_leaves", f_item, f_count)
-            counts["loot"] += 1
-            tags_blocks["leaves"].append(f"{NS}:{fid}")
-
-    # 3. Standalone items + unique fruit items + roasted nuts
-    declared_items: set[str] = set()
-    for name in STANDALONE_ITEMS:
-        if name in declared_items:
-            continue
-        declared_items.add(name)
-        if name == "maple_sap_bucket":
-            add_item(name, template="minecraft:water_bucket")
-        elif name in ("maple_syrup", "date_palm_juice", "sandalwood_oil", "dracaena_sap"):
-            add_item(name, template="minecraft:honey_bottle")
-        else:
-            add_item(name, template="minecraft:paper")
-
-    for name in sorted(fruit_item_ids):
-        if name in declared_items:
-            continue
-        declared_items.add(name)
-        add_item(name, template="minecraft:apple")
-
-    for name in ROASTED_ITEMS:
-        if name in declared_items:
-            continue
-        declared_items.add(name)
-        add_item(name, template="minecraft:baked_potato")
-
-    # 4. Core clean-room crafting & smelting recipes (26.4.1 string ingredient format)
-    core_recipes = {
-        "sawmill": {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["#S#", "III", "###"],
-            "key": {"#": "#minecraft:planks", "I": "minecraft:iron_ingot", "S": "minecraft:stonecutter"},
-            "result": {"id": f"{NS}:sawmill", "count": 1},
-        },
-        "stripper": {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["#L#", "III", "###"],
-            "key": {"#": "#minecraft:planks", "I": "minecraft:iron_ingot", "L": "#minecraft:logs"},
-            "result": {"id": f"{NS}:stripper", "count": 1},
-        },
-        "pollen_sifter": {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["#S#", "IBI", "###"],
-            "key": {
-                "#": "#minecraft:planks",
-                "I": "minecraft:iron_ingot",
-                "S": "minecraft:sticky_piston",
-                "B": "minecraft:brush",
-            },
-            "result": {"id": f"{NS}:pollen_sifter", "count": 1},
-        },
-        "time_traveller_display": {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["###", "SGS", "###"],
-            "key": {
-                "#": f"{NS}:time_traveller_planks",
-                "G": "minecraft:glass",
-                "S": "minecraft:string",
-            },
-            "result": {"id": f"{NS}:time_traveller_display", "count": 1},
-        },
-        "cured_rubber": {
-            "type": "minecraft:smelting",
-            "ingredient": f"{NS}:rubber",
-            "result": {"id": f"{NS}:cured_rubber", "count": 1},
-            "experience": 0.1,
-            "cookingtime": 120,
-        },
-        "maple_syrup": {
-            "type": "minecraft:smelting",
-            "ingredient": f"{NS}:maple_sap_bucket",
-            "result": {"id": f"{NS}:maple_syrup", "count": 1},
-            "experience": 0.15,
-            "cookingtime": 200,
-        },
-        "sugar_from_maple_syrup": {
-            "type": "minecraft:crafting_shapeless",
-            "ingredients": [f"{NS}:maple_syrup"],
-            "result": {"id": "minecraft:sugar", "count": 3},
-        },
-        "blue_dye_from_haematoxylin": {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["##"],
-            "key": {"#": f"{NS}:haematoxylin"},
-            "result": {"id": "minecraft:blue_dye", "count": 2},
-        },
-        "purple_dye_from_haematoxylin": {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["#", "#"],
-            "key": {"#": f"{NS}:haematoxylin"},
-            "result": {"id": "minecraft:purple_dye", "count": 2},
-        },
-        "sawdust_to_paper": {
-            "type": "minecraft:crafting_shaped",
-            "pattern": ["###", "#W#", "###"],
-            "key": {"#": f"{NS}:sawdust", "W": "minecraft:water_bucket"},
-            "result": {"id": "minecraft:paper", "count": 3},
-        },
-    }
-    for rname, rdata in core_recipes.items():
-        cc.write_json(recipe_dir / f"{rname}.json", rdata)
-        counts["recipes"] += 1
-
-    # 4b. Roasting recipes (13 smelting + 13 smoking) for all declared `roasted_*` items
-    for roasted in ROASTED_ITEMS:
-        raw_item = roasted.removeprefix("roasted_")
-        cc.write_json(
-            recipe_dir / f"{roasted}_smelting.json",
-            {
-                "type": "minecraft:smelting",
-                "category": "food",
-                "ingredient": f"{NS}:{raw_item}",
-                "result": {"id": f"{NS}:{roasted}", "count": 1},
-                "experience": 0.1,
-                "cookingtime": 120,
-            },
-        )
-        cc.write_json(
-            recipe_dir / f"{roasted}_smoking.json",
-            {
-                "type": "minecraft:smoking",
-                "category": "food",
-                "ingredient": f"{NS}:{raw_item}",
-                "result": {"id": f"{NS}:{roasted}", "count": 1},
-                "experience": 0.1,
-                "cookingtime": 20,
-            },
-        )
-        counts["recipes"] += 2
-
-    # 5. Vanilla block & item tags
-    for tname, values in tags_blocks.items():
-        cc.write_json(mc_block_tags / f"{tname}.json", {"replace": False, "values": sorted(set(values))})
-        counts["tags"] += 1
-    for tname, values in tags_items.items():
-        cc.write_json(mc_item_tags / f"{tname}.json", {"replace": False, "values": sorted(set(values))})
-        counts["tags"] += 1
-
-    return counts
+                ring = max(abs(x - 7.5), abs(y - 7.5))
+                mul = 0.80 + n if int(ring) % 2 == 0 else 1.06 + n
+                px[x, y] = art._tint(wood_col, mul)
+    return img
 
 
-def ensure_use_jar() -> None:
-    manifest = (MOD_DIR / "horizon-mod.toml").read_text(encoding="utf-8")
-    if "[[jar]]" not in manifest:
-        cc.stage_use_jar(MOD_DIR, JAR_PATH, take_prefixes=["assets/productivetrees"])
+def _draw_stripped_log(seed: bytes, wood_col: tuple[int, int, int]) -> Image.Image:
+    img = Image.new("RGBA", (16, 16))
+    px = img.load()
+    base = art._shift_hue(wood_col, 0.0, -0.05, 0.06)
+    for y in range(16):
+        for x in range(16):
+            n = (art._noise(seed, x, y) - 0.5) * 0.10
+            streak = (art._noise(seed, x, y // 4) - 0.5) * 0.14
+            mul = 0.94 + n + streak
+            if x % 5 == 0:
+                mul -= 0.08
+            elif x % 5 == 2:
+                mul += 0.06
+            px[x, y] = art._tint(base, mul)
+    return img
 
 
-def generate_cleanroom_assets() -> dict[str, int]:
-    """Emit clean-room MC 26.4.1 items/*.json and minimal unqualified-ref model fixes (zero ARR PNGs)."""
-    assets_ns = MOD_DIR / "assets" / NS
-    items_out = assets_ns / "items"
-    models_blk = assets_ns / "models" / "block"
-    models_itm = assets_ns / "models" / "item"
-
-    item_defs = 0
-    item_model_overrides = {
-        "brown_amber_puddle": f"{NS}:block/brown_amber/puddle2",
-        "entity_spawner": f"{NS}:block/entity_spawner",
-    }
-
-    declared_block_items = [
-        p.stem
-        for p in sorted((DATA_DIR / NS / "horizon" / "block").glob("*.json"))
-        if json.loads(p.read_text(encoding="utf-8")).get("item", True) is not False
-    ]
-    declared_standalone_items = [
-        p.stem for p in sorted((DATA_DIR / NS / "horizon" / "item").glob("*.json"))
-    ]
-    for name in sorted(set(declared_block_items) | set(declared_standalone_items)):
-        model_ref = item_model_overrides.get(name, f"{NS}:item/{name}")
-        cc.write_json(
-            items_out / f"{name}.json",
-            {"model": {"type": "minecraft:model", "model": model_ref}},
-        )
-        item_defs += 1
-
-    model_fixes = 0
-
-    def write_model(path: Path, data: dict) -> None:
-        nonlocal model_fixes
-        cc.write_json(path, data)
-        model_fixes += 1
-
-    # Clean-room snow-height puddle models with qualified minecraft: parent
-    for height in (2, 4, 6, 8, 10, 12, 14):
-        write_model(
-            models_blk / "brown_amber" / f"puddle{height}.json",
-            {
-                "parent": f"minecraft:block/snow_height{height}",
-                "textures": {
-                    "particle": f"{NS}:block/leaves/brown_amber",
-                    "texture": f"{NS}:block/leaves/brown_amber",
-                },
-            },
-        )
-
-    # Clean-room entity spawner model with qualified minecraft: parent
-    write_model(
-        models_blk / "entity_spawner.json",
-        {
-            "parent": "minecraft:block/cube_all",
-            "textures": {"all": f"{NS}:block/empty"},
-        },
-    )
-
-    # Clean-room tinted cube_column / cube_column_horizontal parents (preserving #end / #side vars)
-    cube_faces_vertical = {
-        "down": {"texture": "#down", "cullface": "down", "tintindex": 0},
-        "up": {"texture": "#up", "cullface": "up", "tintindex": 0},
-        "north": {"texture": "#north", "cullface": "north", "tintindex": 0},
-        "south": {"texture": "#south", "cullface": "south", "tintindex": 0},
-        "west": {"texture": "#west", "cullface": "west", "tintindex": 0},
-        "east": {"texture": "#east", "cullface": "east", "tintindex": 0},
-    }
-    write_model(
-        models_blk / "cube_column.json",
-        {
-            "parent": "minecraft:block/block",
-            "textures": {
-                "particle": "#side",
-                "down": "#end",
-                "up": "#end",
-                "north": "#side",
-                "east": "#side",
-                "south": "#side",
-                "west": "#side",
-            },
-            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": cube_faces_vertical}],
-        },
-    )
-    cube_faces_horiz = {
-        **cube_faces_vertical,
-        "up": {"texture": "#up", "rotation": 180, "cullface": "up", "tintindex": 0},
-    }
-    write_model(
-        models_blk / "cube_column_horizontal.json",
-        {
-            "parent": "minecraft:block/block",
-            "textures": {
-                "particle": "#side",
-                "down": "#end",
-                "up": "#end",
-                "north": "#side",
-                "east": "#side",
-                "south": "#side",
-                "west": "#side",
-            },
-            "elements": [{"from": [0, 0, 0], "to": [16, 16, 16], "faces": cube_faces_horiz}],
-        },
-    )
-
-    # Clean-room two-layer fruiting leaves base model (preserving #all / #plant vars)
-    write_model(
-        models_blk / "fruit" / "base_fruit.json",
-        {
-            "parent": "minecraft:block/block",
-            "textures": {"fruit": "#plant", "particle": "#all"},
-            "elements": [
-                {
-                    "from": [0, 0, 0],
-                    "to": [16, 16, 16],
-                    "faces": {
-                        d: {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": d}
-                        for d in ("down", "up", "north", "south", "west", "east")
-                    },
-                },
-                {
-                    "from": [0, 0, 0],
-                    "to": [16, 16, 16],
-                    "faces": {
-                        d: {"uv": [0, 0, 16, 16], "texture": "#fruit", "tintindex": 1, "cullface": d}
-                        for d in ("down", "up", "north", "south", "west", "east")
-                    },
-                },
-            ],
-        },
-    )
-
-    # Clean-room machine block models fixing unqualified vanilla texture refs in jar
-    write_model(
-        models_blk / "stripper.json",
-        {
-            "parent": "minecraft:block/cube_bottom_top",
-            "textures": {
-                "bottom": "minecraft:block/beehive_end",
-                "side": "minecraft:block/stripped_spruce_log",
-                "top": "minecraft:block/cauldron_top",
-            },
-        },
-    )
-    write_model(
-        models_blk / "pollen_sifter.json",
-        {
-            "parent": "minecraft:block/cube_bottom_top",
-            "textures": {
-                "bottom": "minecraft:block/beehive_end",
-                "side": "minecraft:block/cauldron_side",
-                "top": "minecraft:block/piston_top_sticky",
-            },
-        },
-    )
-
-    # Clean-room generated item models fixing unqualified `item/generated` parent in jar
-    for item_name, tex_name in (
-        ("pollen", "pollen"),
-        ("sawdust", "sawdust"),
-        ("upgrade_pollen_sieve", "pollen_sieve"),
-    ):
-        write_model(
-            models_itm / f"{item_name}.json",
-            {
-                "parent": "minecraft:item/generated",
-                "textures": {"layer0": f"{NS}:item/{tex_name}"},
-            },
-        )
-
-    # Clean-room MC 26.4.1 block/item texture atlas listing all referenced jar textures
-    atlas_textures = collect_referenced_textures(items_out)
-    cc.write_json(
-        MOD_DIR / "assets" / "minecraft" / "atlases" / "blocks.json",
-        {
-            "sources": [
-                {"type": "minecraft:single", "resource": res}
-                for res in atlas_textures
-            ]
-        },
-    )
-
-    return {"item_defs": item_defs, "model_fixes": model_fixes, "atlas_sprites": len(atlas_textures)}
+def _draw_sapling(seed: bytes, leaf_col: tuple[int, int, int], bark_col: tuple[int, int, int]) -> Image.Image:
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    stem = art._tint(bark_col, 0.92)
+    stem_hi = art._tint(bark_col, 1.18)
+    d.rectangle([7, 9, 8, 15], fill=stem)
+    d.line([(7, 9), (7, 14)], fill=stem_hi)
+    # Lush asymmetric foliage crown matching species color
+    d.ellipse([3, 3, 12, 10], fill=art._tint(leaf_col, 0.78))
+    d.ellipse([4, 2, 11, 9], fill=art._tint(leaf_col, 1.02))
+    d.ellipse([5, 3, 9, 6], fill=art._tint(leaf_col, 1.24))
+    px = img.load()
+    for y in range(2, 10):
+        for x in range(3, 13):
+            if px[x, y][3] > 0 and art._noise(seed, x, y) > 0.82:
+                px[x, y] = art._tint(leaf_col, 1.32)
+    return img
 
 
-def collect_referenced_textures(items_out: Path) -> list[str]:
-    """Walk all declared blockstates and item defs (preferring mod/ overrides over jar) to list referenced sprites."""
-    used_models: set[str] = set()
-    sprites: set[str] = set()
-    with zipfile.ZipFile(JAR_PATH) as zf:
-        znames = set(zf.namelist())
+def _draw_fruit_overlay(seed: bytes, ripe_col: tuple[int, int, int]) -> Image.Image:
+    """Cutout ripe fruit clusters rendered on top of species leaves."""
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    hi = art._tint(ripe_col, 1.26, 14)
+    mid = art._tint(ripe_col, 1.0)
+    shd = art._tint(ripe_col, 0.68)
+    # 4 crisp berry/fruit clusters
+    spots = [(3, 4), (10, 3), (5, 11), (12, 10)]
+    for i, (cx, cy) in enumerate(spots):
+        ox = cx + (seed[i] % 2) - 1
+        oy = cy + (seed[i + 4] % 2)
+        for dx, dy, c in ((0, 0, hi), (1, 0, mid), (0, 1, mid), (1, 1, shd)):
+            x, y = ox + dx, oy + dy
+            if 1 <= x <= 14 and 1 <= y <= 14:
+                px[x, y] = c
+    return img
 
-        def walk_model(mref: str) -> None:
-            ns, path = mref.split(":", 1) if ":" in mref else (NS, mref)
-            if ns != NS or path.startswith("builtin/") or path in used_models:
-                return
-            used_models.add(path)
-            mod_p = MOD_DIR / "assets" / NS / "models" / f"{path}.json"
-            if mod_p.is_file():
-                mj = json.loads(mod_p.read_text(encoding="utf-8"))
-            elif f"assets/{NS}/models/{path}.json" in znames:
-                mj = json.loads(zf.read(f"assets/{NS}/models/{path}.json"))
-            else:
-                return
-            parent = mj.get("parent")
-            if isinstance(parent, str):
-                walk_model(parent)
-            for tv in (mj.get("textures") or {}).values():
-                if isinstance(tv, str) and not tv.startswith("#"):
-                    tns, tpath = tv.split(":", 1) if ":" in tv else ("minecraft", tv)
-                    if tns == NS and (tpath.startswith("block/") or tpath.startswith("item/")):
-                        if f"assets/{NS}/textures/{tpath}.png" in znames:
-                            sprites.add(f"{NS}:{tpath}")
 
-        for bf in sorted((DATA_DIR / NS / "horizon" / "block").glob("*.json")):
-            bsp = f"assets/{NS}/blockstates/{bf.stem}.json"
-            if bsp not in znames:
-                continue
-            bs = json.loads(zf.read(bsp))
-            for v in (bs.get("variants") or {}).values():
-                for it in (v if isinstance(v, list) else [v]):
-                    if isinstance(it, dict) and isinstance(it.get("model"), str):
-                        walk_model(it["model"])
-            for p in bs.get("multipart") or []:
-                app = p.get("apply")
-                for it in (app if isinstance(app, list) else [app]):
-                    if isinstance(it, dict) and isinstance(it.get("model"), str):
-                        walk_model(it["model"])
+def _draw_pollinated_leaves(seed: bytes) -> Image.Image:
+    img = art._block_leaves(seed, (118, 178, 72))
+    px = img.load()
+    gold = (248, 222, 92, 255)
+    for y in range(16):
+        for x in range(16):
+            if px[x, y][3] > 0 and art._noise(seed, x + 7, y + 3) > 0.80:
+                px[x, y] = gold
+    return img
 
-        for itf in sorted(items_out.glob("*.json")):
-            idef = json.loads(itf.read_text(encoding="utf-8"))
-            model_obj = idef.get("model")
-            if isinstance(model_obj, dict) and isinstance(model_obj.get("model"), str):
-                walk_model(model_obj["model"])
 
-    return sorted(sprites)
+def _draw_spawner(seed: bytes) -> Image.Image:
+    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
+    px = img.load()
+    iron = (78, 86, 102)
+    hi = art._tint(iron, 1.25)
+    lo = art._tint(iron, 0.62)
+    glow = (196, 142, 238, 210)
+    for y in range(16):
+        for x in range(16):
+            border = x in (0, 1, 14, 15) or y in (0, 1, 14, 15)
+            bar = x in (5, 10) or y in (5, 10)
+            if border:
+                px[x, y] = hi if (x < 2 or y < 2) else lo
+            elif bar:
+                px[x, y] = art._tint(iron, 0.92 + (art._noise(seed, x, y) - 0.5) * 0.14)
+            elif (x + y) % 5 == 0:
+                px[x, y] = glow
+    return img
+
+
+def clone_bs(vanilla_name: str, repl: dict[str, str]) -> dict[str, Any]:
+    raw = (VANILLA_RES / "assets" / "minecraft" / "blockstates" / f"{vanilla_name}.json").read_text(encoding="utf-8")
+    for old, new in repl.items():
+        raw = raw.replace(old, new)
+    return json.loads(raw)
 
 
 def main() -> None:
-    assert ASSET_POLICY == "ARR_USE_JAR"
-    # Rebuild mod/assets/ from scratch with strictly clean-room JSON definitions (zero ARR PNGs/lang/sounds)
-    assets_dir = MOD_DIR / "assets"
-    if assets_dir.exists():
-        shutil.rmtree(assets_dir)
-    assets_dir.mkdir(parents=True, exist_ok=True)
+    trees = parse_catalog_rs()
+    if len(trees) < 100:
+        raise SystemExit(f"[ERROR] Parsed only {len(trees)} trees from catalog.rs!")
 
-    trees, poll_recipes, saw_recipes = load_facts(JAR_PATH)
-    generate_catalog_rs(trees, poll_recipes, saw_recipes)
-    counts = generate_horizon_data(trees)
-    asset_counts = generate_cleanroom_assets()
-    ensure_use_jar()
+    if ASSETS_DIR.exists():
+        shutil.rmtree(ASSETS_DIR)
+    NS_ASSETS.mkdir(parents=True, exist_ok=True)
+
+    btex_dir = NS_ASSETS / "textures" / "block"
+    itex_dir = NS_ASSETS / "textures" / "item"
+    bs_dir = NS_ASSETS / "blockstates"
+    mb_dir = NS_ASSETS / "models" / "block"
+    mi_dir = NS_ASSETS / "models" / "item"
+    it_dir = NS_ASSETS / "items"
+
+    block_sprites: list[str] = []
+    item_sprites: list[str] = []
+
+    def save_btex(rel: str, img: Image.Image) -> str:
+        art.save_png(img, btex_dir / f"{rel}.png")
+        ref = f"{NS}:block/{rel}"
+        block_sprites.append(ref)
+        return ref
+
+    def save_itex(rel: str, img: Image.Image) -> str:
+        art.save_png(img, itex_dir / f"{rel}.png")
+        ref = f"{NS}:item/{rel}"
+        item_sprites.append(ref)
+        return ref
+
+    def wj(p: Path, d: Any) -> None:
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(json.dumps(d, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    # Track fruit item colors from catalog.rs for crisp matching item icons
+    fruit_item_colors: dict[str, tuple[int, int, int]] = {}
+    for tid, spec in trees.items():
+        if spec["fruit"] and spec["fruit"]["item"].startswith(f"{NS}:"):
+            fname = spec["fruit"]["item"].split(":", 1)[1]
+            fruit_item_colors.setdefault(fname, spec["fruit"]["ripe"])
+
+    # 1. Non-tree block sprites (10 PNGs)
+    mach_top = save_btex("machine_top", art._block_metal(art._hash_bytes("pt:mach_top"), (148, 128, 96)))
+    non_tree_tex = {
+        "sawmill": save_btex("sawmill", art._block_machine(art._hash_bytes("pt:sawmill"), (188, 134, 68))),
+        "stripper": save_btex("stripper", art._block_machine(art._hash_bytes("pt:stripper"), (152, 108, 62))),
+        "pollen_sifter": save_btex("pollen_sifter", art._block_machine(art._hash_bytes("pt:pollen_sifter"), (224, 198, 72))),
+        "wood_worker": save_btex("wood_worker", art._block_machine(art._hash_bytes("pt:wood_worker"), (118, 152, 92))),
+        "time_traveller_display": save_btex("time_traveller_display", art._block_planks(art._hash_bytes("pt:tt_display"), (78, 134, 168))),
+        "entity_spawner": save_btex("entity_spawner", _draw_spawner(art._hash_bytes("pt:spawner"))),
+        "brown_amber_puddle": save_btex("brown_amber_puddle", art._block_stone(art._hash_bytes("pt:amber_puddle"), (158, 78, 34))),
+        "coconut_sprout": save_btex("coconut_sprout", _draw_sapling(art._hash_bytes("pt:coconut_sprout"), (84, 148, 52), (128, 92, 54))),
+        "pollinated_leaves": save_btex("pollinated_leaves", _draw_pollinated_leaves(art._hash_bytes("pt:pollinated_leaves"))),
+    }
+
+    for mach in ("sawmill", "stripper", "pollen_sifter", "wood_worker", "time_traveller_display"):
+        wj(mb_dir / f"{mach}.json", {
+            "parent": "minecraft:block/cube_bottom_top",
+            "textures": {"bottom": mach_top, "top": mach_top, "side": non_tree_tex[mach]},
+        })
+        wj(bs_dir / f"{mach}.json", {"variants": {"": {"model": f"{NS}:block/{mach}"}}})
+        wj(mi_dir / f"{mach}.json", {"parent": f"{NS}:block/{mach}"})
+        wj(it_dir / f"{mach}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{mach}"}})
+
+    wj(mb_dir / "entity_spawner.json", {"parent": "minecraft:block/cube_all", "textures": {"all": non_tree_tex["entity_spawner"]}})
+    wj(bs_dir / "entity_spawner.json", {"variants": {"": {"model": f"{NS}:block/entity_spawner"}}})
+    wj(mi_dir / "entity_spawner.json", {"parent": f"{NS}:block/entity_spawner"})
+    wj(it_dir / "entity_spawner.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/entity_spawner"}})
+
+    wj(mb_dir / "pollinated_leaves.json", {"parent": "minecraft:block/leaves", "textures": {"all": non_tree_tex["pollinated_leaves"]}})
+    wj(bs_dir / "pollinated_leaves.json", {"variants": {"": {"model": f"{NS}:block/pollinated_leaves"}}})
+
+    wj(mb_dir / "coconut_sprout.json", {"parent": "minecraft:block/cross", "textures": {"cross": non_tree_tex["coconut_sprout"]}})
+    wj(bs_dir / "coconut_sprout.json", {"variants": {"": {"model": f"{NS}:block/coconut_sprout"}}})
+    wj(mi_dir / "coconut_sprout.json", {"parent": "minecraft:item/generated", "textures": {"layer0": non_tree_tex["coconut_sprout"]}})
+    wj(it_dir / "coconut_sprout.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/coconut_sprout"}})
+
+    # brown_amber_puddle (minecraft:snow template -> layers=1..8)
+    for h in (2, 4, 6, 8, 10, 12, 14):
+        wj(mb_dir / f"brown_amber_puddle_{h}.json", {
+            "parent": f"minecraft:block/snow_height{h}",
+            "textures": {"particle": non_tree_tex["brown_amber_puddle"], "texture": non_tree_tex["brown_amber_puddle"]},
+        })
+    wj(mb_dir / "brown_amber_puddle_16.json", {
+        "parent": "minecraft:block/cube_all",
+        "textures": {"all": non_tree_tex["brown_amber_puddle"]},
+    })
+    wj(bs_dir / "brown_amber_puddle.json", {
+        "variants": {
+            f"layers={i}": {"model": f"{NS}:block/brown_amber_puddle_{i * 2}"}
+            for i in range(1, 9)
+        }
+    })
+    wj(mi_dir / "brown_amber_puddle.json", {"parent": f"{NS}:block/brown_amber_puddle_2"})
+    wj(it_dir / "brown_amber_puddle.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/brown_amber_puddle_2"}})
+
+    # 2. All 163 tree species with smart texture reuse
+    for tid in sorted(trees.keys()):
+        spec = trees[tid]
+        pcol = spec["plank"]
+        lcol = spec["log"]
+        fcol = spec["leaf"]
+
+        t_planks = save_btex(f"planks/{tid}", art._block_planks(art._hash_bytes(f"pt:planks:{tid}"), pcol))
+        t_log = save_btex(f"log/{tid}", art._block_log(art._hash_bytes(f"pt:log:{tid}"), lcol))
+        t_log_top = save_btex(f"log_top/{tid}", _draw_log_top(art._hash_bytes(f"pt:logtop:{tid}"), lcol, pcol))
+        t_stripped = save_btex(f"stripped/{tid}", _draw_stripped_log(art._hash_bytes(f"pt:strip:{tid}"), pcol))
+        t_leaves = save_btex(f"leaves/{tid}", art._block_leaves(art._hash_bytes(f"pt:leaves:{tid}"), fcol))
+        t_sapling = save_btex(f"sapling/{tid}", _draw_sapling(art._hash_bytes(f"pt:sapling:{tid}"), fcol, lcol))
+
+        # Log / Wood / Stripped Log / Stripped Wood (reuse t_log, t_log_top, t_stripped)
+        for suf, side_t, end_t, vbs in (
+            ("log", t_log, t_log_top, "oak_log"),
+            ("wood", t_log, t_log, "oak_wood"),
+            ("stripped_log", t_stripped, t_log_top, "stripped_oak_log"),
+            ("stripped_wood", t_stripped, t_stripped, "stripped_oak_wood"),
+        ):
+            name = f"{tid}_{suf}"
+            wj(mb_dir / f"{name}.json", {"parent": "minecraft:block/cube_column", "textures": {"end": end_t, "side": side_t}})
+            wj(mb_dir / f"{name}_horizontal.json", {"parent": "minecraft:block/cube_column_horizontal", "textures": {"end": end_t, "side": side_t}})
+            wj(bs_dir / f"{name}.json", clone_bs(vbs, {
+                f"minecraft:block/{vbs}_horizontal": f"{NS}:block/{name}_horizontal",
+                f"minecraft:block/{vbs}": f"{NS}:block/{name}",
+            }))
+            wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}"})
+            wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})
+
+        # Planks
+        name = f"{tid}_planks"
+        wj(mb_dir / f"{name}.json", {"parent": "minecraft:block/cube_all", "textures": {"all": t_planks}})
+        wj(bs_dir / f"{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})
+
+        # Stairs (reuses t_planks)
+        name = f"{tid}_stairs"
+        for m_suf, parent in (("", "minecraft:block/stairs"), ("_inner", "minecraft:block/inner_stairs"), ("_outer", "minecraft:block/outer_stairs")):
+            wj(mb_dir / f"{name}{m_suf}.json", {"parent": parent, "textures": {"bottom": t_planks, "top": t_planks, "side": t_planks}})
+        wj(bs_dir / f"{name}.json", clone_bs("oak_stairs", {
+            "minecraft:block/oak_stairs_inner": f"{NS}:block/{name}_inner",
+            "minecraft:block/oak_stairs_outer": f"{NS}:block/{name}_outer",
+            "minecraft:block/oak_stairs": f"{NS}:block/{name}",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})
+
+        # Slab (reuses t_planks)
+        name = f"{tid}_slab"
+        wj(mb_dir / f"{name}.json", {"parent": "minecraft:block/slab", "textures": {"bottom": t_planks, "top": t_planks, "side": t_planks}})
+        wj(mb_dir / f"{name}_top.json", {"parent": "minecraft:block/slab_top", "textures": {"bottom": t_planks, "top": t_planks, "side": t_planks}})
+        wj(bs_dir / f"{name}.json", clone_bs("oak_slab", {
+            "minecraft:block/oak_slab_top": f"{NS}:block/{name}_top",
+            "minecraft:block/oak_slab": f"{NS}:block/{name}",
+            "minecraft:block/oak_planks": f"{NS}:block/{tid}_planks",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})
+
+        # Fence (reuses t_planks)
+        name = f"{tid}_fence"
+        wj(mb_dir / f"{name}_post.json", {"parent": "minecraft:block/fence_post", "textures": {"texture": t_planks}})
+        wj(mb_dir / f"{name}_side.json", {"parent": "minecraft:block/fence_side", "textures": {"texture": t_planks}})
+        wj(mb_dir / f"{name}_inventory.json", {"parent": "minecraft:block/fence_inventory", "textures": {"texture": t_planks}})
+        wj(bs_dir / f"{name}.json", clone_bs("oak_fence", {
+            "minecraft:block/oak_fence_post": f"{NS}:block/{name}_post",
+            "minecraft:block/oak_fence_side": f"{NS}:block/{name}_side",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}_inventory"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}_inventory"}})
+
+        # Fence Gate (reuses t_planks)
+        name = f"{tid}_fence_gate"
+        for m_suf, parent in (
+            ("", "minecraft:block/template_fence_gate"),
+            ("_open", "minecraft:block/template_fence_gate_open"),
+            ("_wall", "minecraft:block/template_fence_gate_wall"),
+            ("_wall_open", "minecraft:block/template_fence_gate_wall_open"),
+        ):
+            wj(mb_dir / f"{name}{m_suf}.json", {"parent": parent, "textures": {"texture": t_planks}})
+        wj(bs_dir / f"{name}.json", clone_bs("oak_fence_gate", {
+            "minecraft:block/oak_fence_gate_wall_open": f"{NS}:block/{name}_wall_open",
+            "minecraft:block/oak_fence_gate_wall": f"{NS}:block/{name}_wall",
+            "minecraft:block/oak_fence_gate_open": f"{NS}:block/{name}_open",
+            "minecraft:block/oak_fence_gate": f"{NS}:block/{name}",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})
+
+        # Door (reuses t_planks for all 8 variants -> 0 extra sprites!)
+        name = f"{tid}_door"
+        for dpart in (
+            "bottom_left", "bottom_left_open", "bottom_right", "bottom_right_open",
+            "top_left", "top_left_open", "top_right", "top_right_open",
+        ):
+            wj(mb_dir / f"{name}_{dpart}.json", {
+                "parent": f"minecraft:block/door_{dpart}",
+                "textures": {"bottom": t_planks, "top": t_planks},
+            })
+        wj(bs_dir / f"{name}.json", clone_bs("oak_door", {
+            "minecraft:block/oak_door_": f"{NS}:block/{name}_",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}_bottom_left"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}_bottom_left"}})
+
+        # Trapdoor (reuses t_planks -> 0 extra sprites!)
+        name = f"{tid}_trapdoor"
+        for tpart in ("bottom", "top", "open"):
+            wj(mb_dir / f"{name}_{tpart}.json", {
+                "parent": f"minecraft:block/template_trapdoor_{tpart}",
+                "textures": {"texture": t_planks},
+            })
+        wj(bs_dir / f"{name}.json", clone_bs("oak_trapdoor", {
+            "minecraft:block/oak_trapdoor_": f"{NS}:block/{name}_",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}_bottom"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}_bottom"}})
+
+        # Pressure Plate (reuses t_planks)
+        name = f"{tid}_pressure_plate"
+        wj(mb_dir / f"{name}.json", {"parent": "minecraft:block/pressure_plate_up", "textures": {"texture": t_planks}})
+        wj(mb_dir / f"{name}_down.json", {"parent": "minecraft:block/pressure_plate_down", "textures": {"texture": t_planks}})
+        wj(bs_dir / f"{name}.json", clone_bs("oak_pressure_plate", {
+            "minecraft:block/oak_pressure_plate_down": f"{NS}:block/{name}_down",
+            "minecraft:block/oak_pressure_plate": f"{NS}:block/{name}",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})
+
+        # Button (reuses t_planks)
+        name = f"{tid}_button"
+        wj(mb_dir / f"{name}.json", {"parent": "minecraft:block/button", "textures": {"texture": t_planks}})
+        wj(mb_dir / f"{name}_pressed.json", {"parent": "minecraft:block/button_pressed", "textures": {"texture": t_planks}})
+        wj(mb_dir / f"{name}_inventory.json", {"parent": "minecraft:block/button_inventory", "textures": {"texture": t_planks}})
+        wj(bs_dir / f"{name}.json", clone_bs("oak_button", {
+            "minecraft:block/oak_button_pressed": f"{NS}:block/{name}_pressed",
+            "minecraft:block/oak_button": f"{NS}:block/{name}",
+        }))
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}_inventory"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}_inventory"}})
+
+        # Leaves
+        name = f"{tid}_leaves"
+        wj(mb_dir / f"{name}.json", {"parent": "minecraft:block/leaves", "textures": {"all": t_leaves}})
+        wj(bs_dir / f"{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+        wj(mi_dir / f"{name}.json", {"parent": f"{NS}:block/{name}"})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:block/{name}"}})
+
+        # Sapling
+        name = f"{tid}_sapling"
+        wj(mb_dir / f"{name}.json", {"parent": "minecraft:block/cross", "textures": {"cross": t_sapling}})
+        wj(bs_dir / f"{name}.json", {"variants": {"": {"model": f"{NS}:block/{name}"}}})
+        wj(mi_dir / f"{name}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": t_sapling}})
+        wj(it_dir / f"{name}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{name}"}})
+
+        # Fruit block (if declared in mod/data)
+        fruit_decl = DATA_DIR / NS / "horizon" / "block" / f"{tid}_fruit.json"
+        if fruit_decl.is_file():
+            ripe_col = (spec["fruit"] or {}).get("ripe", (218, 82, 54))
+            t_fruit = save_btex(f"fruit/{tid}", _draw_fruit_overlay(art._hash_bytes(f"pt:fruit:{tid}"), ripe_col))
+            fname = f"{tid}_fruit"
+            wj(mb_dir / f"{fname}.json", {
+                "parent": "minecraft:block/block",
+                "textures": {"particle": t_leaves, "all": t_leaves, "fruit": t_fruit},
+                "elements": [
+                    {
+                        "from": [0, 0, 0], "to": [16, 16, 16],
+                        "faces": {d: {"uv": [0, 0, 16, 16], "texture": "#all", "cullface": d} for d in ("down", "up", "north", "south", "west", "east")},
+                    },
+                    {
+                        "from": [0, 0, 0], "to": [16, 16, 16],
+                        "faces": {d: {"uv": [0, 0, 16, 16], "texture": "#fruit", "cullface": d} for d in ("down", "up", "north", "south", "west", "east")},
+                    },
+                ],
+            })
+            wj(bs_dir / f"{fname}.json", {
+                "variants": {
+                    f"age={a}": {"model": f"{NS}:block/{tid}_leaves" if a < 4 else f"{NS}:block/{fname}"}
+                    for a in range(8)
+                }
+            })
+
+    # 3. Ensure every single declared block in mod/data has a blockstate + (if item!=false) item def
+    all_block_ids = sorted(p.stem for p in (DATA_DIR / NS / "horizon" / "block").glob("*.json"))
+    item_block_ids = [
+        bid for bid in all_block_ids
+        if json.loads((DATA_DIR / NS / "horizon" / "block" / f"{bid}.json").read_text(encoding="utf-8")).get("item", True) is not False
+    ]
+    missing_bs = [bid for bid in all_block_ids if not (bs_dir / f"{bid}.json").is_file()]
+    if missing_bs:
+        raise SystemExit(f"[ERROR] Missing blockstates for {len(missing_bs)} blocks: {missing_bs[:10]}")
+
+    # 4. All standalone items (106 items)
+    standalone_items = sorted(p.stem for p in (DATA_DIR / NS / "horizon" / "item").glob("*.json"))
+    for iid in standalone_items:
+        col = fruit_item_colors.get(iid)
+        cat = None
+        if iid == "maple_sap_bucket":
+            cat = "bottle"; col = (206, 134, 48)
+        elif iid in ("maple_syrup", "date_palm_juice", "sandalwood_oil", "dracaena_sap"):
+            cat = "bottle"
+        elif iid in ("pollen", "sawdust", "allspice", "cinnamon", "nutmeg", "clove"):
+            cat = "dust"
+        elif iid == "upgrade_pollen_sieve":
+            cat = "plate"
+        elif iid == "cork":
+            cat = "raw_ore"; col = (188, 146, 102)
+        elif iid in ("rubber", "cured_rubber"):
+            cat = "ingot"; col = (46, 48, 52) if iid == "cured_rubber" else (228, 224, 212)
+        elif iid == "bay_leaf":
+            cat = "sapling"; col = (82, 136, 56)
+        elif iid.startswith("roasted_"):
+            raw_id = iid.removeprefix("roasted_")
+            base = fruit_item_colors.get(raw_id) or (162, 114, 62)
+            col = art._tint(base, 0.72)[:3]
+            cat = "food"
+        else:
+            cat = "food"
+        img = art.make_texture(NS, iid, is_block=False, category=cat, color=col)
+        tex = save_itex(iid, img)
+        wj(mi_dir / f"{iid}.json", {"parent": "minecraft:item/generated", "textures": {"layer0": tex}})
+        wj(it_dir / f"{iid}.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/{iid}"}})
+
+    # 5. Complete en_us.json (covers 100% of blocks + items + creative tab -> 0 missing lang keys!)
+    art.write_lang(MOD_DIR, NS, all_block_ids, standalone_items, tab_title="Productive Trees")
+
+    # 6. Clean-room MC 26.4.1 atlas listing all synthesized block & item sprites
+    all_sprites = sorted(set(block_sprites) | set(item_sprites))
+    wj(ASSETS_DIR / "minecraft" / "atlases" / "blocks.json", {
+        "sources": [{"type": "minecraft:single", "resource": r} for r in all_sprites]
+    })
+
     print(
-        f"[ARR_USE_JAR] catalog: trees={len(trees)} pollination={len(poll_recipes)} "
-        f"sawmill={len(saw_recipes)} | data={counts} | cleanroom_assets={asset_counts} | jar=assets/productivetrees"
+        f"[CLEAN_ROOM_ORIGINAL OK] trees={len(trees)} blocks={len(all_block_ids)} "
+        f"block_items={len(item_block_ids)} standalone_items={len(standalone_items)} "
+        f"block_pngs={len(set(block_sprites))} item_pngs={len(set(item_sprites))} "
+        f"total_pngs={len(all_sprites)} (0 [[jar]], 0 upstream ARR)"
     )
 
 

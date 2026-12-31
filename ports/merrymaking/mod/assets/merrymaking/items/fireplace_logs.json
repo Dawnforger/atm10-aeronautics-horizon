@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/fireplace_logs"
+    "model": "merrymaking:block/fireplace_logs"
   }
 }

@@ -1,0 +1,1 @@
+{"parent":"minecraft:block/orientable_with_bottom","textures":{"top":"productivebees:block/hive/cherry_end","bottom":"productivebees:block/hive/cherry_end","side":"productivebees:block/hive/cherry_side","front":"productivebees:block/hive/cherry_front","particle":"productivebees:block/hive/cherry_side"}}

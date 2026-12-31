@@ -1,16 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " G ",
-    "UBU",
-    " G "
-  ],
-  "key": {
-    "G": "minecraft:clock",
-    "U": "productivebees:upgrade_time",
-    "B": "productivebees:upgrade_base"
-  },
-  "result": {
-    "id": "productivebees:upgrade_time_2"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":[" G ","UBU"," G "],"key":{"G":"minecraft:clock","U":"productivebees:upgrade_time","B":"productivebees:upgrade_base"},"result":{"id":"productivebees:upgrade_time_2"}}

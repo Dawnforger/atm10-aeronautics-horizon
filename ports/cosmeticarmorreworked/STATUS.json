@@ -2,7 +2,7 @@
   "port_id": "cosmeticarmorreworked",
   "pkg_id": "cosmeticarmorreworked",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 78,
   "tests_summary": "21/21 logic, 12/12 FakeHost SDK, cargo-horizon-mod build + check --uses OK (portable, 41,781 bytes, SHA-256 d9ac67dce7107d3a397168c48d652beb6d16501f42dcc6411c8a3c8dc0137a83), texture_audit ok=True tex=100% arr=0, headless 32/32 passed",

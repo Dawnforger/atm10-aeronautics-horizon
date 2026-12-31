@@ -11,10 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "xycraft_override"
-version = "0.7.53"
-sha512 = "d9c35925cfc6f7f35405512a41d7de8e3f90be55dd8a23d1624015b9790a9c397846ded7d5e9f03a5a14d6c01199bec0d0cb86315008824f9d74b8675b0774c6"
-url = "https://mediafilez.forgecdn.net/files/6872/531/xycraft_override-0.7.53.jar"
-take = ["assets/xycraft_override"]

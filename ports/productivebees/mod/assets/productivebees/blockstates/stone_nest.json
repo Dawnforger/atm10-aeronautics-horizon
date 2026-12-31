@@ -1,7 +1,1 @@
-{
-  "variants": {
-    "": {
-      "model": "productivebees:block/nest/stone_nest_vertical"
-    }
-  }
-}
+{"variants":{"":{"model":"productivebees:block/stone_nest"}}}

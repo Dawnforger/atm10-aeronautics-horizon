@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/kapok_trapdoor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/kapok_trapdoor_bottom"}}

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/gelt"
+    "model": "merrymaking:block/gelt"
   }
 }

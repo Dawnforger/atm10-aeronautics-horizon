@@ -1,8 +1,8 @@
 {
   "textures": {
-    "side": "dyenamicsandfriends:block/cr_bp_gtw_wine",
+    "side": "dyenamicsandfriends:block/cr_bp_gt_wine",
     "top": "dyenamicsandfriends:block/cr_bp_top_wine",
-    "particle": "dyenamicsandfriends:block/cr_bp_gtw_wine"
+    "particle": "dyenamicsandfriends:block/cr_bp_gt_wine"
   },
   "elements": [
     {

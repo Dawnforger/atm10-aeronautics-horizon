@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/butternut_button"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/butternut_button_inventory"}}

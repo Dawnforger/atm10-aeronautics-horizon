@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/bee_cage"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:item/bee_cage"}}

@@ -1,0 +1,6 @@
+{
+    "textures": {
+        "layer0": "logisticsnetworks:item/iron_upgrade"
+    },
+    "parent": "minecraft:item/generated"
+}

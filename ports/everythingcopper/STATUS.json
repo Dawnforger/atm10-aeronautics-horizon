@@ -2,7 +2,7 @@
   "port_id": "everythingcopper",
   "pkg_id": "everythingcopper",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 88,
   "tests_summary": "12 logic + 8 FakeHost SDK tests passed; zero warnings; horizon-mod build (portable native .so) + check.sh exit 0; dist/everythingcopper.hmod (140,877 B, 317 entries, 0 PNGs, 0 ARR leaks, 109 clean-room items/*.json, 1 blockstate override, 1 weathering_station_dry model override -> minecraft:block/composter, 117 atlas sprites, 97 MC 26.4.1 loot tables, 73 recipes, 23 tags, 4 damage types, 1 mob_effect color=12741452); texture_audit ok=True arr=0; headless_spec.json 53 steps (added stone support under copper_anvil + forbid missing block model)., headless 53/53 passed, visual PASS 11/11",

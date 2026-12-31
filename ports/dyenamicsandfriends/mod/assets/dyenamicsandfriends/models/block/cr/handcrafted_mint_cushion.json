@@ -1,7 +1,7 @@
 {
   "textures": {
-    "all": "dyenamicsandfriends:block/handcrafted/cushion/mint_cushion",
-    "particle": "dyenamicsandfriends:block/handcrafted/cushion/mint_cushion"
+    "all": "dyenamicsandfriends:block/cr_hc_cushion_mint",
+    "particle": "dyenamicsandfriends:block/cr_hc_cushion_mint"
   },
   "elements": [
     {

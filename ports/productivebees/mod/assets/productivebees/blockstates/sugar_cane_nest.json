@@ -1,16 +1,1 @@
-{
-  "variants": {
-    "axis=y": {
-      "model": "productivebees:block/nest/sugar_cane_nest"
-    },
-    "axis=z": {
-      "model": "productivebees:block/nest/sugar_cane_nest",
-      "x": 90
-    },
-    "axis=x": {
-      "model": "productivebees:block/nest/sugar_cane_nest",
-      "x": 90,
-      "y": 90
-    }
-  }
-}
+{"variants":{"axis=y":{"model":"productivebees:block/sugar_cane_nest"},"axis=z":{"model":"productivebees:block/sugar_cane_nest","x":90},"axis=x":{"model":"productivebees:block/sugar_cane_nest","x":90,"y":90}}}

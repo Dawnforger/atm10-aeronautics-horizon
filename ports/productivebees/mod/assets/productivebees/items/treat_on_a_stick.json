@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/treat_on_a_stick"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:item/treat_on_a_stick"}}

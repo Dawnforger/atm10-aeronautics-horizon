@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/tangerine_trapdoor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/tangerine_trapdoor_bottom"}}

@@ -1,8 +1,8 @@
 //! Horizon port of Ars Elemental (`ars_elemental`).
 //!
 //! Pure domain rules live in `rules.rs` (zero Horizon types); Horizon host glue lives here.
-//! Asset policy: `ARR_USE_JAR` — zero upstream textures/models/sounds/lang are bundled;
-//! client visuals reference the player's local jar via `[[jar]]` in `horizon-mod.toml`.
+//! Asset policy: `COPY_ASSETS` (LGPL-3.0) — standalone mod bundling upstream assets
+//! alongside `LICENSE` and `THIRD_PARTY_NOTICES.txt` (zero `[[jar]]` dependency).
 
 pub mod rules;
 mod game;

@@ -11,9 +11,3 @@ capabilities = ["registries"]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
-
-[[jar]]
-id = "potionsmaster"
-version = "1.0.1"
-sha512 = "2e48b0f803da444f23f6b152637f0c62fd6cd1ce4fbe37d6cace7ae59830119bd8bd8967ee4b4b77bf16af3a63822ad9a46082448f2453ed1e9cb6450559ed10"
-take = ["assets/potionsmaster", "assets/minecraft/atlases"]

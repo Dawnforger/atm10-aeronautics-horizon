@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/aquilaria_leaves"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/aquilaria_leaves"}}

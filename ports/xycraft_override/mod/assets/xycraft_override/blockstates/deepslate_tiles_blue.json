@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "xycraft_override:block/deepslate_tiles_blue"
+    }
+  }
+}

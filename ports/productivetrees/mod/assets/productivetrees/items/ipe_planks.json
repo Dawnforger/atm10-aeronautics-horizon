@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/ipe_planks"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/ipe_planks"}}

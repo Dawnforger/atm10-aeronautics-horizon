@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamics:item/cherenkov_rockwool"
+    "model": "dyenamics:block/cherenkov_rockwool"
   }
 }

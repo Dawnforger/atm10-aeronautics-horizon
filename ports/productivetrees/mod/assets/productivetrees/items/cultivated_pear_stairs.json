@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/cultivated_pear_stairs"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/cultivated_pear_stairs"}}

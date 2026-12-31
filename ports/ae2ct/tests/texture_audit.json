@@ -1,7 +1,7 @@
 {
   "port_id": "ae2ct",
   "pkg_id": "ae2ct",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": false,
   "texture_score_pct": 100,
   "ok": true,
@@ -47,7 +47,6 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/ae2ct/lang/en_us.json",
       "mod:assets/ae2ct/lang/en_us.json"
     ],
     "creative_tabs_total": 0,

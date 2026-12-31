@@ -1,17 +1,1 @@
-{
-  "type": "minecraft:crafting_shaped",
-  "pattern": [
-    "PPP",
-    "HCH",
-    "SPS"
-  ],
-  "key": {
-    "P": "minecraft:acacia_planks",
-    "H": "minecraft:honeycomb",
-    "C": "minecraft:beehive",
-    "S": "minecraft:acacia_slab"
-  },
-  "result": {
-    "id": "productivebees:advanced_acacia_beehive"
-  }
-}
+{"type":"minecraft:crafting_shaped","pattern":["PPP","HCH","SPS"],"key":{"P":"minecraft:acacia_planks","H":"minecraft:honeycomb","C":"minecraft:beehive","S":"minecraft:acacia_slab"},"result":{"id":"productivebees:advanced_acacia_beehive"}}

@@ -2,7 +2,7 @@
   "port_id": "ftbessentials",
   "pkg_id": "ftbessentials",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 92,
   "tests_summary": "17/17 logic unit tests, 9/9 FakeHost SDK tests, cargo-horizon-mod build PASS (portable native-1, 46974 bytes, SHA-256 456c8dc5517e3857895149c4257becdf7a315bd82bec59d2327c8758bf00a657); texture_audit ok=True tex=100% arr=0, headless 54/54 passed",

@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/roasted_cashew"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:item/roasted_cashew"}}

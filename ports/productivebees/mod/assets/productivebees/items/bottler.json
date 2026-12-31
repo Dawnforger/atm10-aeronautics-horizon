@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivebees:item/bottler"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivebees:block/bottler"}}

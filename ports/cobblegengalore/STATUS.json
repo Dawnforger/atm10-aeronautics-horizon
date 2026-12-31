@@ -2,7 +2,7 @@
   "port_id": "cobblegengalore",
   "pkg_id": "cobblegengalore",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "ready_for_verify",
   "parity_pct": 92,
   "tests_summary": "13/13 logic unit tests + 8/8 FakeHost SDK tests passed (0 warnings); texture_audit 100% ok=True blk=7/7 itm=7/7 arr=0; visual_block_check 7/7 PASS; content build + cargo-horizon-mod build passed (portable, 61,525 bytes, SHA-256 d5eb6b6b79eb8461bf23daa831c2a92708e1c8d2f56133b7b24dd6bc32dac2ab); wave_verify.py 45/45 passed (11.56s, 0 log errors)",

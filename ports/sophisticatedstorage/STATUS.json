@@ -2,7 +2,7 @@
   "port_id": "sophisticatedstorage",
   "pkg_id": "sophisticatedstorage",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 74,
   "tests_summary": "16/16 logic + 10/10 FakeHost SDK tests; 67/67 live headless steps passed (log_errors=[]); visual check 12/12 clean (texture_warnings=[], 0 furnaces/checkerboards); tex=100% ok=True furn=0 fb=0 ldr=0 arr=0",

@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/cutting_board"
+    "model": "cookingforblockheads:block/cutting_board"
   }
 }

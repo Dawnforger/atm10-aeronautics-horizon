@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/aspen_trapdoor"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/aspen_trapdoor_bottom"}}

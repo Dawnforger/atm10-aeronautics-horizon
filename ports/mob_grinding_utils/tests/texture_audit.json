@@ -1,7 +1,7 @@
 {
   "port_id": "mob_grinding_utils",
   "pkg_id": "mob_grinding_utils",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
@@ -10,7 +10,7 @@
     "mob_grinding_utils"
   ],
   "jar_errors": [],
-  "mod_asset_file_count": 94,
+  "mod_asset_file_count": 193,
   "blocks": {
     "total": 20,
     "blockstates_present": 20,
@@ -48,7 +48,7 @@
   },
   "lang": {
     "sources": [
-      "jar:assets/mob_grinding_utils/lang/en_us.json"
+      "mod:assets/mob_grinding_utils/lang/en_us.json"
     ],
     "creative_tabs_total": 1,
     "raw_creative_tab_titles": [],

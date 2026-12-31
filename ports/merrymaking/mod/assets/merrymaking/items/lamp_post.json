@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "merrymaking:item/lamp_post"
+    "model": "merrymaking:block/lamp_post"
   }
 }

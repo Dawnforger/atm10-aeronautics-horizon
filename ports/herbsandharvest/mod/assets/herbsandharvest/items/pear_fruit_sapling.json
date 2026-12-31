@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "herbsandharvest:item/pear_fruit_sapling"
+    "model": "herbsandharvest:block/pear_fruit_sapling"
   }
 }

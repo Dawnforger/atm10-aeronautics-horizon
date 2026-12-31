@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cookingforblockheads:item/light_blue_counter"
+    "model": "cookingforblockheads:block/light_blue_counter"
   }
 }

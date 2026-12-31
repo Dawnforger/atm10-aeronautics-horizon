@@ -1,6 +1,1 @@
-{
-  "model": {
-    "type": "minecraft:model",
-    "model": "productivetrees:item/loblolly_pine_slab"
-  }
-}
+{"model":{"type":"minecraft:model","model":"productivetrees:block/loblolly_pine_slab"}}

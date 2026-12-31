@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "dyenamicsandfriends:item/comforts_persimmon_sleeping_bag"
+    "model": "dyenamicsandfriends:block/cr/comforts_persimmon_sleeping_bag"
   }
 }
