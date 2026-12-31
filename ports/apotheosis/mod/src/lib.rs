@@ -861,7 +861,7 @@ mod tests {
 
     #[test]
     fn registers_cleanly_on_fake_host() {
-        let entries = vec![ModEntry::new("apotheosis", Box::new(Apotheosis::default()))];
+        let entries = vec![ModEntry::new("apotheosis_horizon", Box::new(Apotheosis::default()))];
         testing::with_mods(entries.into(), || {
             let _host = FakeHost::new();
             assert!(rules::is_valid_id(rules::MOD_ID));
@@ -931,7 +931,7 @@ mod tests {
     #[test]
     fn affix_and_gem_component_round_trip() {
         use mod_api::prelude::ItemsHost;
-        let entries = vec![ModEntry::new("apotheosis", Box::new(Apotheosis::default()))];
+        let entries = vec![ModEntry::new("apotheosis_horizon", Box::new(Apotheosis::default()))];
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
             let sword_id = Identifier::parse("minecraft:diamond_sword").unwrap();

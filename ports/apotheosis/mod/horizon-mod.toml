@@ -1,4 +1,4 @@
-id = "apotheosis"
+id = "apotheosis_horizon"
 name = "Apotheosis"
 version = "0.1.0-alpha.1"
 description = "Unofficial Horizon port of Apotheosis. Clean-room Rust rewrite with 100% original standalone clean-room assets matching ATM10 Aeronautics behavior."
@@ -6,8 +6,12 @@ authors = ["Shadows_of_Fire", "Dawnforger (Horizon port)"]
 api = "0.2"
 side = "both"
 capabilities = ["registries"]
+namespaces = ["apotheosis"]
 
 [native]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[incompatible]
+apotheosis = "*"

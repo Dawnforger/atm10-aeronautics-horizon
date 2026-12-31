@@ -1,13 +1,13 @@
 {
   "port_id": "apotheosis",
-  "pkg_id": "apotheosis",
+  "pkg_id": "apotheosis_horizon",
   "mode": "native",
   "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 64,
   "tests_summary": "logic 14/14, FakeHost SDK 7/7, texture_audit 100% ok=True (blk 8/8, itm 50/50, ldr=0, mtex=0, arr=0), hmod check PASS (portable native-1, 80919B, 150 entries, NOTICE bundled, 0 binary assets)",
   "headless": "pass",
-  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/apotheosis.hmod",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/apotheosis_horizon.hmod",
   "gaps": [
     "Custom GUI screens for Reforging/Salvaging/Gem Cutting/Augmenting Tables and Gem Cases are command-driven via /apoth rather than rendered container menus",
     "Only 29 core affixes of 99 upstream affixes are currently mapped in rules.rs (all 23 gems, 5 rarities, 5 world tiers, 6 purities, and 17 spawner runes are modeled)",

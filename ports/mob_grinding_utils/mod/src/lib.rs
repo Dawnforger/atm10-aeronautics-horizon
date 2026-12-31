@@ -1206,7 +1206,7 @@ mod tests {
     #[test]
     fn registers_commands_and_handles_mgu_queries_on_fake_host() {
         let mgu = MobGrindingUtils::default();
-        let entries = vec![ModEntry::new(MOD_ID, Box::new(MobGrindingUtils::default()))];
+        let entries = vec![ModEntry::new("mob_grinding_utils_horizon", Box::new(MobGrindingUtils::default()))];
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
             let mut cmds = Vec::new();

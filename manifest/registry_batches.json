@@ -1,0 +1,3746 @@
+{
+  "release_tag": "v0.5.0-registry",
+  "horizon_commit": "0342a42bd8279d6d5ba4b06ef6f3271b797f5667",
+  "mixins_commit": "4b21053b491513f3991272cca1898e39889de06c",
+  "game_version": "26.4.1",
+  "total_mods": 173,
+  "total_batches": 58,
+  "batches": [
+    {
+      "batch": 1,
+      "branch": "submit/atm10a-batch-01",
+      "mods": [
+        {
+          "pkg_id": "advanced_ae",
+          "dir_id": "advanced_ae",
+          "kind": "native-mod",
+          "name": "Advanced AE",
+          "version": "0.1.0-alpha.1",
+          "file": "advanced_ae-0.1.0-alpha.1.hmod",
+          "sha256": "d1a84e7c6e0eb389e5e2928cb8687918f12ebaeaa10ff00f2b16e1a475ce387a",
+          "size": 3813263,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/pedroksl/AdvancedAE",
+          "categories": [
+            "storage",
+            "utility"
+          ],
+          "parity_pct": 54,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/advanced_ae-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ae2ct",
+          "dir_id": "ae2ct",
+          "kind": "native-mod",
+          "name": "AE2:Crafting Tree",
+          "version": "0.1.0-alpha.1",
+          "file": "ae2ct-0.1.0-alpha.1.hmod",
+          "sha256": "be347dbd218936fcf690009b4afb49fa6a874e85051570a377540fc1b5285f3d",
+          "size": 38476,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/ae2ct",
+          "categories": [
+            "storage",
+            "worldgen"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ae2ct-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ae2importexportcard",
+          "dir_id": "ae2importexportcard",
+          "kind": "native-mod",
+          "name": "AE2 Import Export Card",
+          "version": "0.1.0-alpha.1",
+          "file": "ae2importexportcard-0.1.0-alpha.1.hmod",
+          "sha256": "877e1de3f4d84634045279392a6b72f8994030d20b2dadf9393d4f9676f6e025",
+          "size": 48570,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/ae2-import-export-card",
+          "categories": [
+            "storage",
+            "equipment"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ae2importexportcard-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 2,
+      "branch": "submit/atm10a-batch-02",
+      "mods": [
+        {
+          "pkg_id": "ae2netanalyser",
+          "dir_id": "ae2netanalyser",
+          "kind": "native-mod",
+          "name": "AE2NetworkAnalyzer",
+          "version": "0.1.0-alpha.1",
+          "file": "ae2netanalyser-0.1.0-alpha.1.hmod",
+          "sha256": "b3f96dad8fa66321d9ff19baa964f5e75e1991a2e52f9aabedd810b80fc8084d",
+          "size": 1608763,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/GlodBlock/ExtendedAE",
+          "categories": [
+            "storage",
+            "equipment",
+            "utility"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ae2netanalyser-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ae2wtlib",
+          "dir_id": "ae2wtlib",
+          "kind": "native-mod",
+          "name": "AE2WTLib",
+          "version": "0.1.0-alpha.1",
+          "file": "ae2wtlib-0.1.0-alpha.1.hmod",
+          "sha256": "40e065415313b625c476c5b520a712625201216dc9a895deec06a74cd7af4619",
+          "size": 62087,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Mari023/AE2WirelessTerminalLibrary/issues",
+          "categories": [
+            "storage"
+          ],
+          "parity_pct": 66,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ae2wtlib-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "aeinfinitybooster",
+          "dir_id": "aeinfinitybooster",
+          "kind": "native-mod",
+          "name": "AEInfinityBooster",
+          "version": "0.1.0-alpha.1",
+          "file": "aeinfinitybooster-0.1.0-alpha.1.hmod",
+          "sha256": "618d3fe41e5939d46fd4c2808c134eeaef8d07d03c4896bb63e6f5f61af36790",
+          "size": 31305,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/aeinfinitybooster",
+          "categories": [
+            "storage",
+            "worldgen"
+          ],
+          "parity_pct": 48,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/aeinfinitybooster-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 3,
+      "branch": "submit/atm10a-batch-03",
+      "mods": [
+        {
+          "pkg_id": "expandedae",
+          "dir_id": "expandedae",
+          "kind": "native-mod",
+          "name": "Expanded AE",
+          "version": "0.1.0-alpha.1",
+          "file": "expandedae-0.1.0-alpha.1.hmod",
+          "sha256": "a8eac2e726bf7a0761da9448fe7de9e27b29e3a68ae5cc046ff9cea4bd17484a",
+          "size": 175761,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Kolja-Git/ExpandedAE",
+          "categories": [
+            "storage"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/expandedae-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "megacells",
+          "dir_id": "megacells",
+          "kind": "native-mod",
+          "name": "MEGA Cells",
+          "version": "0.2.0-alpha.1",
+          "file": "megacells-0.2.0-alpha.1.hmod",
+          "sha256": "2928bda0df86426dd9a96c7203662598df93c22d7be3618cc54ef42f0637144d",
+          "size": 225315,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/62832/MEGACells",
+          "categories": [
+            "storage"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/megacells-0.2.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "merequester",
+          "dir_id": "merequester",
+          "kind": "native-mod",
+          "name": "ME Requester",
+          "version": "0.1.0-alpha.1",
+          "file": "merequester-0.1.0-alpha.1.hmod",
+          "sha256": "26a5950ada05548937f5f05732d0d2f552acc735343f9ec2f486861d9513f746",
+          "size": 61186,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/AlmostReliable/merequester/issues",
+          "categories": [
+            "storage",
+            "utility"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/merequester-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 4,
+      "branch": "submit/atm10a-batch-04",
+      "mods": [
+        {
+          "pkg_id": "polyeng",
+          "dir_id": "polyeng",
+          "kind": "native-mod",
+          "name": "Polymorphic Energistics",
+          "version": "0.1.0-alpha.1",
+          "file": "polyeng-0.1.0-alpha.1.hmod",
+          "sha256": "17c40c4fe164d0241ff6c923fa348c153f77bc0394a066dae7de2fedee4ff9d5",
+          "size": 28524,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/62832/PolymorphicEnergistics",
+          "categories": [
+            "storage",
+            "utility"
+          ],
+          "parity_pct": 80,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/polyeng-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ars_additions",
+          "dir_id": "ars_additions",
+          "kind": "native-mod",
+          "name": "Ars Additions",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_additions-0.1.0-alpha.1.hmod",
+          "sha256": "65907a8b6160c5ca6ec27f3bee8be1ee01eb798885daf51c14baa459f3befd21",
+          "size": 312302,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Jarva/Ars-Additions/issues",
+          "categories": [
+            "magic",
+            "utility"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_additions-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ars_creo",
+          "dir_id": "ars_creo",
+          "kind": "native-mod",
+          "name": "Ars Creo",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_creo-0.1.0-alpha.1.hmod",
+          "sha256": "ef42b183d496fe7cd2dc181b71facdd37af9684a219c9176e1b987de71a8c8b5",
+          "size": 36060,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/baileyholl/ars-creo/issues",
+          "categories": [
+            "magic",
+            "technology"
+          ],
+          "parity_pct": 70,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_creo-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 5,
+      "branch": "submit/atm10a-batch-05",
+      "mods": [
+        {
+          "pkg_id": "ars_elemancy",
+          "dir_id": "ars_elemancy",
+          "kind": "native-mod",
+          "name": "Ars Elemancy",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_elemancy-0.1.0-alpha.1.hmod",
+          "sha256": "511c1c8252c973be13847829d02159e6bd12ea0a13582bd1e33a26dbbf3bf708",
+          "size": 445127,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/ars-elemancy",
+          "categories": [
+            "magic",
+            "equipment"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_elemancy-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ars_elemental",
+          "dir_id": "ars_elemental",
+          "kind": "native-mod",
+          "name": "Ars Elemental",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_elemental-0.1.0-alpha.1.hmod",
+          "sha256": "b598fcb9d5581e289791c55f79300c75469de9218fdb4ccdfbb170b07a5ddbc3",
+          "size": 796593,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/ars-elemental-elemental-spell-foci",
+          "categories": [
+            "magic",
+            "technology",
+            "worldgen"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_elemental-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ars_ocultas",
+          "dir_id": "ars_ocultas",
+          "kind": "native-mod",
+          "name": "Ars Ocultas",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_ocultas-0.1.0-alpha.1.hmod",
+          "sha256": "72b6ff33017c534aec96923951baece88f6837c8f9631bc1f5e526b4db0cf8e5",
+          "size": 42566,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/dphaldes/Ars-Ocultas/issues",
+          "categories": [
+            "magic",
+            "technology"
+          ],
+          "parity_pct": 80,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_ocultas-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 6,
+      "branch": "submit/atm10a-batch-06",
+      "mods": [
+        {
+          "pkg_id": "ars_polymorphia",
+          "dir_id": "ars_polymorphia",
+          "kind": "native-mod",
+          "name": "Ars Polymorphia",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_polymorphia-0.1.0-alpha.1.hmod",
+          "sha256": "afebc614f0eb0aa17480561a967fc642e098c74450870b8d6ff69ea965e5eaf5",
+          "size": 32259,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Vonr/Ars-Polymorphia",
+          "categories": [
+            "storage",
+            "magic",
+            "utility"
+          ],
+          "parity_pct": 88,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_polymorphia-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ars_technica",
+          "dir_id": "ars_technica",
+          "kind": "native-mod",
+          "name": "Ars Technica",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_technica-0.1.0-alpha.1.hmod",
+          "sha256": "f3e80ed84c6ad0a40bcbbd3027b04e9b61265e09ade04cb97f39c8ee9c8c7d55",
+          "size": 3087743,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://my.issue.tracker/",
+          "categories": [
+            "magic",
+            "technology"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_technica-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ars_unification",
+          "dir_id": "ars_unification",
+          "kind": "native-mod",
+          "name": "Ars Unification",
+          "version": "0.1.0-alpha.1",
+          "file": "ars_unification-0.1.0-alpha.1.hmod",
+          "sha256": "5085059e0aa6e1fd9fe542b6266f8833edecd0b96f8392ad364b2a9cb0ab7873",
+          "size": 34406,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Vonr/Ars-Unification",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_unification-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 7,
+      "branch": "submit/atm10a-batch-07",
+      "mods": [
+        {
+          "pkg_id": "not_enough_glyphs",
+          "dir_id": "not_enough_glyphs",
+          "kind": "native-mod",
+          "name": "Not Enough Glyphs",
+          "version": "0.1.0-alpha.1",
+          "file": "not_enough_glyphs-0.1.0-alpha.1.hmod",
+          "sha256": "74a40754a4d0664363b887f449ead27e1f4b0dbb5ce61a8897b92c0c36d0a3a6",
+          "size": 185234,
+          "license": "LGPL-2.1-or-later",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Alexthw46/NotEnoughGlyphs/issues",
+          "categories": [
+            "magic",
+            "worldgen"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/not_enough_glyphs-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "starbunclemania",
+          "dir_id": "starbunclemania",
+          "kind": "native-mod",
+          "name": "Starbunclemania",
+          "version": "0.1.0-alpha.1",
+          "file": "starbunclemania-0.1.0-alpha.1.hmod",
+          "sha256": "ee179cc0e12d8a58c7a54b9a472bafb27da5c4179463cf01a92d4795f7fdbce8",
+          "size": 180407,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Alexthw46/StarbuncleMania/issues",
+          "categories": [
+            "magic",
+            "worldgen"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/starbunclemania-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "aeronautics_bundled",
+          "dir_id": "aeronautics_bundled",
+          "kind": "native-mod",
+          "name": "Create Aeronautics",
+          "version": "0.1.0-alpha.1",
+          "file": "aeronautics_bundled-0.1.0-alpha.1.hmod",
+          "sha256": "b9752c15a1daf6cb7710ab240468f4f4fabca2c887499777ead114c8662acbca",
+          "size": 386492,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/aeronautics-bundled",
+          "categories": [
+            "magic",
+            "technology",
+            "utility"
+          ],
+          "parity_pct": 48,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/aeronautics_bundled-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 8,
+      "branch": "submit/atm10a-batch-08",
+      "mods": [
+        {
+          "pkg_id": "aeroworks",
+          "dir_id": "aeroworks",
+          "kind": "native-mod",
+          "name": "Create: Aeroworks",
+          "version": "0.1.0-alpha.1",
+          "file": "aeroworks-0.1.0-alpha.1.hmod",
+          "sha256": "747b87380146f57b5f68aebb41e4f6ab5486687eda48e8ea4900196451991880",
+          "size": 112143,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/aeroworks",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/aeroworks-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "bits_n_bobs",
+          "dir_id": "bits_n_bobs",
+          "kind": "native-mod",
+          "name": "Create Bits 'n' Bobs",
+          "version": "0.1.0-alpha.1",
+          "file": "bits_n_bobs-0.1.0-alpha.1.hmod",
+          "sha256": "3bcd47ac311d1f922a78557b2e73cd65673d84ad02955c633e19f825adc45fc0",
+          "size": 1340484,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://modrinth.com/mod/create-bits-n-bobs",
+          "categories": [
+            "technology",
+            "decoration"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/bits_n_bobs-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "create_aquatic_ambitions",
+          "dir_id": "create_aquatic_ambitions",
+          "kind": "native-mod",
+          "name": "Create Aquatic Ambitions",
+          "version": "0.1.0-alpha.1",
+          "file": "create_aquatic_ambitions-0.1.0-alpha.1.hmod",
+          "sha256": "4674b3cd90588f277e362ede21497bf4b6b63c95c0a7aa90ca7eb34bc57e87a1",
+          "size": 118215,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/davioliva16/create-aquatic-ambitions/issues",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/create_aquatic_ambitions-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 9,
+      "branch": "submit/atm10a-batch-09",
+      "mods": [
+        {
+          "pkg_id": "create_dragons_plus",
+          "dir_id": "create_dragons_plus",
+          "kind": "native-mod",
+          "name": "Create: Dragons Plus",
+          "version": "0.1.0-alpha.1",
+          "file": "create_dragons_plus-0.1.0-alpha.1.hmod",
+          "sha256": "438dee468b701bc214472d0285c4f4079e93994892965df4f9b83e875ae14c77",
+          "size": 215804,
+          "license": "LGPL-3.0-or-later",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/DragonsPlusMinecraft/CreateDragonsPlus",
+          "categories": [
+            "technology",
+            "utility"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/create_dragons_plus-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "createdeliveryrequired",
+          "dir_id": "createdeliveryrequired",
+          "kind": "native-mod",
+          "name": "Create Aeronautics: Delivery Required",
+          "version": "0.1.0-alpha.1",
+          "file": "createdeliveryrequired-0.1.0-alpha.1.hmod",
+          "sha256": "26c1f6a0f8daf8f7c72c0b64357808a253c0f94d72a1ed63aee7e8bb9673a955",
+          "size": 55917,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/createdeliveryrequired",
+          "categories": [
+            "technology",
+            "equipment"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/createdeliveryrequired-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "createpropulsion",
+          "dir_id": "createpropulsion",
+          "kind": "native-mod",
+          "name": "Create Propulsion: Simulated",
+          "version": "0.1.0-alpha.1",
+          "file": "createpropulsion-0.1.0-alpha.1.hmod",
+          "sha256": "77ab5a9ffb3faca174498b5668ee9110429842f0ea5393b1b681c094c1b4b5ed",
+          "size": 735620,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/create-propulsion-simulated",
+          "categories": [
+            "technology",
+            "worldgen"
+          ],
+          "parity_pct": 66,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/createpropulsion-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 10,
+      "branch": "submit/atm10a-batch-10",
+      "mods": [
+        {
+          "pkg_id": "createstockbridge",
+          "dir_id": "createstockbridge",
+          "kind": "native-mod",
+          "name": "Create Stock Bridge",
+          "version": "0.1.0-alpha.1",
+          "file": "createstockbridge-0.1.0-alpha.1.hmod",
+          "sha256": "8417859d9d62339474824329b85814a01496d0940457525c0ec5c9c68975bc62",
+          "size": 42444,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/create-stock-bridge",
+          "categories": [
+            "storage",
+            "technology",
+            "decoration"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/createstockbridge-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "createthrusters_bundled",
+          "dir_id": "createthrusters_bundled",
+          "kind": "native-mod",
+          "name": "Create Gadgets & Gizmos Bundled",
+          "version": "0.1.0-alpha.1",
+          "file": "createthrusters_bundled-0.1.0-alpha.1.hmod",
+          "sha256": "2e750cacee38990dc865ca6ada896b70175c1295a8d39b199aa4f6aecb9bf69d",
+          "size": 287191,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/createthrusters-bundled",
+          "categories": [
+            "magic",
+            "technology",
+            "utility"
+          ],
+          "parity_pct": 48,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/createthrusters_bundled-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "functionalstoragecreateaero",
+          "dir_id": "functionalstoragecreateaero",
+          "kind": "native-mod",
+          "name": "Functional Storage Create & Aero",
+          "version": "0.1.0-alpha.1",
+          "file": "functionalstoragecreateaero-0.1.0-alpha.1.hmod",
+          "sha256": "d5ad494a52c9d2276b7cfc8516e642b7f3ecfe19a38ecadf0708216ac74601bf",
+          "size": 22568,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/functional-storage",
+          "categories": [
+            "storage",
+            "technology",
+            "food"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/functionalstoragecreateaero-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 11,
+      "branch": "submit/atm10a-batch-11",
+      "mods": [
+        {
+          "pkg_id": "jumpboat",
+          "dir_id": "jumpboat",
+          "kind": "native-mod",
+          "name": "Jumpy Boats",
+          "version": "0.1.0-alpha.1",
+          "file": "jumpboat-0.1.0-alpha.1.hmod",
+          "sha256": "a3c115227dfafa0bf43938e2d6070d9002b980c51ed7524d80b2ba645a91c053",
+          "size": 29303,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/jumpy-boats",
+          "categories": [
+            "transportation"
+          ],
+          "parity_pct": 88,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/jumpboat-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "numismatics",
+          "dir_id": "numismatics",
+          "kind": "native-mod",
+          "name": "Create: Numismatics",
+          "version": "0.1.0-alpha.1",
+          "file": "numismatics-0.1.0-alpha.1.hmod",
+          "sha256": "8e691456a75cee90f86c43bad0721debc643b1da6681bb0132462ae20eed491c",
+          "size": 441748,
+          "license": "LGPL-3.0-or-later",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Layers-of-Railways/CreateNumismatics/issues",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 76,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/numismatics-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "rechiseledcreate",
+          "dir_id": "rechiseledcreate",
+          "kind": "native-mod",
+          "name": "Rechiseled: Create",
+          "version": "0.1.0-alpha.1",
+          "file": "rechiseledcreate-0.1.0-alpha.1.hmod",
+          "sha256": "9944e223bda9dcf7e833a4f4c2257eccd0acfa8c037baf664f993a8f217e9962",
+          "size": 531640,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/rechiseled",
+          "categories": [
+            "technology",
+            "decoration"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/rechiseledcreate-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 12,
+      "branch": "submit/atm10a-batch-12",
+      "mods": [
+        {
+          "pkg_id": "simulatedcoasters",
+          "dir_id": "simulatedcoasters",
+          "kind": "native-mod",
+          "name": "Create: Coasters Simulated",
+          "version": "0.1.0-alpha.1",
+          "file": "simulatedcoasters-0.1.0-alpha.1.hmod",
+          "sha256": "5f2fc6991a33fd004811cb29ecbf996e16888ee6a933555150390bb9d5bac848",
+          "size": 126734,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://modrinth.com/mod/create-coasters-simulated",
+          "categories": [
+            "technology",
+            "transportation"
+          ],
+          "parity_pct": 36,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/simulatedcoasters-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "sophisticatedstoragecreateintegration",
+          "dir_id": "sophisticatedstoragecreateintegration",
+          "kind": "native-mod",
+          "name": "Sophisticated Storage Create Integration",
+          "version": "0.1.0-alpha.1",
+          "file": "sophisticatedstoragecreateintegration-0.1.0-alpha.1.hmod",
+          "sha256": "d8b398b90d5cf1a93244a4a83362fedb3f636ca6aca68fbbfe322b31886df8ce",
+          "size": 27530,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage-create-integration",
+          "categories": [
+            "storage",
+            "technology",
+            "library"
+          ],
+          "parity_pct": 60,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sophisticatedstoragecreateintegration-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "struts",
+          "dir_id": "struts",
+          "kind": "native-mod",
+          "name": "Strut Your Stuff",
+          "version": "0.1.0-alpha.1",
+          "file": "struts-0.1.0-alpha.1.hmod",
+          "sha256": "1fb854c3ba355901e8cb21ff77a57b24d846e703d56ec620207a9d2437d7949b",
+          "size": 30910,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://modrinth.com/mod/strut-your-stuff",
+          "categories": [
+            "decoration",
+            "utility"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/struts-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 13,
+      "branch": "submit/atm10a-batch-13",
+      "mods": [
+        {
+          "pkg_id": "allthecompressed",
+          "dir_id": "allthecompressed",
+          "kind": "native-mod",
+          "name": "AllTheCompressed",
+          "version": "0.1.0-alpha.1",
+          "file": "allthecompressed-0.1.0-alpha.1.hmod",
+          "sha256": "434348e866e230d97f4be6ffbc681aacb523140bd4c6b0e767ae1aa67bd51388",
+          "size": 5108262,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/allthecompressed",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 94,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/allthecompressed-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "allthemodium",
+          "dir_id": "allthemodium",
+          "kind": "native-mod",
+          "name": "Allthemodium",
+          "version": "0.1.0-alpha.1",
+          "file": "allthemodium-0.1.0-alpha.1.hmod",
+          "sha256": "d22ed81eecf77b17f30ef1a8483db1e43b6eb221254bed287e8caf9021ad6600",
+          "size": 592708,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/allthemodium",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/allthemodium-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "alltheores",
+          "dir_id": "alltheores",
+          "kind": "native-mod",
+          "name": "AllTheOres",
+          "version": "0.1.0-alpha.1",
+          "file": "alltheores-0.1.0-alpha.1.hmod",
+          "sha256": "f254742c34e5f478423b6a678ae43fbd18525716e1d95ba542dba49e9f3c3509",
+          "size": 918423,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/alltheores",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 90,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/alltheores-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 14,
+      "branch": "submit/atm10a-batch-14",
+      "mods": [
+        {
+          "pkg_id": "allthetweaks",
+          "dir_id": "allthetweaks",
+          "kind": "native-mod",
+          "name": "AllTheTweaks",
+          "version": "0.1.0-alpha.1",
+          "file": "allthetweaks-0.1.0-alpha.1.hmod",
+          "sha256": "27a5ba97d061a02a56faf0637c4d5c5f6d1cd247a68f68a1cd3995bc9f345b31",
+          "size": 64026,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/allthetweaks",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/allthetweaks-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "almostunified",
+          "dir_id": "almostunified",
+          "kind": "native-mod",
+          "name": "AlmostUnified",
+          "version": "0.1.0-alpha.1",
+          "file": "almostunified-0.1.0-alpha.1.hmod",
+          "sha256": "f811411b1b425003832bb7a21e960e7440743b29050f3c05b9d8dbb260fc7688",
+          "size": 38574,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/AlmostReliable/almostunified/issues",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/almostunified-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "atmcompat",
+          "dir_id": "atmcompat",
+          "kind": "native-mod",
+          "name": "ATM: Compat",
+          "version": "0.1.0-alpha.1",
+          "file": "atmcompat-0.1.0-alpha.1.hmod",
+          "sha256": "2efe2cc42ba5d62bdc4ff6c0094be818731f2dbcdce6f8adde50b752da637964",
+          "size": 39918,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/atmcompat",
+          "categories": [
+            "worldgen",
+            "decoration",
+            "library"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/atmcompat-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 15,
+      "branch": "submit/atm10a-batch-15",
+      "mods": [
+        {
+          "pkg_id": "aether",
+          "dir_id": "aether",
+          "kind": "native-mod",
+          "name": "The Aether",
+          "version": "0.1.0-alpha.1",
+          "file": "aether-0.1.0-alpha.1.hmod",
+          "sha256": "dc979cfeeae0cf1460e35ab7facc49052ece7ce20db9ff736f10cb7bee460216",
+          "size": 830799,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://modrinth.com/mod/aether",
+          "categories": [
+            "worldgen",
+            "mobs",
+            "food"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/aether-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "apotheosis_horizon",
+          "dir_id": "apotheosis",
+          "kind": "native-mod",
+          "name": "Apotheosis",
+          "version": "0.1.0-alpha.1",
+          "file": "apotheosis_horizon-0.1.0-alpha.1.hmod",
+          "sha256": "91edc761f4cae1b0b926d6df6a3a3e19c7c174a87196fc3e6627da3749ca92ad",
+          "size": 128270,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/apotheosis",
+          "categories": [
+            "magic",
+            "mobs"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/apotheosis_horizon-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "apothic_attributes",
+          "dir_id": "apothic_attributes",
+          "kind": "native-mod",
+          "name": "Apothic Attributes",
+          "version": "0.1.0-alpha.1",
+          "file": "apothic_attributes-0.1.0-alpha.1.hmod",
+          "sha256": "6dbcb7b783732b6b3f2834503d2864a5044dbed3564e11572a30c165ba9845c5",
+          "size": 110472,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/apothic-attributes",
+          "categories": [
+            "magic",
+            "utility"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/apothic_attributes-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 16,
+      "branch": "submit/atm10a-batch-16",
+      "mods": [
+        {
+          "pkg_id": "attributefix",
+          "dir_id": "attributefix",
+          "kind": "native-mod",
+          "name": "AttributeFix",
+          "version": "0.1.0-alpha.1",
+          "file": "attributefix-0.1.0-alpha.1.hmod",
+          "sha256": "5668fadc853da7d1dd9d9314f1a69fbaf0a7006c97e59a8af6bded0342a11ca0",
+          "size": 28075,
+          "license": "LGPL-2.1-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/attributefix",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/attributefix-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "cataclysm",
+          "dir_id": "cataclysm",
+          "kind": "native-mod",
+          "name": "L_Ender's Cataclysm 1.21.1",
+          "version": "0.1.0-alpha.1",
+          "file": "cataclysm-0.1.0-alpha.1.hmod",
+          "sha256": "a06f40d9540f899042baaa77c7ba65199a108ade92124eb23963457c01cddbf8",
+          "size": 653626,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/cataclysm",
+          "categories": [
+            "worldgen",
+            "adventure"
+          ],
+          "parity_pct": 48,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/cataclysm-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "forbidden_arcanus",
+          "dir_id": "forbidden_arcanus",
+          "kind": "native-mod",
+          "name": "Forbidden Arcanus",
+          "version": "0.1.0-alpha.1",
+          "file": "forbidden_arcanus-0.1.0-alpha.1.hmod",
+          "sha256": "2591b763ee2c9f60626aeba7c7027104cfd150d0ee1589af89702b56f666e404",
+          "size": 632948,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/forbidden-arcanus",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/forbidden_arcanus-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 17,
+      "branch": "submit/atm10a-batch-17",
+      "mods": [
+        {
+          "pkg_id": "hellish_trials",
+          "dir_id": "hellish_trials",
+          "kind": "native-mod",
+          "name": "Hellish Trials",
+          "version": "0.1.0-alpha.1",
+          "file": "hellish_trials-0.1.0-alpha.1.hmod",
+          "sha256": "d343502cee74bc24c3c022e1526d328904f675699bcc0aee0ce1fea94788892f",
+          "size": 35212,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/hellish-trials",
+          "categories": [
+            "worldgen",
+            "adventure"
+          ],
+          "parity_pct": 97,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/hellish_trials-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mcwbridges",
+          "dir_id": "mcwbridges",
+          "kind": "native-mod",
+          "name": "Macaw's Bridges",
+          "version": "0.1.0-alpha.1",
+          "file": "mcwbridges-0.1.0-alpha.1.hmod",
+          "sha256": "80bd44e719d57add597fc9027d183cf37a232cd715e58cd4a42a57be297d7d23",
+          "size": 449136,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/macaws-bridges",
+          "categories": [
+            "worldgen",
+            "decoration"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwbridges-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mcwfurnitures",
+          "dir_id": "mcwfurnitures",
+          "kind": "native-mod",
+          "name": "Macaw's Furniture",
+          "version": "0.1.0-alpha.1",
+          "file": "mcwfurnitures-0.1.0-alpha.1.hmod",
+          "sha256": "d02ee902e4495866a7928fa0d5a1e743883169e7a2c5fc5759a960cabc153eb5",
+          "size": 1280584,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/macaws-furniture",
+          "categories": [
+            "storage",
+            "worldgen",
+            "decoration"
+          ],
+          "parity_pct": 94,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwfurnitures-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 18,
+      "branch": "submit/atm10a-batch-18",
+      "mods": [
+        {
+          "pkg_id": "mcwholidays",
+          "dir_id": "mcwholidays",
+          "kind": "native-mod",
+          "name": "Macaw's Holidays",
+          "version": "0.1.0-alpha.1",
+          "file": "mcwholidays-0.1.0-alpha.1.hmod",
+          "sha256": "6659eaa7e1a9cc4c7e0545db051e972eb611fa0efeacec1f714da6020ec8a1db",
+          "size": 811145,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/macaws-holidays",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwholidays-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mcwlights",
+          "dir_id": "mcwlights",
+          "kind": "native-mod",
+          "name": "Macaw's Lights and Lamps",
+          "version": "0.1.0-alpha.1",
+          "file": "mcwlights-0.1.0-alpha.1.hmod",
+          "sha256": "fbf42a56ff499065b48d05792407788b5dc79f981bf4b1d61e307b06d94535b9",
+          "size": 366129,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/macaws-lights-and-lamps",
+          "categories": [
+            "worldgen",
+            "decoration"
+          ],
+          "parity_pct": 94,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwlights-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mcwroofs",
+          "dir_id": "mcwroofs",
+          "kind": "native-mod",
+          "name": "Macaw's Roofs",
+          "version": "0.1.0-alpha.1",
+          "file": "mcwroofs-0.1.0-alpha.1.hmod",
+          "sha256": "69eea7c7e2c19bb658c2622052e3d6a50fdadd54fabb90257a2990a839695082",
+          "size": 974305,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/macaws-roofs",
+          "categories": [
+            "worldgen",
+            "decoration"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwroofs-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 19,
+      "branch": "submit/atm10a-batch-19",
+      "mods": [
+        {
+          "pkg_id": "mcwstairs",
+          "dir_id": "mcwstairs",
+          "kind": "native-mod",
+          "name": "Macaw's Stairs and Balconies",
+          "version": "0.1.0-alpha.1",
+          "file": "mcwstairs-0.1.0-alpha.1.hmod",
+          "sha256": "cff67e73fe446cb6d6f052bfafb459df9fe1fa1fbf9bf2350364cbeb9c1d7802",
+          "size": 372224,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/macaws-stairs",
+          "categories": [
+            "decoration",
+            "transportation"
+          ],
+          "parity_pct": 97,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwstairs-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mcwwindows",
+          "dir_id": "mcwwindows",
+          "kind": "native-mod",
+          "name": "Macaw's Windows",
+          "version": "0.1.0-alpha.1",
+          "file": "mcwwindows-0.1.0-alpha.1.hmod",
+          "sha256": "047f4639e3838a865278cb793d484da2c5a8e292fba8029db4b515eeef539210",
+          "size": 829804,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/macaws-windows",
+          "categories": [
+            "worldgen",
+            "decoration"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwwindows-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "botanypotsmystical",
+          "dir_id": "botanypotsmystical",
+          "kind": "native-mod",
+          "name": "BotanyPots-Mystical",
+          "version": "0.1.0-alpha.1",
+          "file": "botanypotsmystical-0.1.0-alpha.1.hmod",
+          "sha256": "ed13e57bbcf8ec115226648ae3973d4d7e6100f17eee0cb347df5ceee6281b30",
+          "size": 97251,
+          "license": "LGPL-2.1-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/botan-pots-mystical-agriculture-compat",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/botanypotsmystical-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 20,
+      "branch": "submit/atm10a-batch-20",
+      "mods": [
+        {
+          "pkg_id": "botanytrees",
+          "dir_id": "botanytrees",
+          "kind": "native-mod",
+          "name": "BotanyTrees",
+          "version": "0.1.0-alpha.1",
+          "file": "botanytrees-0.1.0-alpha.1.hmod",
+          "sha256": "c51f599ad54f97e7dc8d4e7597190b56dff116f0de6bee6aa0b559817f23a464",
+          "size": 62302,
+          "license": "LGPL-2.1-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/botany-trees",
+          "categories": [
+            "magic",
+            "worldgen"
+          ],
+          "parity_pct": 80,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/botanytrees-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "modularbees",
+          "dir_id": "modularbees",
+          "kind": "native-mod",
+          "name": "ModularBees",
+          "version": "0.1.0-alpha.1",
+          "file": "modularbees-0.1.0-alpha.1.hmod",
+          "sha256": "667a459fb27d4c76d2352c599830ba2cfeca1b13ef79661f6047390e1af9bf49",
+          "size": 157423,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/GlodBlock/ModularBees",
+          "categories": [
+            "mobs"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/modularbees-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "productivebees",
+          "dir_id": "productivebees",
+          "kind": "native-mod",
+          "name": "Productive Bees",
+          "version": "0.1.0-alpha.1",
+          "file": "productivebees-0.1.0-alpha.1.hmod",
+          "sha256": "f60e1d787a186a75f07c0089097546b406e5b89fa4c4f9f2aced0cf06ed6e683",
+          "size": 402532,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/productivebees",
+          "categories": [
+            "mobs"
+          ],
+          "parity_pct": 52,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/productivebees-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 21,
+      "branch": "submit/atm10a-batch-21",
+      "mods": [
+        {
+          "pkg_id": "productivemetalworks",
+          "dir_id": "productivemetalworks",
+          "kind": "native-mod",
+          "name": "Productive Metalworks",
+          "version": "0.1.0-alpha.1",
+          "file": "productivemetalworks-0.1.0-alpha.1.hmod",
+          "sha256": "9a9bf50d8858a05d0c8eafa3570d90113ece7b89f331116e24f2eafb06bba325",
+          "size": 465184,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/JDKDigital/productivemetalworks/issues",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/productivemetalworks-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "productivetrees",
+          "dir_id": "productivetrees",
+          "kind": "native-mod",
+          "name": "Productive Trees",
+          "version": "0.1.0-alpha.1",
+          "file": "productivetrees-0.1.0-alpha.1.hmod",
+          "sha256": "d2031d9c7d4a8026eb11978d7acd1b3b9d2ba8c6e234566e5032ec8c0a0fe148",
+          "size": 6481543,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/productivetrees",
+          "categories": [
+            "worldgen",
+            "mobs"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/productivetrees-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "enderrf",
+          "dir_id": "enderrf",
+          "kind": "native-mod",
+          "name": "Ender Storage: Energy",
+          "version": "0.1.0-alpha.1",
+          "file": "enderrf-0.1.0-alpha.1.hmod",
+          "sha256": "1373b0961b460f85b7578f33a987685bea5f6e03257431ce20f9d5e25225829a",
+          "size": 68468,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/ender-storage-energy",
+          "categories": [
+            "storage",
+            "technology"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/enderrf-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 22,
+      "branch": "submit/atm10a-batch-22",
+      "mods": [
+        {
+          "pkg_id": "extrastorage",
+          "dir_id": "extrastorage",
+          "kind": "native-mod",
+          "name": "ExtraStorage",
+          "version": "0.1.0-alpha.1",
+          "file": "extrastorage-0.1.0-alpha.1.hmod",
+          "sha256": "ecb997fc4450008b0c02ecb2b8d927ddac369a582c2f00365f7365f165e15025",
+          "size": 204074,
+          "license": "AGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Edivad99/ExtraStorage/issues",
+          "categories": [
+            "storage"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/extrastorage-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "fuelgoeshere",
+          "dir_id": "fuelgoeshere",
+          "kind": "native-mod",
+          "name": "Fuel Goes Here",
+          "version": "0.1.0-alpha.1",
+          "file": "fuelgoeshere-0.1.0-alpha.1.hmod",
+          "sha256": "b7e86122282363b3e92dc5ec0263229eca929b593c952a6d383bad88b9ca090e",
+          "size": 19251,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/fuelgoeshere",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/fuelgoeshere-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mekanisticrouters",
+          "dir_id": "mekanisticrouters",
+          "kind": "native-mod",
+          "name": "Mekanistic Routers",
+          "version": "0.1.0-alpha.1",
+          "file": "mekanisticrouters-0.1.0-alpha.1.hmod",
+          "sha256": "f11dc9dc49dc3a4d2eca9185a98a1d4af89479379fa510f34380278feb8c2e6a",
+          "size": 37178,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/mekanistic-routers",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mekanisticrouters-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 23,
+      "branch": "submit/atm10a-batch-23",
+      "mods": [
+        {
+          "pkg_id": "oritechsablecompat",
+          "dir_id": "oritechsablecompat",
+          "kind": "native-mod",
+          "name": "Oritech-Sable Compat",
+          "version": "0.2.0-alpha.1",
+          "file": "oritechsablecompat-0.2.0-alpha.1.hmod",
+          "sha256": "8f1a5d1db2af0c11b0a47539bb8cd9f3c0da15c678439f6fb676192d778ec524",
+          "size": 30268,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/oritech",
+          "categories": [
+            "technology",
+            "library"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/oritechsablecompat-0.2.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "oritechthings",
+          "dir_id": "oritechthings",
+          "kind": "native-mod",
+          "name": "Oritech Things",
+          "version": "0.1.0-alpha.1",
+          "file": "oritechthings-0.1.0-alpha.1.hmod",
+          "sha256": "fb3981b12e95f00ca62c026d5929e802e8287dcce45658ccf398fc51dfd0e495",
+          "size": 174946,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/oritechthings",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/oritechthings-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "refinedstorage_mekanism_integration",
+          "dir_id": "refinedstorage_mekanism_integration",
+          "kind": "native-mod",
+          "name": "Refined Storage - Mekanism Integration",
+          "version": "1.2.0",
+          "file": "refinedstorage_mekanism_integration-1.2.0.hmod",
+          "sha256": "8f73fe9de0469022ba3b20127085f6bcf01b81d8c272990efaf9818c5a87e9d0",
+          "size": 106724,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://refinedmods.com/refined-storage/addons/mekanism.html",
+          "categories": [
+            "storage",
+            "technology",
+            "library"
+          ],
+          "parity_pct": 70,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/refinedstorage_mekanism_integration-1.2.0.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 24,
+      "branch": "submit/atm10a-batch-24",
+      "mods": [
+        {
+          "pkg_id": "solargeneration",
+          "dir_id": "solargeneration",
+          "kind": "native-mod",
+          "name": "SolarGeneration",
+          "version": "0.1.0-alpha.1",
+          "file": "solargeneration-0.1.0-alpha.1.hmod",
+          "sha256": "6c32e7ac0ed4ed9cf876bac312782ffecf32f70cca169a7237aeb9d1870a2f17",
+          "size": 144299,
+          "license": "AGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Edivad99/SolarGeneration/issues",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/solargeneration-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "wirelesschargers",
+          "dir_id": "wirelesschargers",
+          "kind": "native-mod",
+          "name": "Wireless Chargers",
+          "version": "0.1.0-alpha.1",
+          "file": "wirelesschargers-0.1.0-alpha.1.hmod",
+          "sha256": "0b2139349de2ba86232337ba199ad60b67a3dd452b6306310f47294ed2337496",
+          "size": 51538,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/wireless-chargers",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 86,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/wirelesschargers-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ftbchunks",
+          "dir_id": "ftbchunks",
+          "kind": "native-mod",
+          "name": "FTB Chunks",
+          "version": "0.1.0-alpha.1",
+          "file": "ftbchunks-0.1.0-alpha.1.hmod",
+          "sha256": "52f06770f688cdafbee78710b4abb9e3d3fe81f5e3e70ceab6298bb2237da01b",
+          "size": 44673,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://go.ftb.team/support-mod-issues",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbchunks-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 25,
+      "branch": "submit/atm10a-batch-25",
+      "mods": [
+        {
+          "pkg_id": "ftbessentials",
+          "dir_id": "ftbessentials",
+          "kind": "native-mod",
+          "name": "FTB Essentials",
+          "version": "0.1.0-alpha.1",
+          "file": "ftbessentials-0.1.0-alpha.1.hmod",
+          "sha256": "8e4a1048d7da8ff822d9039b673c567dcb40ac2c265bf24eb2fcd9875ef4aebd",
+          "size": 47573,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://go.ftb.team/support-mod-issues",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 92,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbessentials-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ftbfiltersystem",
+          "dir_id": "ftbfiltersystem",
+          "kind": "native-mod",
+          "name": "FTB Filter System",
+          "version": "0.1.0-alpha.1",
+          "file": "ftbfiltersystem-0.1.0-alpha.1.hmod",
+          "sha256": "fa5c57c53bdbeb624119bd3d100b783b4ee9c0b2db1e474596e542c925e0c335",
+          "size": 33148,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/ftb-filter-system",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 82,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbfiltersystem-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ftbquests",
+          "dir_id": "ftbquests",
+          "kind": "native-mod",
+          "name": "FTB Quests",
+          "version": "0.1.0-alpha.1",
+          "file": "ftbquests-0.1.0-alpha.1.hmod",
+          "sha256": "84d83eaf37f54193c3332b6e853386d4bc391779532b81a9b138285686e92f21",
+          "size": 81687,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/FTBTeam/FTB-Mods-Issues/issues",
+          "categories": [
+            "technology",
+            "utility"
+          ],
+          "parity_pct": 54,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbquests-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 26,
+      "branch": "submit/atm10a-batch-26",
+      "mods": [
+        {
+          "pkg_id": "ftbranks",
+          "dir_id": "ftbranks",
+          "kind": "native-mod",
+          "name": "FTB Ranks",
+          "version": "0.1.0-alpha.1",
+          "file": "ftbranks-0.1.0-alpha.1.hmod",
+          "sha256": "06102f9661adfac3b3b5d750933375efb1e4ef412ecac54ee073a5f43229aec1",
+          "size": 40792,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://go.ftb.team/support-mod-issues",
+          "categories": [
+            "technology",
+            "utility"
+          ],
+          "parity_pct": 94,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbranks-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ftbteams",
+          "dir_id": "ftbteams",
+          "kind": "native-mod",
+          "name": "FTB Teams",
+          "version": "0.1.0-alpha.1",
+          "file": "ftbteams-0.1.0-alpha.1.hmod",
+          "sha256": "c6fac60aa266215800e5dc18561d604e6e6fdc42373084aede2d0c7ca999471a",
+          "size": 38708,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://go.ftb.team/support-mod-issues",
+          "categories": [
+            "technology",
+            "food",
+            "utility"
+          ],
+          "parity_pct": 82,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbteams-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "ftbultimine",
+          "dir_id": "ftbultimine",
+          "kind": "native-mod",
+          "name": "FTB Ultimine",
+          "version": "0.1.0-alpha.1",
+          "file": "ftbultimine-0.1.0-alpha.1.hmod",
+          "sha256": "14ccf303366704383bc63bfa233066ef5e507884805a0e006ca5ff8c31c12977",
+          "size": 45674,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://go.ftb.team/support-mod-issues",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 93,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbultimine-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 27,
+      "branch": "submit/atm10a-batch-27",
+      "mods": [
+        {
+          "pkg_id": "sophisticatedbackpacks",
+          "dir_id": "sophisticatedbackpacks",
+          "kind": "native-mod",
+          "name": "Sophisticated Backpacks",
+          "version": "0.1.0-alpha.1",
+          "file": "sophisticatedbackpacks-0.1.0-alpha.1.hmod",
+          "sha256": "5200844314fab6c8a246ac0bae35801536826d246992eb34b9fb0512871f6af5",
+          "size": 176632,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-backpacks",
+          "categories": [
+            "storage",
+            "equipment"
+          ],
+          "parity_pct": 76,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sophisticatedbackpacks-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "sophisticateditemactions",
+          "dir_id": "sophisticateditemactions",
+          "kind": "native-mod",
+          "name": "Sophisticated Item Actions",
+          "version": "0.1.0-alpha.1",
+          "file": "sophisticateditemactions-0.1.0-alpha.1.hmod",
+          "sha256": "261a393f7792985758361b0c55fa0e7cffd2412fd64e18b2249da58434f9d4ab",
+          "size": 42480,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-item-actions",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sophisticateditemactions-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "sophisticatedstorage",
+          "dir_id": "sophisticatedstorage",
+          "kind": "native-mod",
+          "name": "Sophisticated Storage",
+          "version": "0.1.0-alpha.1",
+          "file": "sophisticatedstorage-0.1.0-alpha.1.hmod",
+          "sha256": "ff1524dd03f1c8f1d5d3718729e106d50e6d92a1f8f2115fa364991593bed5fa",
+          "size": 379663,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/sophisticated-storage",
+          "categories": [
+            "storage"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sophisticatedstorage-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 28,
+      "branch": "submit/atm10a-batch-28",
+      "mods": [
+        {
+          "pkg_id": "tempad",
+          "dir_id": "tempad",
+          "kind": "native-mod",
+          "name": "Tempad",
+          "version": "0.1.0-alpha.1",
+          "file": "tempad-0.1.0-alpha.1.hmod",
+          "sha256": "3c0a05ea8754391e0acf862e08329957e78a01fdaead3d04c8c2f942bb92abff",
+          "size": 89313,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://modrinth.com/mod/tempad",
+          "categories": [
+            "technology",
+            "transportation"
+          ],
+          "parity_pct": 74,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/tempad-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "trashcans_horizon",
+          "dir_id": "trashcans",
+          "kind": "native-mod",
+          "name": "Trash Cans",
+          "version": "0.1.0-alpha.1",
+          "file": "trashcans_horizon-0.1.0-alpha.1.hmod",
+          "sha256": "25a595997b60aa829cf4479a1a0a5a448fc8520e771ae3b2cb39e0edc83f5374",
+          "size": 46420,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/trash-cans",
+          "categories": [
+            "storage",
+            "technology"
+          ],
+          "parity_pct": 84,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/trashcans_horizon-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "trashslot",
+          "dir_id": "trashslot",
+          "kind": "native-mod",
+          "name": "TrashSlot",
+          "version": "0.1.0-alpha.1",
+          "file": "trashslot-0.1.0-alpha.1.hmod",
+          "sha256": "b5a14c85c83057035c3c60eea911bb189f868cde4a8577f515416c84559e9b6a",
+          "size": 39318,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://mods.twelveiterations.com/minecraft/trashslot",
+          "categories": [
+            "storage"
+          ],
+          "parity_pct": 93,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/trashslot-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 29,
+      "branch": "submit/atm10a-batch-29",
+      "mods": [
+        {
+          "pkg_id": "waystones",
+          "dir_id": "waystones",
+          "kind": "native-mod",
+          "name": "Waystones",
+          "version": "0.1.0-alpha.1",
+          "file": "waystones-0.1.0-alpha.1.hmod",
+          "sha256": "711d54152c1cc6e599d44782dc512f7f38ce4194e19d7a71730b266db69021ca",
+          "size": 207468,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://mods.twelveiterations.com/minecraft/waystones",
+          "categories": [
+            "transportation",
+            "adventure"
+          ],
+          "parity_pct": 70,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/waystones-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "waystonessable",
+          "dir_id": "waystonessable",
+          "kind": "native-mod",
+          "name": "WaystonesSable",
+          "version": "0.1.0-alpha.1",
+          "file": "waystonessable-0.1.0-alpha.1.hmod",
+          "sha256": "ab1c2e575547b0f2a3537bc9310d85906b0414e908bec3deeaeeec8080f2b518",
+          "size": 29772,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/waystones",
+          "categories": [
+            "technology",
+            "transportation",
+            "utility"
+          ],
+          "parity_pct": 66,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/waystonessable-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "domum_ornamentum",
+          "dir_id": "domum_ornamentum",
+          "kind": "native-mod",
+          "name": "Domum Ornamentum",
+          "version": "0.1.0-alpha.1",
+          "file": "domum_ornamentum-0.1.0-alpha.1.hmod",
+          "sha256": "db48f062a8c58e7fc00c0c2fe627c165686e283467fe8067949e212eaecd23e9",
+          "size": 679077,
+          "license": "GPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/ldtteam/Domum-Ornamentum/issues/new/choose",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 76,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/domum_ornamentum-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 30,
+      "branch": "submit/atm10a-batch-30",
+      "mods": [
+        {
+          "pkg_id": "moogs_end_structures",
+          "dir_id": "moogs_end_structures",
+          "kind": "mod",
+          "name": "MoogsEndStructures",
+          "version": "0.1.0-alpha.1",
+          "file": "moogs_end_structures-0.1.0-alpha.1.hmod",
+          "sha256": "9b7de305a7eb6d52968564ae22e0721ebdc8e8831c083251d7f4007e2ebc13b9",
+          "size": 47121,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/moogs-end-structures",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 98,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/moogs_end_structures-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "moogs_soaring_structures",
+          "dir_id": "moogs_soaring_structures",
+          "kind": "mod",
+          "name": "Moog's Soaring Structures",
+          "version": "0.1.0-alpha.1",
+          "file": "moogs_soaring_structures-0.1.0-alpha.1.hmod",
+          "sha256": "aadd13642f7a80ee79e7ba32ce9ffa2a8e9f3ce1d64b01c67c262602d52eac2e",
+          "size": 78033,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/moogs-soaring-structures",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 98,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/moogs_soaring_structures-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "moogs_voyager_structures",
+          "dir_id": "moogs_voyager_structures",
+          "kind": "mod",
+          "name": "Moog's Voyager Structures",
+          "version": "0.1.0-alpha.1",
+          "file": "moogs_voyager_structures-0.1.0-alpha.1.hmod",
+          "sha256": "84812e9b4b5d82ad1bf736d663cf3616339f98ff50817158f550a5b8c623f102",
+          "size": 197487,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/moogs-voyager-structures",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 96,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/moogs_voyager_structures-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 31,
+      "branch": "submit/atm10a-batch-31",
+      "mods": [
+        {
+          "pkg_id": "structory_towers",
+          "dir_id": "structory_towers",
+          "kind": "mod",
+          "name": "Structory: Towers",
+          "version": "0.1.0-alpha.1",
+          "file": "structory_towers-0.1.0-alpha.1.hmod",
+          "sha256": "19ba174da484b2042881fd5074d106d84628c8e5b133cff70c6defd6f1eeaadf",
+          "size": 354,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.stardustlabs.net/",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 56,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/structory_towers-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "structurize",
+          "dir_id": "structurize",
+          "kind": "native-mod",
+          "name": "Structurize",
+          "version": "0.1.0-alpha.1",
+          "file": "structurize-0.1.0-alpha.1.hmod",
+          "sha256": "0209df5f6710fa2536888fc8ec26281738c8c2158663ea640f5800ca6852fe9a",
+          "size": 469409,
+          "license": "GPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://minecolonies.com/",
+          "categories": [
+            "technology",
+            "worldgen"
+          ],
+          "parity_pct": 55,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/structurize-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "chipped",
+          "dir_id": "chipped",
+          "kind": "native-mod",
+          "name": "Chipped",
+          "version": "0.1.0-alpha.1",
+          "file": "chipped-0.1.0-alpha.1.hmod",
+          "sha256": "e416f2ff607698e6fafe0f299afa3d34e3153500e840d1319a212dd9d61890cb",
+          "size": 4034665,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/chipped",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 90,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/chipped-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 32,
+      "branch": "submit/atm10a-batch-32",
+      "mods": [
+        {
+          "pkg_id": "dyenamics",
+          "dir_id": "dyenamics",
+          "kind": "native-mod",
+          "name": "Dyenamics",
+          "version": "0.1.0-alpha.1",
+          "file": "dyenamics-0.1.0-alpha.1.hmod",
+          "sha256": "c8a61895d0323fe8537368fc4b8e56228f083a6c75bcc2eb38f155c559a94af1",
+          "size": 816079,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/dyenamics",
+          "categories": [
+            "technology",
+            "decoration"
+          ],
+          "parity_pct": 89,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/dyenamics-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "dyenamicsandfriends",
+          "dir_id": "dyenamicsandfriends",
+          "kind": "native-mod",
+          "name": "Dyenamics and Friends",
+          "version": "0.1.0-alpha.1",
+          "file": "dyenamicsandfriends-0.1.0-alpha.1.hmod",
+          "sha256": "1b354330ff4e99b3488e41a9f812b6ac8c6a04cabd60e66f47fc74a936f5c9b0",
+          "size": 1977547,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/JDKDigital/dyenamicsandfriends/issues",
+          "categories": [
+            "decoration",
+            "utility"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/dyenamicsandfriends-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "luminax",
+          "dir_id": "luminax",
+          "kind": "native-mod",
+          "name": "Luminax",
+          "version": "0.1.0-alpha.1",
+          "file": "luminax-0.1.0-alpha.1.hmod",
+          "sha256": "e80ad6d8a96218b2064f055412e10fe3b1c10cd5dc13c92674727363c3810890",
+          "size": 635237,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/luminax",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 98,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/luminax-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 33,
+      "branch": "submit/atm10a-batch-33",
+      "mods": [
+        {
+          "pkg_id": "rechiseled",
+          "dir_id": "rechiseled",
+          "kind": "native-mod",
+          "name": "Rechiseled",
+          "version": "0.1.0-alpha.1",
+          "file": "rechiseled-0.1.0-alpha.1.hmod",
+          "sha256": "ec7053cf1d053c52cec8414bc51eef1d523adba087a932f614354fe1d0964450",
+          "size": 5915937,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/rechiseled",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 93,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/rechiseled-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "rechiseled_chipped",
+          "dir_id": "rechiseled_chipped",
+          "kind": "native-mod",
+          "name": "Rechiseled: Chipped",
+          "version": "0.1.0-alpha.1",
+          "file": "rechiseled_chipped-0.1.0-alpha.1.hmod",
+          "sha256": "415a2cee6a6279fed05cbfb030688e0d5580ea69a65115cc1b6e53fa36e37f56",
+          "size": 27335,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/rechiseled-chipped",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/rechiseled_chipped-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "supplementaries",
+          "dir_id": "supplementaries",
+          "kind": "native-mod",
+          "name": "Supplementaries",
+          "version": "0.1.0-alpha.1",
+          "file": "supplementaries-0.1.0-alpha.1.hmod",
+          "sha256": "ab0c1c894837bcecff764e484048253d9215e62e3dc2838b60d6fd02c2eb689b",
+          "size": 251915,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/MehVahdJukaar/supplementaries/issues",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 31,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/supplementaries-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 34,
+      "branch": "submit/atm10a-batch-34",
+      "mods": [
+        {
+          "pkg_id": "xycraft_core",
+          "dir_id": "xycraft_core",
+          "kind": "native-mod",
+          "name": "XyCraft Core",
+          "version": "0.1.0-alpha.1",
+          "file": "xycraft_core-0.1.0-alpha.1.hmod",
+          "sha256": "ea49f11be977c6ab67cbb432f1b02358d47cd2a12811d733aa493c2067b6d30b",
+          "size": 27760,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/Soaryn/XyCraftTracker/issues",
+          "categories": [
+            "worldgen",
+            "library"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/xycraft_core-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "xycraft_machines",
+          "dir_id": "xycraft_machines",
+          "kind": "native-mod",
+          "name": "XyCraft Machines",
+          "version": "0.1.0-alpha.1",
+          "file": "xycraft_machines-0.1.0-alpha.1.hmod",
+          "sha256": "4ad387d83cd4a431285346cc04574b12e200bc463d568ce9e6be28a31017fd33",
+          "size": 236350,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/Soaryn/XyCraftTracker/issues",
+          "categories": [
+            "technology",
+            "equipment",
+            "utility"
+          ],
+          "parity_pct": 62,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/xycraft_machines-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "xycraft_override",
+          "dir_id": "xycraft_override",
+          "kind": "native-mod",
+          "name": "XyCraft Override",
+          "version": "0.1.0-alpha.1",
+          "file": "xycraft_override-0.1.0-alpha.1.hmod",
+          "sha256": "aef66506106a20f08e646708cd5435d9370b878a67b9f66b71143b2544c7a401",
+          "size": 304773,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/Soaryn/XyCraftTracker/issues",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/xycraft_override-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 35,
+      "branch": "submit/atm10a-batch-35",
+      "mods": [
+        {
+          "pkg_id": "xycraft_world",
+          "dir_id": "xycraft_world",
+          "kind": "native-mod",
+          "name": "XyCraft World",
+          "version": "0.1.0-alpha.1",
+          "file": "xycraft_world-0.1.0-alpha.1.hmod",
+          "sha256": "6a0f0619efd4d315102180b9b99becb8a59f34131c29418680a058fb543211ff",
+          "size": 769690,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/Soaryn/XyCraftTracker/issues",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 80,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/xycraft_world-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "akashictome",
+          "dir_id": "akashictome",
+          "kind": "native-mod",
+          "name": "Akashic Tome",
+          "version": "0.1.0-alpha.1",
+          "file": "akashictome-0.1.0-alpha.1.hmod",
+          "sha256": "6a2faf9c4a87a738c4062ee35a593869eafcb608ffc2c42741c9f74c89a51bed",
+          "size": 41001,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/Vazkii/AkashicTome",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 90,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/akashictome-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "appmek",
+          "dir_id": "appmek",
+          "kind": "native-mod",
+          "name": "Applied Mekanistics",
+          "version": "0.1.0-alpha.1",
+          "file": "appmek-0.1.0-alpha.1.hmod",
+          "sha256": "e9aebb0aadb57b763c14f95c60a4a8c401ba4e00641dc63ac610638ac2f8d5b3",
+          "size": 42882,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/AppliedEnergistics/Applied-Mekanistics#readme",
+          "categories": [
+            "storage",
+            "technology"
+          ],
+          "parity_pct": 66,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/appmek-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 36,
+      "branch": "submit/atm10a-batch-36",
+      "mods": [
+        {
+          "pkg_id": "arseng",
+          "dir_id": "arseng",
+          "kind": "native-mod",
+          "name": "Ars \u00c9nergistique",
+          "version": "0.1.0-alpha.1",
+          "file": "arseng-0.1.0-alpha.1.hmod",
+          "sha256": "c17c8248a855082b2e72360e4172a8b5ed53d23923acd8525e54c41b35990cee",
+          "size": 72557,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/62832/ArsEnergique",
+          "categories": [
+            "storage",
+            "magic",
+            "transportation"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/arseng-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "betteradvancements",
+          "dir_id": "betteradvancements",
+          "kind": "native-mod",
+          "name": "Better Advancements",
+          "version": "0.4.3-alpha.1",
+          "file": "betteradvancements-0.4.3-alpha.1.hmod",
+          "sha256": "124b41c2388e8eaf486eca2a9809c172da7ffda23555eb384f48f22c88624ed9",
+          "size": 42802,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/better-advancements",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/betteradvancements-0.4.3-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "blueflame",
+          "dir_id": "blueflame",
+          "kind": "native-mod",
+          "name": "Blue Flame Burning",
+          "version": "0.1.0-alpha.1",
+          "file": "blueflame-0.1.0-alpha.1.hmod",
+          "sha256": "78689a4491c83be9ca847282187459aea034d7be63f3430be0e8640c87347f16",
+          "size": 33444,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/blueflame",
+          "categories": [
+            "food"
+          ],
+          "parity_pct": 90,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/blueflame-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 37,
+      "branch": "submit/atm10a-batch-37",
+      "mods": [
+        {
+          "pkg_id": "cabletiers",
+          "dir_id": "cabletiers",
+          "kind": "native-mod",
+          "name": "Cable Tiers",
+          "version": "0.1.0-alpha.1",
+          "file": "cabletiers-0.1.0-alpha.1.hmod",
+          "sha256": "470324e9348c3086d000d8889095020569defc17ee3f131d99860630da7a6b98",
+          "size": 1251075,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/cable-tiers",
+          "categories": [
+            "storage",
+            "technology"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/cabletiers-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "camol",
+          "dir_id": "camol",
+          "kind": "native-mod",
+          "name": "Camol",
+          "version": "0.1.0-alpha.1",
+          "file": "camol-0.1.0-alpha.1.hmod",
+          "sha256": "5e3cc375fd65986dd201a4e565e6fe6bea0c1aa92a70e925e07cdfefde76c217",
+          "size": 50106,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/camol",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 84,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/camol-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "cleanswing",
+          "dir_id": "cleanswing",
+          "kind": "native-mod",
+          "name": "Clean Swing",
+          "version": "0.1.0-alpha.1",
+          "file": "cleanswing-0.1.0-alpha.1.hmod",
+          "sha256": "6ddbcf6f9481c585d942e6f688f4279ec1c44ccddd534eaf764bce542eef8b4c",
+          "size": 19079,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/cleanswing",
+          "categories": [
+            "food"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/cleanswing-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 38,
+      "branch": "submit/atm10a-batch-38",
+      "mods": [
+        {
+          "pkg_id": "cobblegengalore",
+          "dir_id": "cobblegengalore",
+          "kind": "native-mod",
+          "name": "Cobblegen Galore",
+          "version": "0.1.0-alpha.1",
+          "file": "cobblegengalore-0.1.0-alpha.1.hmod",
+          "sha256": "b8fe48029eaa12639526714f96596edbb130e5beae678b151ff82705b73d9025",
+          "size": 62121,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/cobblegengalore",
+          "categories": [
+            "technology",
+            "worldgen"
+          ],
+          "parity_pct": 92,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/cobblegengalore-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "colorfulhearts",
+          "dir_id": "colorfulhearts",
+          "kind": "native-mod",
+          "name": "Colorful Hearts",
+          "version": "0.1.0-alpha.1",
+          "file": "colorfulhearts-0.1.0-alpha.1.hmod",
+          "sha256": "57653d175ca70c01eb5c07ea5555c5f24bbb9cb162bf0645c34c32a14c737ff4",
+          "size": 177064,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/Terrails/colorful-hearts",
+          "categories": [
+            "technology",
+            "worldgen",
+            "utility"
+          ],
+          "parity_pct": 88,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/colorfulhearts-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "connectedglass",
+          "dir_id": "connectedglass",
+          "kind": "native-mod",
+          "name": "Connected Glass",
+          "version": "0.1.0-alpha.1",
+          "file": "connectedglass-0.1.0-alpha.1.hmod",
+          "sha256": "57bd2e011309aae27a7a232ba9f1cfdfd31309d6edcff28853c81ca94366ac88",
+          "size": 604718,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/connected-glass",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 96,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/connectedglass-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 39,
+      "branch": "submit/atm10a-batch-39",
+      "mods": [
+        {
+          "pkg_id": "cookingforblockheads",
+          "dir_id": "cookingforblockheads",
+          "kind": "native-mod",
+          "name": "Cooking for Blockheads",
+          "version": "0.1.0-alpha.1",
+          "file": "cookingforblockheads-0.1.0-alpha.1.hmod",
+          "sha256": "4b102e62d173e695375fb2acb69feced3b51b5eeda5eb92004654f1538b90c40",
+          "size": 441646,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://mods.twelveiterations.com/minecraft/cookingforblockheads",
+          "categories": [
+            "food"
+          ],
+          "parity_pct": 76,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/cookingforblockheads-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "cosmeticarmorreworked",
+          "dir_id": "cosmeticarmorreworked",
+          "kind": "native-mod",
+          "name": "CosmeticArmorReworked",
+          "version": "0.1.0-alpha.1",
+          "file": "cosmeticarmorreworked-0.1.0-alpha.1.hmod",
+          "sha256": "79b0caf4b21cb40c0942d62e6a3124d27ef575d8064da14229b9417bb08066af",
+          "size": 42375,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/cosmeticarmorreworked",
+          "categories": [
+            "equipment"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/cosmeticarmorreworked-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "crafting_on_a_stick",
+          "dir_id": "crafting_on_a_stick",
+          "kind": "native-mod",
+          "name": "Crafting On A Stick",
+          "version": "0.1.0-alpha.1",
+          "file": "crafting_on_a_stick-0.1.0-alpha.1.hmod",
+          "sha256": "cd94552adb7a57c925e956a0d072ef7166acca0d44165e9c8081f5f1e56fb4cb",
+          "size": 67976,
+          "license": "GPL-3.0-only",
+          "asset_policy": "COPY_ASSETS",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/crafting-on-a-stick",
+          "categories": [
+            "transportation"
+          ],
+          "parity_pct": 93,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/crafting_on_a_stick-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 40,
+      "branch": "submit/atm10a-batch-40",
+      "mods": [
+        {
+          "pkg_id": "craftingtweaks",
+          "dir_id": "craftingtweaks",
+          "kind": "native-mod",
+          "name": "Crafting Tweaks",
+          "version": "0.1.0-alpha.1",
+          "file": "craftingtweaks-0.1.0-alpha.1.hmod",
+          "sha256": "31bd2a4b8367bb8765289869bc298edf2a2155756f668b1e5476d66a039dfc07",
+          "size": 41125,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://mods.twelveiterations.com/minecraft/craftingtweaks",
+          "categories": [
+            "decoration",
+            "utility"
+          ],
+          "parity_pct": 93,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/craftingtweaks-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "draconicevolution",
+          "dir_id": "draconicevolution",
+          "kind": "native-mod",
+          "name": "Draconic Evolution",
+          "version": "0.1.0-alpha.1",
+          "file": "draconicevolution-0.1.0-alpha.1.hmod",
+          "sha256": "41a5ad57d063678395c45cf8089845e35570435fc8f5f642da7d9dbd1162c001",
+          "size": 355138,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/draconicevolution",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 42,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/draconicevolution-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "dummmmmmy",
+          "dir_id": "dummmmmmy",
+          "kind": "native-mod",
+          "name": "MmmMmmMmmMmm",
+          "version": "0.1.0-alpha.1",
+          "file": "dummmmmmy-0.1.0-alpha.1.hmod",
+          "sha256": "7804da3721a9be83fffd7991f7a1ec9371d8d4c197e16884836c056fa6188b2a",
+          "size": 55429,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/MehVahdJukaar/DuMmmMmmy/issues",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/dummmmmmy-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 41,
+      "branch": "submit/atm10a-batch-41",
+      "mods": [
+        {
+          "pkg_id": "easy_villagers",
+          "dir_id": "easy_villagers",
+          "kind": "native-mod",
+          "name": "Easy Villagers",
+          "version": "0.1.0-alpha.1",
+          "file": "easy_villagers-0.1.0-alpha.1.hmod",
+          "sha256": "444ac86d1a7d74bc41fa0412715e993308bac71fcb3ae261f8958b35215ac078",
+          "size": 61241,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/easy-villagers",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/easy_villagers-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "energymeter",
+          "dir_id": "energymeter",
+          "kind": "native-mod",
+          "name": "Energy Meter",
+          "version": "0.1.0-alpha.1",
+          "file": "energymeter-0.1.0-alpha.1.hmod",
+          "sha256": "06c2d41372a64707c5c85042321e620e69696657964194879834614541170d67",
+          "size": 44035,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/AlmostReliable/energymeter/issues",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 76,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/energymeter-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "entangled",
+          "dir_id": "entangled",
+          "kind": "native-mod",
+          "name": "Entangled",
+          "version": "0.1.0-alpha.1",
+          "file": "entangled-0.1.0-alpha.1.hmod",
+          "sha256": "473d315972a4ae55adcc4b5b05dbd6fae870354e84f477bf1e1a5ec49343e66b",
+          "size": 43406,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/entangled",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 86,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/entangled-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 42,
+      "branch": "submit/atm10a-batch-42",
+      "mods": [
+        {
+          "pkg_id": "epitaphs",
+          "dir_id": "epitaphs",
+          "kind": "native-mod",
+          "name": "Epitaphs",
+          "version": "0.1.0-alpha.1",
+          "file": "epitaphs-0.1.0-alpha.1.hmod",
+          "sha256": "6f394915e12f7c44dff3779ce1b968f63856447592525a2ad186aac981ffcd6b",
+          "size": 69553,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/SathLabs/Epitaphs/issues",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 90,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/epitaphs-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "everythingcopper",
+          "dir_id": "everythingcopper",
+          "kind": "native-mod",
+          "name": "Everything is Copper",
+          "version": "0.1.0-alpha.1",
+          "file": "everythingcopper-0.1.0-alpha.1.hmod",
+          "sha256": "58dbce695ce0835925e6e94a08892eaa733901fe3aa1b74540ab4b0e7deb3152",
+          "size": 236608,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/everythingcopper",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 88,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/everythingcopper-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "excessive_utilities",
+          "dir_id": "excessive_utilities",
+          "kind": "native-mod",
+          "name": "Excessive Utilities",
+          "version": "0.1.0-alpha.1",
+          "file": "excessive_utilities-0.1.0-alpha.1.hmod",
+          "sha256": "a462c34041ed195f83c0a26b13db7e64c5aa266103b3907f6ee29d4a4975837d",
+          "size": 456080,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/excessive-utilities",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 55,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/excessive_utilities-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 43,
+      "branch": "submit/atm10a-batch-43",
+      "mods": [
+        {
+          "pkg_id": "explorerscompass",
+          "dir_id": "explorerscompass",
+          "kind": "native-mod",
+          "name": "Explorer's Compass",
+          "version": "0.1.0-alpha.1",
+          "file": "explorerscompass-0.1.0-alpha.1.hmod",
+          "sha256": "194003386dee8f70d8510cd9772bde3dd4c040193b5df5955858b914bad70f2f",
+          "size": 125386,
+          "license": "CC-BY-NC-SA-4.0",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/MattCzyr/ExplorersCompass",
+          "categories": [
+            "worldgen",
+            "equipment"
+          ],
+          "parity_pct": 91,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/explorerscompass-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "extendedae",
+          "dir_id": "extendedae",
+          "kind": "native-mod",
+          "name": "ExtendedAE",
+          "version": "0.1.0-alpha.1",
+          "file": "extendedae-0.1.0-alpha.1.hmod",
+          "sha256": "4fc555e9ea06e6d1fc20089597dcc700394bbfa63288689c6e7efdf813d29dd1",
+          "size": 343266,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/GlodBlock/ExtendedAE",
+          "categories": [
+            "storage"
+          ],
+          "parity_pct": 58,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/extendedae-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "farmingforblockheads",
+          "dir_id": "farmingforblockheads",
+          "kind": "native-mod",
+          "name": "Farming for Blockheads",
+          "version": "0.1.0-alpha.1",
+          "file": "farmingforblockheads-0.1.0-alpha.1.hmod",
+          "sha256": "504f0b760d8f751d05d52753ee0b55df73fa0a5eaa75610c0c70e004164872e0",
+          "size": 87422,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://mods.twelveiterations.com/minecraft/farming-for-blockheads",
+          "categories": [
+            "worldgen",
+            "food",
+            "utility"
+          ],
+          "parity_pct": 91,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/farmingforblockheads-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 44,
+      "branch": "submit/atm10a-batch-44",
+      "mods": [
+        {
+          "pkg_id": "fireproofboats",
+          "dir_id": "fireproofboats",
+          "kind": "native-mod",
+          "name": "Fireproof Boats",
+          "version": "0.1.0-alpha.1",
+          "file": "fireproofboats-0.1.0-alpha.1.hmod",
+          "sha256": "b8ff70927eb0eb570a09b287ac7459091384983ece1ddce30d6be7bfa2b5094e",
+          "size": 38083,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/fireproofboats",
+          "categories": [
+            "decoration",
+            "transportation"
+          ],
+          "parity_pct": 82,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/fireproofboats-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "hardenedarmadillos",
+          "dir_id": "hardenedarmadillos",
+          "kind": "native-mod",
+          "name": "Hardened Armadillos",
+          "version": "0.1.0-alpha.1",
+          "file": "hardenedarmadillos-0.1.0-alpha.1.hmod",
+          "sha256": "4bf13c878fce51756821eae74fb8789f1a211930a09cf5c5fd4ebc27bd023f9e",
+          "size": 15606,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/jumpy-boats",
+          "categories": [
+            "equipment"
+          ],
+          "parity_pct": 97,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/hardenedarmadillos-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "herbsandharvest",
+          "dir_id": "herbsandharvest",
+          "kind": "native-mod",
+          "name": "Mama's Herbs and Harvest",
+          "version": "0.1.0-alpha.1",
+          "file": "herbsandharvest-0.1.0-alpha.1.hmod",
+          "sha256": "1b09c7bf7d6690858aebb3bdbbabb29b951316ed4fe36b6b08df1251df42653d",
+          "size": 648114,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/herbsandharvest",
+          "categories": [
+            "worldgen",
+            "food"
+          ],
+          "parity_pct": 82,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/herbsandharvest-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 45,
+      "branch": "submit/atm10a-batch-45",
+      "mods": [
+        {
+          "pkg_id": "illagerwarship",
+          "dir_id": "illagerwarship",
+          "kind": "native-mod",
+          "name": "Illager-Warship",
+          "version": "0.1.0-alpha.1",
+          "file": "illagerwarship-0.1.0-alpha.1.hmod",
+          "sha256": "09024e5bd10e0a7b5a4afb8d7b96455e7f3191e2f1aecfc1bb1318bad461236b",
+          "size": 76214,
+          "license": "AFL-3.0",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/illager-warship",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 98,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/illagerwarship-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "immersiveengineering",
+          "dir_id": "immersiveengineering",
+          "kind": "native-mod",
+          "name": "Immersive Engineering",
+          "version": "0.1.0-alpha.1",
+          "file": "immersiveengineering-0.1.0-alpha.1.hmod",
+          "sha256": "d6c2ee74f9ca1e7b5e2f54f05e196a6b9ebd5ac1937e7351d413f387e7cc3b95",
+          "size": 544994,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://minecraft.curseforge.com/projects/immersive-engineering/",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 34,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/immersiveengineering-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "integratedscripting",
+          "dir_id": "integratedscripting",
+          "kind": "native-mod",
+          "name": "IntegratedScripting",
+          "version": "0.1.0-alpha.1",
+          "file": "integratedscripting-0.1.0-alpha.1.hmod",
+          "sha256": "e18cebc7855947d66587c95a211d821403f0a1ed2ad7f157b5cb8a2a2e1bac2f",
+          "size": 107595,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/integrated-scripting",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 66,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/integratedscripting-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 46,
+      "branch": "submit/atm10a-batch-46",
+      "mods": [
+        {
+          "pkg_id": "integratedterminals",
+          "dir_id": "integratedterminals",
+          "kind": "native-mod",
+          "name": "IntegratedTerminals",
+          "version": "0.1.0-alpha.1",
+          "file": "integratedterminals-0.1.0-alpha.1.hmod",
+          "sha256": "f3c6eb4091747600caa8dcbd554fe2873bf29823c589c6140eb92be277e95442",
+          "size": 96719,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/integrated-terminals",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 63,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/integratedterminals-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "interdimensionalwirelesstransmitter",
+          "dir_id": "interdimensionalwirelesstransmitter",
+          "kind": "native-mod",
+          "name": "Interdimensional Wireless Transmitter",
+          "version": "0.1.0-alpha.1",
+          "file": "interdimensionalwirelesstransmitter-0.1.0-alpha.1.hmod",
+          "sha256": "bd7d507f85232f0dc86eb5e97f455d5edf35ad787b7ff40372b9cb306d82466d",
+          "size": 111955,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/interdimensional-wireless-transmitter",
+          "categories": [
+            "storage",
+            "worldgen"
+          ],
+          "parity_pct": 86,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/interdimensionalwirelesstransmitter-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "itemcollectors",
+          "dir_id": "itemcollectors",
+          "kind": "native-mod",
+          "name": "Item Collectors",
+          "version": "0.1.0-alpha.1",
+          "file": "itemcollectors-0.1.0-alpha.1.hmod",
+          "sha256": "97691e043e066a6b2b3836d8d14ad74818006db30871e22dbb5d18e2b19a622c",
+          "size": 47228,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/item-collectors",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 88,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/itemcollectors-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 47,
+      "branch": "submit/atm10a-batch-47",
+      "mods": [
+        {
+          "pkg_id": "journeymap",
+          "dir_id": "journeymap",
+          "kind": "native-mod",
+          "name": "Journeymap",
+          "version": "0.1.0-alpha.1",
+          "file": "journeymap-0.1.0-alpha.1.hmod",
+          "sha256": "bf08fb1fea2c7583d0d839276c1e2689a20ae31ade9577628832bf4a22b5d226",
+          "size": 41496,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://journeymap.info",
+          "categories": [
+            "worldgen",
+            "utility"
+          ],
+          "parity_pct": 46,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/journeymap-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "livingthings",
+          "dir_id": "livingthings",
+          "kind": "native-mod",
+          "name": "Living Things",
+          "version": "0.1.0-alpha.1",
+          "file": "livingthings-0.1.0-alpha.1.hmod",
+          "sha256": "062db045a3da1bf0d8f6912135674d67327de3cc8a108b96fc5aaf64fe6ead09",
+          "size": 130090,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/tristankechlo/LivingThings",
+          "categories": [
+            "mobs"
+          ],
+          "parity_pct": 84,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/livingthings-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "logisticsnetworks",
+          "dir_id": "logisticsnetworks",
+          "kind": "native-mod",
+          "name": "LogisticsNetworks",
+          "version": "0.1.0-alpha.1",
+          "file": "logisticsnetworks-0.1.0-alpha.1.hmod",
+          "sha256": "8fddb6890d979e81250bdc5a57ef6723094fc868958e1d4ce54001aa99963559",
+          "size": 69676,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/logisticsnetworks",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 62,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/logisticsnetworks-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 48,
+      "branch": "submit/atm10a-batch-48",
+      "mods": [
+        {
+          "pkg_id": "mahoutsukai",
+          "dir_id": "mahoutsukai",
+          "kind": "native-mod",
+          "name": "Mahou Tsukai",
+          "version": "0.1.0-alpha.1",
+          "file": "mahoutsukai-0.1.0-alpha.1.hmod",
+          "sha256": "1739c6099c30271fe72e7abf8cd1e202d9ca18bb0435085b90c3f9733a0c21d1",
+          "size": 252855,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/mahoutsukai",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 64,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mahoutsukai-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "merrymaking",
+          "dir_id": "merrymaking",
+          "kind": "native-mod",
+          "name": "Mama's MerryMaking",
+          "version": "0.1.0-alpha.1",
+          "file": "merrymaking-0.1.0-alpha.1.hmod",
+          "sha256": "33bb9bd6fc1c25e7b77cba2e4b16ab970583a09780c522604cc6c73501aa11d8",
+          "size": 1208437,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/merrymaking",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/merrymaking-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mffs",
+          "dir_id": "mffs",
+          "kind": "native-mod",
+          "name": "Modular Force Field System",
+          "version": "0.1.0-alpha.1",
+          "file": "mffs-0.1.0-alpha.1.hmod",
+          "sha256": "142977cf25e2431db030c50aa3848b1e7a598dce38e55f4c6974b44961f52541",
+          "size": 114662,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/BuiltBrokenModding/MFFS_Classic",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 68,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mffs-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 49,
+      "branch": "submit/atm10a-batch-49",
+      "mods": [
+        {
+          "pkg_id": "mob_grinding_utils_horizon",
+          "dir_id": "mob_grinding_utils",
+          "kind": "native-mod",
+          "name": "Mob Grinding Utils",
+          "version": "0.1.0-alpha.1",
+          "file": "mob_grinding_utils_horizon-0.1.0-alpha.1.hmod",
+          "sha256": "6389c570ea7173ca5c6563a48749b13ba9bc7a67e031ffc0a3aa54fb31dea4e2",
+          "size": 145384,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/mob-grinding-utils",
+          "categories": [
+            "mobs",
+            "food",
+            "utility"
+          ],
+          "parity_pct": 80,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mob_grinding_utils_horizon-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mysticalautomation",
+          "dir_id": "mysticalautomation",
+          "kind": "native-mod",
+          "name": "Mystical Automation",
+          "version": "0.1.0-alpha.1",
+          "file": "mysticalautomation-0.1.0-alpha.1.hmod",
+          "sha256": "e035832eae766e4fdc03be27269863de0a6bb338869f8ed8dd3d225f3816de86",
+          "size": 99258,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://blakesmods.com/mystical-automation",
+          "categories": [
+            "magic",
+            "technology"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mysticalautomation-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "mysticalcustomization",
+          "dir_id": "mysticalcustomization",
+          "kind": "native-mod",
+          "name": "Mystical Customization",
+          "version": "0.1.0-alpha.1",
+          "file": "mysticalcustomization-0.1.0-alpha.1.hmod",
+          "sha256": "7df2de069191d968f947cdf9c2507097d02582cef3056cd09a352c06799d3506",
+          "size": 29512,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://blakesmods.com/mystical-customization",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 80,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mysticalcustomization-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 50,
+      "branch": "submit/atm10a-batch-50",
+      "mods": [
+        {
+          "pkg_id": "naturescompass",
+          "dir_id": "naturescompass",
+          "kind": "native-mod",
+          "name": "Nature's Compass",
+          "version": "0.1.0-alpha.1",
+          "file": "naturescompass-0.1.0-alpha.1.hmod",
+          "sha256": "9ac8926711916afcd15675e837b3f75b38f22a3de7b445a48980f25044564721",
+          "size": 180532,
+          "license": "CC-BY-NC-SA-4.0",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/MattCzyr/NaturesCompass",
+          "categories": [
+            "worldgen",
+            "equipment"
+          ],
+          "parity_pct": 91,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/naturescompass-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "nullscape",
+          "dir_id": "nullscape",
+          "kind": "mod",
+          "name": "Nullscape",
+          "version": "0.1.0-alpha.1",
+          "file": "nullscape-0.1.0-alpha.1.hmod",
+          "sha256": "201167c331f81b13bd98d53dd31392c80a853d5c6bf4c612ef2eea616f25b4fc",
+          "size": 410,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.stardustlabs.net/",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 15,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/nullscape-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "pipez",
+          "dir_id": "pipez",
+          "kind": "native-mod",
+          "name": "Pipez",
+          "version": "0.1.0-alpha.1",
+          "file": "pipez-0.1.0-alpha.1.hmod",
+          "sha256": "a0f4429634a493719a81d6cefe51af21ca32cae82503b5e6d0d55fb08d11e87b",
+          "size": 64321,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/pipez",
+          "categories": [
+            "technology"
+          ],
+          "parity_pct": 78,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/pipez-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 51,
+      "branch": "submit/atm10a-batch-51",
+      "mods": [
+        {
+          "pkg_id": "polymorph",
+          "dir_id": "polymorph",
+          "kind": "native-mod",
+          "name": "Polymorph",
+          "version": "0.1.0-alpha.1",
+          "file": "polymorph-0.1.0-alpha.1.hmod",
+          "sha256": "fddbc3622a7271257faf79d59f0415d0da864a1ec69d73c214735366cb2a6255",
+          "size": 48707,
+          "license": "LGPL-3.0-or-later",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/illusivesoulworks/polymorph",
+          "categories": [
+            "worldgen",
+            "utility"
+          ],
+          "parity_pct": 89,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/polymorph-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "potionsmaster",
+          "dir_id": "potionsmaster",
+          "kind": "native-mod",
+          "name": "PotionsMaster",
+          "version": "0.1.0-alpha.1",
+          "file": "potionsmaster-0.1.0-alpha.1.hmod",
+          "sha256": "22f82682c6f600d606648449b45d5d99de513574bd05285449e27651019df1e6",
+          "size": 123027,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/potionsmaster",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/potionsmaster-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "pylons",
+          "dir_id": "pylons",
+          "kind": "native-mod",
+          "name": "Pylons",
+          "version": "0.1.0-alpha.1",
+          "file": "pylons-0.1.0-alpha.1.hmod",
+          "sha256": "65c2b065cd3a5cc69c44eb5e29c819a4cfa6fd97c36ee72611f2cc5c9a0b6a4e",
+          "size": 71133,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/pylons",
+          "categories": [
+            "magic",
+            "utility"
+          ],
+          "parity_pct": 93,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/pylons-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 52,
+      "branch": "submit/atm10a-batch-52",
+      "mods": [
+        {
+          "pkg_id": "railcraft",
+          "dir_id": "railcraft",
+          "kind": "native-mod",
+          "name": "Railcraft Reborn",
+          "version": "0.1.0-alpha.1",
+          "file": "railcraft-0.1.0-alpha.1.hmod",
+          "sha256": "61dba62acf63cf6ef9b145ccfc3ff6bbc19be6d88385353211379945fcc3fe7c",
+          "size": 341944,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/railcraft-reborn/railcraft/issues",
+          "categories": [
+            "transportation"
+          ],
+          "parity_pct": 36,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/railcraft-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "refinedstorage_curios_integration",
+          "dir_id": "refinedstorage_curios_integration",
+          "kind": "native-mod",
+          "name": "Refined Storage - Curios Integration",
+          "version": "0.1.0-alpha.1",
+          "file": "refinedstorage_curios_integration-0.1.0-alpha.1.hmod",
+          "sha256": "809b11122480428de5d13f092e0c6f6df232623ee26475657ea2266fe26c11cb",
+          "size": 28652,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://refinedmods.com/refined-storage/addons/curios.html",
+          "categories": [
+            "storage",
+            "equipment",
+            "library"
+          ],
+          "parity_pct": 75,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/refinedstorage_curios_integration-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "refurbished_furniture",
+          "dir_id": "refurbished_furniture",
+          "kind": "native-mod",
+          "name": "MrCrayfish's Furniture Mod: Refurbished",
+          "version": "0.1.0-alpha.1",
+          "file": "refurbished_furniture-0.1.0-alpha.1.hmod",
+          "sha256": "a607496e5ef2babfffc624b7c086c4a5ff86b70ea4eb306bfc272ad1648c9f90",
+          "size": 1771676,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://mrcrayfish.com/mods/furniture_refurbished",
+          "categories": [
+            "technology",
+            "mobs",
+            "decoration"
+          ],
+          "parity_pct": 54,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/refurbished_furniture-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 53,
+      "branch": "submit/atm10a-batch-53",
+      "mods": [
+        {
+          "pkg_id": "relics",
+          "dir_id": "relics",
+          "kind": "native-mod",
+          "name": "Relics",
+          "version": "0.1.0-alpha.1",
+          "file": "relics-0.1.0-alpha.1.hmod",
+          "sha256": "cf843f1ee90720d09753cebb136f9e2dbd372b6b73d3bd7b7c8db1479ded4291",
+          "size": 71030,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/relics-mod",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 60,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/relics-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "reliquary",
+          "dir_id": "reliquary",
+          "kind": "native-mod",
+          "name": "Reliquary Reincarnations",
+          "version": "0.1.0-alpha.1",
+          "file": "reliquary-0.1.0-alpha.1.hmod",
+          "sha256": "73c77c1c27ef0e42ff86889915ff46f76beaf9eef3a54cfd72855a104b3ef787",
+          "size": 229151,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/reliquary-reincarnations",
+          "categories": [
+            "magic"
+          ],
+          "parity_pct": 66,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/reliquary-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "reliquified_artifacts",
+          "dir_id": "reliquified_artifacts",
+          "kind": "native-mod",
+          "name": "Reliquified Artifacts",
+          "version": "0.1.0-alpha.1",
+          "file": "reliquified_artifacts-0.1.0-alpha.1.hmod",
+          "sha256": "9012440f43bd7a9d22752e5e7e0d6703abe0215f7380eb908ad8a0c878a01213",
+          "size": 37262,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/reliquified_artifacts",
+          "categories": [
+            "magic",
+            "utility"
+          ],
+          "parity_pct": 52,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/reliquified_artifacts-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 54,
+      "branch": "submit/atm10a-batch-54",
+      "mods": [
+        {
+          "pkg_id": "retrofactorymanager",
+          "dir_id": "retrofactorymanager",
+          "kind": "native-mod",
+          "name": "Retro Factory Manager",
+          "version": "0.1.0-alpha.1",
+          "file": "retrofactorymanager-0.1.0-alpha.1.hmod",
+          "sha256": "5ec6884272cd6a777f16f30744c8992d5c3da8791f94434baf220b43d0c4cc3d",
+          "size": 40636,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/breakinblocks/RetroSFM",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/retrofactorymanager-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "sable",
+          "dir_id": "sable",
+          "kind": "native-mod",
+          "name": "Sable",
+          "version": "0.1.0-alpha.1",
+          "file": "sable-0.1.0-alpha.1.hmod",
+          "sha256": "80307a9b77cda0e1b382efe958dfed9b38a6f2e4ff68e775e13e37dc0457c38f",
+          "size": 44427,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/ryanhcode/sable/issues",
+          "categories": [
+            "technology",
+            "worldgen"
+          ],
+          "parity_pct": 40,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sable-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "sawmill",
+          "dir_id": "sawmill",
+          "kind": "native-mod",
+          "name": "Universal Sawmill",
+          "version": "0.1.0-alpha.1",
+          "file": "sawmill-0.1.0-alpha.1.hmod",
+          "sha256": "a36af4902a7282f20db175d5314803f1605357861a38ea1d5f09ffe34b19db81",
+          "size": 61916,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/MehVahdJukaar/sawmill/issues",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 82,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sawmill-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 55,
+      "branch": "submit/atm10a-batch-55",
+      "mods": [
+        {
+          "pkg_id": "sgearmetalworks",
+          "dir_id": "sgearmetalworks",
+          "kind": "native-mod",
+          "name": "Silent Gear Metalworks",
+          "version": "0.1.0-alpha.1",
+          "file": "sgearmetalworks-0.1.0-alpha.1.hmod",
+          "sha256": "d069c40023641b0c58425c108979446397179d6cc81a953d95b85203c370cfb7",
+          "size": 132693,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/JDKDigital/productivemetalworks/issues",
+          "categories": [
+            "equipment"
+          ],
+          "parity_pct": 66,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sgearmetalworks-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "shiny",
+          "dir_id": "shiny",
+          "kind": "native-mod",
+          "name": "Shiny!",
+          "version": "0.1.0-alpha.1",
+          "file": "shiny-0.1.0-alpha.1.hmod",
+          "sha256": "6115806023df92cba80daab520d953a5edf66999dcbe2733f73ea5e6aad4d2df",
+          "size": 35228,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/shiny",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 85,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/shiny-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "shrink",
+          "dir_id": "shrink",
+          "kind": "native-mod",
+          "name": "Shrink",
+          "version": "0.1.0-alpha.1",
+          "file": "shrink-0.1.0-alpha.1.hmod",
+          "sha256": "49d49de44ddfb4d318174da1ee0ad682af0a62724ae79f7656843c362db71c2f",
+          "size": 40998,
+          "license": "LGPL-3.0-only",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://github.com/gigabit101/Shrink/issues",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 94,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/shrink-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 56,
+      "branch": "submit/atm10a-batch-56",
+      "mods": [
+        {
+          "pkg_id": "simple_weather",
+          "dir_id": "simple_weather",
+          "kind": "native-mod",
+          "name": "Simple Weather",
+          "version": "0.1.0-alpha.1",
+          "file": "simple_weather-0.1.0-alpha.1.hmod",
+          "sha256": "ec96799fd148ef8210542276aca7fbdef2ca02b97cb106363b22fc0d18cee5a7",
+          "size": 31143,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://github.com/Soaryn/XyCraftTracker/issues",
+          "categories": [
+            "game-mechanics"
+          ],
+          "parity_pct": 90,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/simple_weather-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "simplemagnets",
+          "dir_id": "simplemagnets",
+          "kind": "native-mod",
+          "name": "Simple Magnets",
+          "version": "0.1.0-alpha.1",
+          "file": "simplemagnets-0.1.0-alpha.1.hmod",
+          "sha256": "8ce4838d1309198eb29f0c7606bf628d699d90de45e637d4d1f3675f8c16ee05",
+          "size": 52046,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/simple-magnets",
+          "categories": [
+            "equipment"
+          ],
+          "parity_pct": 86,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/simplemagnets-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "stevescarts",
+          "dir_id": "stevescarts",
+          "kind": "native-mod",
+          "name": "StevesCarts2",
+          "version": "0.1.0-alpha.1",
+          "file": "stevescarts-0.1.0-alpha.1.hmod",
+          "sha256": "87cee0a267a651c53bf84516c7cc99b54aba3d2f8c88757bd575cb4a24b299d3",
+          "size": 394062,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/stevescarts",
+          "categories": [
+            "transportation"
+          ],
+          "parity_pct": 42,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/stevescarts-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 57,
+      "branch": "submit/atm10a-batch-57",
+      "mods": [
+        {
+          "pkg_id": "sussysniffers",
+          "dir_id": "sussysniffers",
+          "kind": "native-mod",
+          "name": "Sussy Sniffers",
+          "version": "0.1.0-alpha.1",
+          "file": "sussysniffers-0.1.0-alpha.1.hmod",
+          "sha256": "c8b7d3d102d6e1d0a12dfee67dfca9cda4e3ee0946effc08a41a99012ffb75df",
+          "size": 32762,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/sussysniffers",
+          "categories": [
+            "mobs"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sussysniffers-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "treetap",
+          "dir_id": "treetap",
+          "kind": "native-mod",
+          "name": "Tree Tap",
+          "version": "0.1.0-alpha.1",
+          "file": "treetap-0.1.0-alpha.1.hmod",
+          "sha256": "f9365f9e50d452835f5dc5a866db33fffe4d67f00a675dee2ce90d0c625d2363",
+          "size": 58326,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/treetap",
+          "categories": [
+            "worldgen"
+          ],
+          "parity_pct": 95,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/treetap-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "trophymanager",
+          "dir_id": "trophymanager",
+          "kind": "native-mod",
+          "name": "Jonn's Trophies",
+          "version": "0.1.0-alpha.1",
+          "file": "trophymanager-0.1.0-alpha.1.hmod",
+          "sha256": "0e6145bbd887676b1bc7bdd69a71c8837a24d0ed2088a3ccde6e6729932f6992",
+          "size": 46024,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/trophymanager",
+          "categories": [
+            "decoration"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/trophymanager-0.1.0-alpha.1.hmod"
+        }
+      ]
+    },
+    {
+      "batch": 58,
+      "branch": "submit/atm10a-batch-58",
+      "mods": [
+        {
+          "pkg_id": "utilitarian",
+          "dir_id": "utilitarian",
+          "kind": "native-mod",
+          "name": "Utilitarian",
+          "version": "0.1.0-alpha.1",
+          "file": "utilitarian-0.1.0-alpha.1.hmod",
+          "sha256": "3f5c10f0ed9d276756bda3a00bf07a0635c09008a424dcead91106478bd4952d",
+          "size": 207577,
+          "license": "MIT",
+          "asset_policy": "CLEAN_ROOM_ORIGINAL",
+          "is_cleanroom": true,
+          "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/utilitarian",
+          "categories": [
+            "utility"
+          ],
+          "parity_pct": 72,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/utilitarian-0.1.0-alpha.1.hmod"
+        },
+        {
+          "pkg_id": "wits",
+          "dir_id": "wits",
+          "kind": "native-mod",
+          "name": "Wits",
+          "version": "0.1.0-alpha.1",
+          "file": "wits-0.1.0-alpha.1.hmod",
+          "sha256": "8f4eeb9fb4bc1d44641dcb858087a043ce3310ac1584cc302c640abd339608fd",
+          "size": 20306,
+          "license": "MIT",
+          "asset_policy": "PERMISSIVE_EXTRACT",
+          "is_cleanroom": false,
+          "upstream_url": "https://www.curseforge.com/projects/909375",
+          "categories": [
+            "worldgen",
+            "utility"
+          ],
+          "parity_pct": 98,
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/wits-0.1.0-alpha.1.hmod"
+        }
+      ]
+    }
+  ]
+}

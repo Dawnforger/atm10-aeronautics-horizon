@@ -2,7 +2,7 @@
   "port_id": "atmcompat",
   "pkg_id": "atmcompat",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 78,
   "declared_blocks": 1,

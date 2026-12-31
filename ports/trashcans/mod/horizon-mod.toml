@@ -1,4 +1,4 @@
-id = "trashcans"
+id = "trashcans_horizon"
 name = "Trash Cans"
 version = "0.1.0-alpha.1"
 description = "Unofficial Horizon port of Trash Cans (All rights reserved). Clean-room Rust rewrite providing item, fluid, energy, and ultimate voiding trash cans with 9-slot whitelist/blacklist filters, 6-stack deleted-item history, and FE/t transfer limits."
@@ -8,8 +8,12 @@ ported_from = { id = "trashcans", version = "1.1.2", license = "All rights reser
 api = "0.2"
 side = "both"
 capabilities = ["registries"]
+namespaces = ["trashcans"]
 
 [native]
 game = "26.4.1"
 horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
 mixins = "4b21053b491513f3991272cca1898e39889de06c"
+
+[incompatible]
+trashcans = "*"

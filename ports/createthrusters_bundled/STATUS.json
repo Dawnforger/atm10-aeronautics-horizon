@@ -2,7 +2,7 @@
   "port_id": "createthrusters_bundled",
   "pkg_id": "createthrusters_bundled",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 48,
   "tests_summary": "17 logic + 4 FakeHost SDK passed; texture_audit 100% ok=True (blk=51/51 itm=88/88 furn=0 fb=0 ldr=0(up:0) mtex=0 arr=0); 51 blocks, 37 standalone items (88 total), 51 MC 26.4.1 loot tables, 86 recipes, 132 procedural textures, 1 creative tab, 9 BlockEntityParts, 4 ItemParts, 10 commands; .hmod 287191B portable & ARR-clean (0 leaks vs outer + both nested jars)",

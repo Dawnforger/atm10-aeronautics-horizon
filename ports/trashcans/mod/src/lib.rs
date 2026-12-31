@@ -667,9 +667,9 @@ mod tests {
     use mod_api::testing::{self, FakeHost};
 
     fn with_trashcans<R>(f: impl FnOnce(&mut FakeHost) -> R) -> R {
-        let entries = vec![ModEntry::new("trashcans", Box::new(Trashcans))];
+        let entries = vec![ModEntry::new("trashcans_horizon", Box::new(Trashcans))];
         testing::with_mods(entries.into(), || {
-            let install_entries = vec![ModEntry::new("trashcans", Box::new(Trashcans))];
+            let install_entries = vec![ModEntry::new("trashcans_horizon", Box::new(Trashcans))];
             mod_api::__private::part_tests::install_parts_fixture(&install_entries).unwrap();
             let be_types: Vec<&str> = rules::ALL_BLOCKS.to_vec();
             mod_api::__private::resolve_block_entity_types(

@@ -1,12 +1,13 @@
 {
   "port_id": "apotheosis",
-  "pkg_id": "apotheosis",
+  "pkg_id": "apotheosis_horizon",
   "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
   "namespaces": [
-    "apotheosis"
+    "apotheosis",
+    "apotheosis_horizon"
   ],
   "jar_errors": [],
   "mod_asset_file_count": 180,

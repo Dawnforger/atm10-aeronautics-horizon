@@ -1,9 +1,9 @@
 id = "nullscape"
 name = "Nullscape"
 version = "0.1.0-alpha.1"
-description = "Unofficial clean-room Horizon port of Nullscape (Stardust Labs License). Standalone clean-room mod; zero upstream jar assets bundled."
+description = "Unofficial clean-room Horizon port of Nullscape (clean-room MIT stub). Standalone clean-room mod; zero upstream jar assets bundled."
 authors = ["Stardust Labs", "Dawnforger (Horizon port)"]
-license = "Stardust Labs License"
+license = "MIT"
 homepage = "https://www.stardustlabs.net/"
 issues = "https://github.com/Stardust-Labs-MC/Nullscape/issues"
 api = "0.2"

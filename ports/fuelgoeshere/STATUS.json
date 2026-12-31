@@ -2,7 +2,7 @@
   "port_id": "fuelgoeshere",
   "pkg_id": "fuelgoeshere",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 95,
   "tests_summary": "22/22 logic unit tests + 5/5 FakeHost SDK tests passed; .hmod built & checked (portable, 18526 bytes, SHA-256 1c8bc3ca05f65f46b04211d1acd7c3ed7ed53669a5a869f5e9990ca92685d796); texture_audit 100% ok=True arr=0; wave_verify.py 24/24 passed (7.63s, 0 log errors)",

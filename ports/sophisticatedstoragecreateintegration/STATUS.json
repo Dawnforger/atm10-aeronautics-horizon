@@ -2,7 +2,7 @@
   "port_id": "sophisticatedstoragecreateintegration",
   "pkg_id": "sophisticatedstoragecreateintegration",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 60,
   "tests_summary": "16 logic tests passed, 5 FakeHost/SDK tests passed, 0 warnings, texture_audit 100% ok=True (blk=0/0 itm=0/0 arr=0), .hmod checked (26805 bytes, portable, SHA-256 340aae6d629e847883952296a6211518abc9f48f28b7de782489f1bfc6b5446a), headless 30/30 passed",

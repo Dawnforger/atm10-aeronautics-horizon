@@ -1,13 +1,14 @@
 {
   "port_id": "mob_grinding_utils",
-  "pkg_id": "mob_grinding_utils",
+  "pkg_id": "mob_grinding_utils_horizon",
   "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "applicable": true,
   "texture_score_pct": 100,
   "ok": true,
   "namespaces": [
     "c",
-    "mob_grinding_utils"
+    "mob_grinding_utils",
+    "mob_grinding_utils_horizon"
   ],
   "jar_errors": [],
   "mod_asset_file_count": 193,

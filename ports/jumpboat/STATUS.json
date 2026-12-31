@@ -2,7 +2,7 @@
   "port_id": "jumpboat",
   "pkg_id": "jumpboat",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "verified",
   "parity_pct": 88,
   "tests_summary": "17/17 logic tests passed; 11/11 FakeHost SDK tests passed; cargo-horizon-mod build + check passed (portable .hmod, native libjumpboat.so built cleanly with 0 warnings, 28,578 bytes, SHA-256 3faecf353bd8a50ea3a7c98279ababff44d83d2665a3356dfdb2733248a85937); wave_verify.py 20/20 passed (3.86s, 0 log errors)",

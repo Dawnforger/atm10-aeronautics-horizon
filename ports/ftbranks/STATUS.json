@@ -2,7 +2,7 @@
   "port_id": "ftbranks",
   "pkg_id": "ftbranks",
   "mode": "native",
-  "asset_policy": "ARR_USE_JAR",
+  "asset_policy": "CLEAN_ROOM_ORIGINAL",
   "status": "approved",
   "parity_pct": 94,
   "tests_summary": "20 logic + 11 FakeHost SDK passed; 0 failed; .hmod built & checked (40,067 bytes, 7 entries, SHA-256 595f2ea1d5ef044ee0fd1e4f7ffe1bf80d1b8e45b4f392f25f030d6b07dcbf94, portable), headless 32/32 passed",
