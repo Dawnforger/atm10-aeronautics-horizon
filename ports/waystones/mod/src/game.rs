@@ -265,15 +265,9 @@ pub fn consume_one_item(host: &mut dyn ServerHost, player: u128, item_id: &str, 
     let Some((slot, stack)) = find_item_slot(host, player, item_id) else {
         return false;
     };
-    let ok = host
-        .server_take_inventory_stack(player, PlayerInventoryKind::Player, slot, &stack)
-        .is_ok();
-    if ok && stack.count() > 1
-        && let Some(remainder) = stack.shrink(1)
-    {
-        let _ = host.server_give_inventory_stack(player, PlayerInventoryKind::Player, &remainder);
-    }
-    ok
+    // Not `server_take_inventory_stack`: it refuses the player whose action is running.
+    host.player(player)
+        .is_some_and(|p| p.set_inventory_slot(host, slot, stack.shrink(1)).is_ok())
 }
 
 /// Give `count` items of `item_id` to `player`.
@@ -287,8 +281,8 @@ pub fn give_item(host: &mut dyn ServerHost, player: u128, item_id: &str, count: 
     let Some(stack) = ItemStack::new(key, count) else {
         return false;
     };
-    host.server_give_inventory_stack(player, PlayerInventoryKind::Player, &stack)
-        .is_ok()
+    host.player(player)
+        .is_some_and(|p| p.give_stack(host, stack).is_ok())
 }
 
 /// The registry's file in the world's `horizon-mod-data/waystones/`, the same on native and wasm builds.
