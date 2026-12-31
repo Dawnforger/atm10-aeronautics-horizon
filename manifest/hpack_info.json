@@ -1,16 +1,28 @@
 {
-  "id": "atm10_aeronautics",
-  "name": "ATM10 Aeronautics",
+  "id": "horizon_skybound",
+  "name": "Horizon Skybound",
   "version": "0.5.0-alpha.1",
   "game": "26.4.1",
-  "file": "atm10_aeronautics-0.5.0-alpha.1.hpack",
-  "path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/atm10_aeronautics-0.5.0-alpha.1.hpack",
-  "size": 64469,
-  "sha256": "c5b8839ab09ff8876d100b4b590c67c436ce911b0384a87a47cbd37041417b9d",
+  "file": "horizon_skybound-0.5.0-alpha.1.hpack",
+  "path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/horizon_skybound-0.5.0-alpha.1.hpack",
+  "size": 64538,
+  "sha256": "412f24738da356f2c5da62df00ac8c3f327425f5d447fea6ce9825877374b906",
   "mods_total": 300,
   "mods_ours": 173,
   "mods_registry": 127,
   "skipped": [
+    [
+      "create_redline",
+      "not_in_registry"
+    ],
+    [
+      "effectgrid",
+      "not_in_registry"
+    ],
+    [
+      "lumenlance",
+      "not_in_registry"
+    ],
     [
       "undergarden",
       "disabled"

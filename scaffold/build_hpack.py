@@ -18,8 +18,8 @@ import zipfile
 REPO = pathlib.Path("/home/dawn/Documents/Claude/atm10a-horizon-ports")
 LIVE = pathlib.Path("/home/dawn/.local/share/horizon/instances/atm10a-live")
 DIST = REPO / "dist"
-PACK_ID = "atm10_aeronautics"
-PACK_NAME = "ATM10 Aeronautics"
+PACK_ID = "horizon_skybound"
+PACK_NAME = "Horizon Skybound"
 PACK_VER = "0.5.0-alpha.1"
 GAME_VER = "26.4.1"
 COMPAT_RP = "atm10a_26_4_1_registry_item_models.zip"
@@ -84,7 +84,7 @@ def main() -> None:
         f'id = "{PACK_ID}"',
         f'name = "{PACK_NAME}"',
         f'version = "{PACK_VER}"',
-        f'description = "Full ATM10 Aeronautics modpack port for Horizon {GAME_VER}: {len(mods_list)} mods ({len(our_by_id)} ATM10A ports + {len(mods_list) - len(our_by_id)} registry mods) with clean-room standalone assets and registry compatibility pack."',
+        f'description = "Independent 300-mod skyship, tech, magic, and exploration modpack for Horizon {GAME_VER}: {len(our_by_id)} standalone Horizon ports + {len(mods_list) - len(our_by_id)} registry mods. Inspired by All the Mods 10: Aeronautics; not affiliated with AllTheMods LLC or Mojang/Microsoft."',
         'authors = ["Dawnforger"]',
         f'game = "{GAME_VER}"',
         "",
