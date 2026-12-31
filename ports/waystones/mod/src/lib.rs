@@ -71,7 +71,7 @@ impl State {
             .ok_or_else(|| "Could not determine player position.".to_owned())?;
         let creative = game::is_creative(host, player);
         let levels = game::player_levels(host, player);
-        let now = game::now_secs();
+        let now = game::now_secs(host);
 
         let (cost, dest_pos, target_name) = {
             let reg = self.registry.lock().unwrap_or_else(|e| e.into_inner());
@@ -717,7 +717,7 @@ fn run_command(
         }
         ["waystones", "status"] => {
             let reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
-            let now = game::now_secs();
+            let now = game::now_secs(host);
             match caller_uuid {
                 Some(u) => {
                     let known = reg.known_waystones(u).len();
@@ -985,7 +985,7 @@ fn run_command(
             else {
                 return Some(Some(Text::literal("Invalid cooldown arguments.")));
             };
-            let now = game::now_secs();
+            let now = game::now_secs(host);
             {
                 let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
                 let expires = if *secs > 0 { now + i64::from(*secs) } else { 0 };

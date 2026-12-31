@@ -2,14 +2,14 @@
 
 use crate::rules::{GlobalPos, WaystoneKind, WaystoneRecord, WaystoneRegistry, format_distance};
 use mod_api::*;
-use std::time::{SystemTime, UNIX_EPOCH};
 
-/// Current unix timestamp in seconds (used for wall-clock cooldowns matching Waystones).
-pub fn now_secs() -> i64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs() as i64)
+/// The world's age in seconds, which cooldowns count: a wasm mod has no system clock, and a
+/// cooldown doesn't run out while the world is closed.
+pub fn now_secs(host: &dyn ServerHost) -> i64 {
+    host.level("minecraft:overworld")
+        .and_then(|level| level.game_time(host))
         .unwrap_or(0)
+        / 20
 }
 
 /// Send a plain chat message to a player.
@@ -286,11 +286,16 @@ pub fn save_registry(host: &dyn ServerHost, reg: &WaystoneRegistry) -> Result<()
 /// known what the world holds (no world is open yet, an unreadable file): ask again later, and
 /// don't save over it.
 pub fn load_registry(host: &dyn ServerHost) -> Result<WaystoneRegistry, ConfigFileError> {
-    let bytes = match host.world_data_files().read(&ConfigPath::new(SAVE_FILE)?) {
-        Err(ConfigFileError::NotFound) => legacy_save(host).unwrap_or_default(),
-        read => read?,
-    };
-    Ok(WaystoneRegistry::from_save_string(&String::from_utf8_lossy(&bytes)))
+    let parse = |bytes: Vec<u8>| WaystoneRegistry::from_save_string(&String::from_utf8_lossy(&bytes));
+    match host.world_data_files().read(&ConfigPath::new(SAVE_FILE)?) {
+        Err(ConfigFileError::NotFound) => {
+            let mut reg = parse(legacy_save(host).unwrap_or_default());
+            // Its cooldowns end at a unix time, not at an age of the world.
+            reg.players.values_mut().for_each(|player| player.cooldowns.clear());
+            Ok(reg)
+        }
+        read => Ok(parse(read?)),
+    }
 }
 
 /// What 0.1.0-alpha.1 saved in `<world>/waystones/`; the next save writes it to the new place.
