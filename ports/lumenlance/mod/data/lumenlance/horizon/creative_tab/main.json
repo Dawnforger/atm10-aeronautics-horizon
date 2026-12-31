@@ -1,0 +1,25 @@
+{
+  "title": "itemGroup.lumenlance",
+  "icon": "lumenlance:emitter",
+  "items": [
+    "lumenlance:emitter",
+    "lumenlance:orbital_uplink",
+    "lumenlance:target_designator",
+    "lumenlance:creative_power_cell",
+    "lumenlance:basic_capacitor",
+    "lumenlance:reinforced_capacitor",
+    "lumenlance:resonant_capacitor",
+    "lumenlance:hyper_capacitor",
+    "lumenlance:singularity_capacitor",
+    "lumenlance:glass_lens",
+    "lumenlance:quartz_lens",
+    "lumenlance:emerald_lens",
+    "lumenlance:diamond_lens",
+    "lumenlance:end_crystal_lens",
+    "lumenlance:basic_filter",
+    "lumenlance:advanced_filter",
+    "lumenlance:arcane_filter",
+    "lumenlance:targeting_card",
+    "lumenlance:lumen_tuner"
+  ]
+}

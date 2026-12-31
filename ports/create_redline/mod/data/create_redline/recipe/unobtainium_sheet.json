@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:netherite_ingot",
+    "minecraft:iron_ingot"
+  ],
+  "result": {
+    "id": "create_redline:unobtainium_sheet",
+    "count": 2
+  }
+}

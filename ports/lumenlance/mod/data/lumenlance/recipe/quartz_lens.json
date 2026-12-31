@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " Q ",
+    "QXQ",
+    " Q "
+  ],
+  "key": {
+    "Q": "#c:storage_blocks/quartz",
+    "X": "lumenlance:glass_lens"
+  },
+  "result": {
+    "id": "lumenlance:quartz_lens",
+    "count": 1
+  }
+}

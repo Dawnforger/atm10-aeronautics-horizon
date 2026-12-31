@@ -1,0 +1,39 @@
+{
+  "template": "minecraft:iron_block",
+  "item": true,
+  "properties": {
+    "hardness": 4.0,
+    "explosion_resistance": 8.0,
+    "sounds": "minecraft:netherite_block",
+    "requires_tool": true
+  },
+  "state_properties": {
+    "facing": {
+      "type": "enum",
+      "values": [
+        "north",
+        "south",
+        "east",
+        "west",
+        "up",
+        "down"
+      ]
+    },
+    "active": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "facing": "north",
+    "active": "false"
+  },
+  "state_light": {
+    "properties": [
+      "active"
+    ],
+    "values": {
+      "false": 0,
+      "true": 12
+    }
+  }
+}

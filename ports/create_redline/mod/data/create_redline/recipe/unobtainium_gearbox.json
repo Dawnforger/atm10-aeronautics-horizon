@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "key": {
+    "S": "create_redline:unobtainium_shaft",
+    "G": "create_redline:vibranium_gearbox"
+  },
+  "result": {
+    "id": "create_redline:unobtainium_gearbox",
+    "count": 1
+  }
+}

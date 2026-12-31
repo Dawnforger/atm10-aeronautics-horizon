@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IGI",
+    "RLR",
+    "IBI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "G": "#c:glass_blocks",
+    "R": "#c:dusts/redstone",
+    "L": "minecraft:lightning_rod",
+    "B": "#c:storage_blocks/redstone"
+  },
+  "result": {
+    "id": "lumenlance:emitter",
+    "count": 1
+  }
+}

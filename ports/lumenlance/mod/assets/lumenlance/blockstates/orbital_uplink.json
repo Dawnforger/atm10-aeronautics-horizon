@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "lumenlance:block/orbital_uplink"
+    }
+  }
+}

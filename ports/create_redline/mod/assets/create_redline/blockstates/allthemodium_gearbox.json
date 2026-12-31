@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "create_redline:block/allthemodium_gearbox"
+    },
+    "axis=x": {
+      "model": "create_redline:block/allthemodium_gearbox",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "create_redline:block/allthemodium_gearbox",
+      "x": 90
+    }
+  }
+}

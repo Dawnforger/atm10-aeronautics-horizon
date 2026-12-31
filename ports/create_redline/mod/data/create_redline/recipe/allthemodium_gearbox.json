@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "key": {
+    "S": "create_redline:allthemodium_shaft",
+    "G": "minecraft:iron_block"
+  },
+  "result": {
+    "id": "create_redline:allthemodium_gearbox",
+    "count": 1
+  }
+}

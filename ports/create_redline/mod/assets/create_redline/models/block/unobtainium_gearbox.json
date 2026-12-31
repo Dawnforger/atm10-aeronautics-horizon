@@ -1,0 +1,41 @@
+{
+  "textures": {
+    "open": "create_redline:block/unobtainium_gearbox_open",
+    "closed": "create_redline:block/unobtainium_gearbox_closed",
+    "particle": "create_redline:block/unobtainium_gearbox_open"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#open"
+        },
+        "south": {
+          "texture": "#open"
+        },
+        "west": {
+          "texture": "#open"
+        },
+        "east": {
+          "texture": "#open"
+        },
+        "up": {
+          "texture": "#closed"
+        },
+        "down": {
+          "texture": "#closed"
+        }
+      }
+    }
+  ]
+}

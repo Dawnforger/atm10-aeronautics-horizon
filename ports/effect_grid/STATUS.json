@@ -1,0 +1,15 @@
+{
+  "port_id": "effect_grid",
+  "pkg_id": "effectgrid",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 95,
+  "tests_summary": "15/15 logic + 2/2 SDK tests; 12/12 live headless steps passed (log_errors=[]); tex=100% ok=True arr=0; MIT LICENSE bundled",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/effectgrid.hmod",
+  "gaps": [
+    "Config screen uses a tabbed 4-panel native mod_screen layout instead of NeoForge's scrolling ContainerObjectSelectionList",
+    "Effect display names use built-in vanilla mapping + title-case fallback instead of arbitrary translated lang keys"
+  ]
+}

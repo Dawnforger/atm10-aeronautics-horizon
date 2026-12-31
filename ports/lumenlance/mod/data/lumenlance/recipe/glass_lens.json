@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " P ",
+    "PGP",
+    " P "
+  ],
+  "key": {
+    "P": "#c:glass_panes",
+    "G": "#c:glass_blocks"
+  },
+  "result": {
+    "id": "lumenlance:glass_lens",
+    "count": 1
+  }
+}

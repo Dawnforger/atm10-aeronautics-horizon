@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PEP",
+    "EXE",
+    "PEP"
+  ],
+  "key": {
+    "P": "#c:ender_pearls",
+    "E": "#c:gems/emerald",
+    "X": "lumenlance:reinforced_capacitor"
+  },
+  "result": {
+    "id": "lumenlance:resonant_capacitor",
+    "count": 1
+  }
+}

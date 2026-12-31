@@ -1,0 +1,108 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "lumenlance:block/creative_power_cell"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:block/emitter_back"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:block/emitter_front"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:block/emitter_side"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:block/orbital_uplink_side"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:block/orbital_uplink_top"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:block/target_designator_front"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:block/target_designator_side"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/advanced_filter"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/arcane_filter"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/basic_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/basic_filter"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/diamond_lens"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/emerald_lens"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/end_crystal_lens"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/glass_lens"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/hyper_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/lumen_tuner"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/quartz_lens"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/reinforced_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/resonant_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/singularity_capacitor"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:item/targeting_card"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:particle/ember"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:particle/mote"
+    },
+    {
+      "type": "single",
+      "resource": "lumenlance:particle/spark"
+    }
+  ]
+}

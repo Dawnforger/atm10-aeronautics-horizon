@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " E ",
+    "EXE",
+    " E "
+  ],
+  "key": {
+    "E": "#c:gems/emerald",
+    "X": "lumenlance:quartz_lens"
+  },
+  "result": {
+    "id": "lumenlance:emerald_lens",
+    "count": 1
+  }
+}

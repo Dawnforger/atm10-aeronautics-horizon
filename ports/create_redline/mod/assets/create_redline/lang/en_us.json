@@ -1,0 +1,21 @@
+{
+  "itemGroup.create_redline.main": "Create: Redline",
+  "block.create_redline.steam_redliner": "Steam Redliner",
+  "block.create_redline.steam_redliner_structure": "Steam Redliner Structure",
+  "create_redline.turbine.one_per_boiler": "Only one Steam Redliner may attach to a boiler.",
+  "item.create_redline.allthemodium_sheet": "Allthemodium Sheet",
+  "block.create_redline.allthemodium_shaft": "Allthemodium Shaft",
+  "block.create_redline.allthemodium_cogwheel": "Allthemodium Cogwheel",
+  "block.create_redline.allthemodium_large_cogwheel": "Allthemodium Large Cogwheel",
+  "block.create_redline.allthemodium_gearbox": "Allthemodium Gearbox",
+  "item.create_redline.vibranium_sheet": "Vibranium Sheet",
+  "block.create_redline.vibranium_shaft": "Vibranium Shaft",
+  "block.create_redline.vibranium_cogwheel": "Vibranium Cogwheel",
+  "block.create_redline.vibranium_large_cogwheel": "Vibranium Large Cogwheel",
+  "block.create_redline.vibranium_gearbox": "Vibranium Gearbox",
+  "item.create_redline.unobtainium_sheet": "Unobtainium Sheet",
+  "block.create_redline.unobtainium_shaft": "Unobtainium Shaft",
+  "block.create_redline.unobtainium_cogwheel": "Unobtainium Cogwheel",
+  "block.create_redline.unobtainium_large_cogwheel": "Unobtainium Large Cogwheel",
+  "block.create_redline.unobtainium_gearbox": "Unobtainium Gearbox"
+}

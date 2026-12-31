@@ -1,0 +1,8 @@
+[package]
+name = "create_redline-logic-tests"
+version = "0.1.4"
+edition = "2024"
+publish = false
+
+[lib]
+path = "src/lib.rs"

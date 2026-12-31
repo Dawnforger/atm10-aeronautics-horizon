@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "B",
+    "S"
+  ],
+  "key": {
+    "S": "create_redline:allthemodium_sheet",
+    "B": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "create_redline:allthemodium_shaft",
+    "count": 2
+  }
+}

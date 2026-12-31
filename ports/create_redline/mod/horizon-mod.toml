@@ -1,0 +1,16 @@
+id = "create_redline"
+name = "Create: Redline"
+version = "0.1.4"
+description = "Allthemodium, Vibranium and Unobtainium shafts, cogwheels, large cogwheels and gearboxes rated for 1,024 / 4,096 / 16,384 RPM, plus the 3x3 Steam Redliner turbine outputting 4x steam engine SU capacity. Uses Horizon's KINETIC capability and reads Create boilers directly."
+authors = ["Dawnforger"]
+license = "MIT"
+homepage = "https://github.com/Dawnforger/create-redline"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

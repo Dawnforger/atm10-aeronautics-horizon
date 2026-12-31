@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:oak_planks",
+    "create_redline:allthemodium_shaft",
+    "create_redline:allthemodium_sheet",
+    "create_redline:allthemodium_sheet"
+  ],
+  "result": {
+    "id": "create_redline:allthemodium_large_cogwheel",
+    "count": 1
+  }
+}

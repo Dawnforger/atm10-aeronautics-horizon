@@ -1,0 +1,44 @@
+{
+  "mod_id": "lumenlance",
+  "namespaces": [],
+  "steps": [
+    { "action": "command", "cmd": "lumenlance status" },
+    { "action": "assert_message", "contains": "blocks=4 items=15" },
+
+    { "action": "command", "cmd": "fill 0 99 0 12 99 4 minecraft:stone" },
+    { "action": "command", "cmd": "fill 0 100 0 12 103 4 minecraft:air" },
+
+    { "action": "command", "cmd": "setblock 0 100 0 lumenlance:creative_power_cell" },
+    { "action": "assert_block", "x": 0, "y": 100, "z": 0, "contains": "lumenlance:creative_power_cell" },
+    { "action": "command", "cmd": "setblock 1 100 0 lumenlance:emitter[facing=east,active=false]" },
+    { "action": "assert_block", "x": 1, "y": 100, "z": 0, "contains": "lumenlance:emitter" },
+    { "action": "command", "cmd": "setblock 4 100 0 minecraft:stone" },
+    { "action": "command", "cmd": "setblock 8 100 0 lumenlance:orbital_uplink[active=false]" },
+    { "action": "assert_block", "x": 8, "y": 100, "z": 0, "contains": "lumenlance:orbital_uplink" },
+    { "action": "command", "cmd": "setblock 10 100 0 lumenlance:target_designator[facing=north,tracking=false]" },
+    { "action": "assert_block", "x": 10, "y": 100, "z": 0, "contains": "lumenlance:target_designator" },
+
+    { "action": "command", "cmd": "lumenlance equip 1 100 0 resonant emerald advanced" },
+    { "action": "assert_message", "contains": "resonant" },
+    { "action": "command", "cmd": "lumenlance fire 1 100 0 on" },
+    { "action": "assert_message", "contains": "fire=true" },
+    { "action": "wait", "ticks": 10 },
+    { "action": "command", "cmd": "lumenlance fire 1 100 0 off" },
+    { "action": "assert_block", "x": 4, "y": 100, "z": 0, "contains": "minecraft:air" },
+
+    { "action": "command", "cmd": "lumenlance target 8 100 0 6 100 2" },
+    { "action": "assert_message", "contains": "(6,100,2)" },
+    { "action": "command", "cmd": "lumenlance inspect 1 100 0" },
+    { "action": "assert_message", "contains": "Emitter" },
+    { "action": "command", "cmd": "give @p lumenlance:singularity_capacitor 1" },
+    { "action": "assert_inventory", "item": "lumenlance:singularity_capacitor", "min": 1 }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*lumenlance",
+    "panicked at.*lumenlance",
+    "missing texture.*lumenlance",
+    "Missing texture.*lumenlance",
+    "Missing model.*lumenlance",
+    "missing model.*lumenlance"
+  ]
+}

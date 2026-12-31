@@ -1,0 +1,34 @@
+{
+  "beam_loop": {
+    "sounds": [
+      {
+        "name": "lumenlance:beam_loop"
+      }
+    ],
+    "subtitle": "subtitles.lumenlance.beam_loop"
+  },
+  "beam_charge": {
+    "sounds": [
+      {
+        "name": "lumenlance:beam_charge"
+      }
+    ],
+    "subtitle": "subtitles.lumenlance.beam_charge"
+  },
+  "bolt_fire": {
+    "sounds": [
+      {
+        "name": "lumenlance:bolt_fire"
+      }
+    ],
+    "subtitle": "subtitles.lumenlance.bolt_fire"
+  },
+  "bolt_impact": {
+    "sounds": [
+      {
+        "name": "lumenlance:bolt_impact"
+      }
+    ],
+    "subtitle": "subtitles.lumenlance.bolt_impact"
+  }
+}

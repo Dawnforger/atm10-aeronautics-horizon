@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "create_redline:vibranium_large_cogwheel",
+    "create_redline:unobtainium_shaft",
+    "create_redline:unobtainium_sheet",
+    "create_redline:unobtainium_sheet"
+  ],
+  "result": {
+    "id": "create_redline:unobtainium_large_cogwheel",
+    "count": 1
+  }
+}

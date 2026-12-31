@@ -1,0 +1,72 @@
+{
+  "mod_id": "effectgrid",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-2215e686bb80/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":6,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\":"
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "1:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2\",\"Applied 1 effect(s) to Player93151\",\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='[EffectGrid] enabled=true' matched=True seen=['Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151', '[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[EffectGrid] Set columns = 4\",\"[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2\",\"Applied 1 effect(s) to Player93151\",\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_message",
+      "ok": true,
+      "detail": "needle='Set columns = 4' matched=True seen=['Applied 1 effect(s) to Player93151', '[EffectGrid] Set columns = 4', '[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[EffectGrid] Effect Grid hidden\",\"[EffectGrid] Set columns = 4\",\"[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2\",\"Applied 1 effect(s) to Player93151\",\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_message",
+      "ok": true,
+      "detail": "needle='Effect Grid hidden' matched=True seen=['[EffectGrid] Effect Grid hidden', '[EffectGrid] Set columns = 4', '[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[EffectGrid] Config reset to defaults\",\"[EffectGrid] Effect Grid hidden\",\"[EffectGrid] Set columns = 4\",\"[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2\",\"Applied 1 effect(s) to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_message",
+      "ok": true,
+      "detail": "needle='reset to defaults' matched=True seen=['[EffectGrid] Effect Grid hidden', '[EffectGrid] Set columns = 4', '[EffectGrid] enabled=true hide_vanilla=true anchor=TOP_RIGHT offset=(-4, 4) scale=1.00x active=2', 'Applied 1 effect(s) to Player93151', 'Applied 1 effect(s) to Player93151']"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Removed every effect from Player93151\"],\"ok\":true}"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/a621a4bb1fcb42fc\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4713 images in 4522 places (191 repeats share one)\nHorizon: block sprites: 1323 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.44s\nload pack tables: 2.53s\nload items: 2.71s\nHorizon: resources loaded in 2.8s; 37840 block states, 1686 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-effectgrid-50256-52888.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=443544 features=04812e packs=47a5b5 resources=19044b defaults=2a985b recipes=970d90\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 682.470138ms\nHorizon: live features ready in 740.012008ms\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 5.24
+}

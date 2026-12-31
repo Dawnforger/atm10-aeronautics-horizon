@@ -1,0 +1,17 @@
+{
+  "port_id": "create_redline",
+  "pkg_id": "create_redline",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 85,
+  "tests_summary": "13/13 logic + 2/2 FakeHost SDK tests; 38/38 live headless steps passed (log_errors=[]); tex=100% ok=True arr=0; MIT LICENSE bundled",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/create_redline.hmod",
+  "gaps": [
+    "create_rs 0.1.10 uses an internal kinetic solver capped at 256 RPM and does not yet expose horizon:kinetic; Create: Redline exposes horizon:kinetic cleanly for future interop without forking create_rs",
+    "Steam Redliner checks create:fluid_tank (3x3x3), create:blaze_burner[blaze=seething] (9x), and create:steam_engine conflicts directly; water-level drain awaits create_rs exposing horizon:fluid",
+    "Tiered Create belts, Create Ponder scenes, and JEI/EMI recipe plugins are not yet ported",
+    "Standalone recipes use vanilla-compatible ingredients so standalone atm10a-test boots cleanly without requiring allthemodium/create jars"
+  ]
+}

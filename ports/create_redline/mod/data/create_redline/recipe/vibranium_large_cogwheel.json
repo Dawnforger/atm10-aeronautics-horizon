@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "create_redline:allthemodium_large_cogwheel",
+    "create_redline:vibranium_shaft",
+    "create_redline:vibranium_sheet",
+    "create_redline:vibranium_sheet"
+  ],
+  "result": {
+    "id": "create_redline:vibranium_large_cogwheel",
+    "count": 1
+  }
+}

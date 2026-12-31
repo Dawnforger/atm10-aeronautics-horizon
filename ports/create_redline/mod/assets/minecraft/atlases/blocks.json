@@ -1,0 +1,112 @@
+{
+  "sources": [
+    {
+      "type": "single",
+      "resource": "create_redline:block/turbine_plate"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/turbine_copper"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/turbine_brass"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/turbine_brass_block"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/turbine_axis"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/turbine_axis_top"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/allthemodium_plate"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/allthemodium_shaft_side"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/allthemodium_shaft_end"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/allthemodium_cog"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/allthemodium_gearbox_open"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/allthemodium_gearbox_closed"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:item/allthemodium_sheet"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/vibranium_plate"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/vibranium_shaft_side"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/vibranium_shaft_end"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/vibranium_cog"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/vibranium_gearbox_open"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/vibranium_gearbox_closed"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:item/vibranium_sheet"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/unobtainium_plate"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/unobtainium_shaft_side"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/unobtainium_shaft_end"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/unobtainium_cog"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/unobtainium_gearbox_open"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:block/unobtainium_gearbox_closed"
+    },
+    {
+      "type": "single",
+      "resource": "create_redline:item/unobtainium_sheet"
+    }
+  ]
+}

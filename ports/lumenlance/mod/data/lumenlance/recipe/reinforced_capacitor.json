@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GBG",
+    "BXB",
+    "GBG"
+  ],
+  "key": {
+    "G": "#c:ingots/gold",
+    "B": "#c:storage_blocks/redstone",
+    "X": "lumenlance:basic_capacitor"
+  },
+  "result": {
+    "id": "lumenlance:reinforced_capacitor",
+    "count": 1
+  }
+}

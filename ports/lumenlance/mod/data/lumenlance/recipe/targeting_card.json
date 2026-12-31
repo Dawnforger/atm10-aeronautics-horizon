@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:compass",
+    "#c:dusts/redstone",
+    "#c:gems/quartz"
+  ],
+  "result": {
+    "id": "lumenlance:targeting_card",
+    "count": 1
+  }
+}

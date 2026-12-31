@@ -1,0 +1,58 @@
+{
+  "mod_id": "create_redline",
+  "namespaces": [],
+  "steps": [
+    { "action": "command", "cmd": "redline status" },
+    { "action": "assert_message", "contains": "blocks=14 items=16" },
+    { "action": "command", "cmd": "redline give_turbine unobtainium" },
+    { "action": "assert_message", "contains": "8192 RPM" },
+
+    { "action": "command", "cmd": "fill 0 99 0 15 99 0 minecraft:stone" },
+    { "action": "command", "cmd": "fill 0 100 0 15 100 0 minecraft:air" },
+
+    { "action": "command", "cmd": "setblock 0 100 0 create_redline:allthemodium_shaft[axis=x,glow=0]" },
+    { "action": "assert_block", "x": 0, "y": 100, "z": 0, "contains": "create_redline:allthemodium_shaft" },
+    { "action": "command", "cmd": "setblock 1 100 0 create_redline:allthemodium_cogwheel[axis=y,glow=0]" },
+    { "action": "assert_block", "x": 1, "y": 100, "z": 0, "contains": "create_redline:allthemodium_cogwheel" },
+    { "action": "command", "cmd": "setblock 2 100 0 create_redline:allthemodium_large_cogwheel[axis=y,glow=0]" },
+    { "action": "assert_block", "x": 2, "y": 100, "z": 0, "contains": "create_redline:allthemodium_large_cogwheel" },
+    { "action": "command", "cmd": "setblock 3 100 0 create_redline:allthemodium_gearbox[axis=y,glow=0]" },
+    { "action": "assert_block", "x": 3, "y": 100, "z": 0, "contains": "create_redline:allthemodium_gearbox" },
+
+    { "action": "command", "cmd": "setblock 4 100 0 create_redline:vibranium_shaft[axis=x,glow=2]" },
+    { "action": "assert_block", "x": 4, "y": 100, "z": 0, "contains": "create_redline:vibranium_shaft" },
+    { "action": "command", "cmd": "setblock 5 100 0 create_redline:vibranium_cogwheel[axis=y,glow=3]" },
+    { "action": "assert_block", "x": 5, "y": 100, "z": 0, "contains": "create_redline:vibranium_cogwheel" },
+    { "action": "command", "cmd": "setblock 6 100 0 create_redline:vibranium_large_cogwheel[axis=y,glow=4]" },
+    { "action": "assert_block", "x": 6, "y": 100, "z": 0, "contains": "create_redline:vibranium_large_cogwheel" },
+    { "action": "command", "cmd": "setblock 7 100 0 create_redline:vibranium_gearbox[axis=y,glow=4]" },
+    { "action": "assert_block", "x": 7, "y": 100, "z": 0, "contains": "create_redline:vibranium_gearbox" },
+
+    { "action": "command", "cmd": "setblock 8 100 0 create_redline:unobtainium_shaft[axis=x,glow=6]" },
+    { "action": "assert_block", "x": 8, "y": 100, "z": 0, "contains": "create_redline:unobtainium_shaft" },
+    { "action": "command", "cmd": "setblock 9 100 0 create_redline:unobtainium_cogwheel[axis=y,glow=6]" },
+    { "action": "assert_block", "x": 9, "y": 100, "z": 0, "contains": "create_redline:unobtainium_cogwheel" },
+    { "action": "command", "cmd": "setblock 10 100 0 create_redline:unobtainium_large_cogwheel[axis=y,glow=6]" },
+    { "action": "assert_block", "x": 10, "y": 100, "z": 0, "contains": "create_redline:unobtainium_large_cogwheel" },
+    { "action": "command", "cmd": "setblock 11 100 0 create_redline:unobtainium_gearbox[axis=y,glow=6]" },
+    { "action": "assert_block", "x": 11, "y": 100, "z": 0, "contains": "create_redline:unobtainium_gearbox" },
+
+    { "action": "command", "cmd": "setblock 13 102 0 create_redline:steam_redliner[facing=north,rotor=unobtainium,running=false]" },
+    { "action": "assert_block", "x": 13, "y": 102, "z": 0, "contains": "create_redline:steam_redliner" },
+
+    { "action": "command", "cmd": "redline inspect 13 102 0" },
+    { "action": "assert_message", "contains": "Steam Redliner" },
+
+    { "action": "command", "cmd": "clear @p create_redline:allthemodium_shaft" },
+    { "action": "command", "cmd": "loot give @p mine 0 100 0 minecraft:netherite_pickaxe" },
+    { "action": "assert_inventory", "item": "create_redline:allthemodium_shaft", "min": 1 }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*create_redline",
+    "panicked at.*create_redline",
+    "missing texture.*create_redline",
+    "Missing texture.*create_redline",
+    "Missing model.*create_redline",
+    "missing model.*create_redline"
+  ]
+}

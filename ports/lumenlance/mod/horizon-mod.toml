@@ -1,0 +1,16 @@
+id = "lumenlance"
+name = "Lumen Lance"
+version = "0.5.0"
+description = "FE-powered beam emitters with swappable capacitors, lenses, and filters (Channel, Pulse, Projectile modes), Orbital Uplink strikes, Target Designator lasers, waypoint beacons, custom WGSL beam rendering, and interactive control screens."
+authors = ["Dawnforger"]
+license = "MIT"
+homepage = "https://github.com/Dawnforger/lumenlance"
+api = "0.2"
+side = "both"
+capabilities = ["registries"]
+namespaces = []
+
+[native]
+game = "26.4.1"
+horizon = "0342a42bd8279d6d5ba4b06ef6f3271b797f5667"
+mixins = "4b21053b491513f3991272cca1898e39889de06c"

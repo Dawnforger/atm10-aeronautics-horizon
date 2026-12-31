@@ -1,0 +1,202 @@
+{
+  "mod_id": "create_redline",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-cd62bb062ae9/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":12,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Redline] blocks=14 items=16 nodes=0 caps=1024/4096/16384 strict=true turbine=393216SU\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='blocks=14 items=16' matched=True seen=['[Redline] blocks=14 items=16 nodes=0 caps=1024/4096/16384 strict=true turbine=393216SU', '[Redline] blocks=14 items=16 nodes=0 caps=1024/4096/16384 strict=true turbine=393216SU']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Redline] Steam Redliner (Unobtainium) rated 8192 RPM / 393216 SU\"],\"ok\":true}"
+    },
+    {
+      "step": "3:assert_message",
+      "ok": true,
+      "detail": "needle='8192 RPM' matched=True seen=['[Redline] blocks=14 items=16 nodes=0 caps=1024/4096/16384 strict=true turbine=393216SU', '[Redline] blocks=14 items=16 nodes=0 caps=1024/4096/16384 strict=true turbine=393216SU', '[Redline] Steam Redliner (Unobtainium) rated 8192 RPM / 393216 SU', '[Redline] Steam Redliner (Unobtainium) rated 8192 RPM / 393216 SU', '[Redline] blocks=14 items=16 nodes=0 caps=1024/4096/16384 strict=true turbine=393216SU']"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 16 block(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "5:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:allthemodium_shaft\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"create_redline:allthemodium_shaft[axis=x,glow=0]\"}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:allthemodium_cogwheel\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"create_redline:allthemodium_cogwheel[axis=y,glow=0]\"}"
+    },
+    {
+      "step": "10:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 2, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "11:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:allthemodium_large_cogwheel\",\"loaded\":true,\"pos\":[2,100,0],\"state\":\"create_redline:allthemodium_large_cogwheel[axis=y,glow=0]\"}"
+    },
+    {
+      "step": "12:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 3, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "13:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:allthemodium_gearbox\",\"loaded\":true,\"pos\":[3,100,0],\"state\":\"create_redline:allthemodium_gearbox[axis=y,glow=0]\"}"
+    },
+    {
+      "step": "14:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "15:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:vibranium_shaft\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"create_redline:vibranium_shaft[axis=x,glow=2]\"}"
+    },
+    {
+      "step": "16:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 5, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "17:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:vibranium_cogwheel\",\"loaded\":true,\"pos\":[5,100,0],\"state\":\"create_redline:vibranium_cogwheel[axis=y,glow=3]\"}"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 6, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:vibranium_large_cogwheel\",\"loaded\":true,\"pos\":[6,100,0],\"state\":\"create_redline:vibranium_large_cogwheel[axis=y,glow=4]\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 7, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:vibranium_gearbox\",\"loaded\":true,\"pos\":[7,100,0],\"state\":\"create_redline:vibranium_gearbox[axis=y,glow=4]\"}"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:unobtainium_shaft\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"create_redline:unobtainium_shaft[axis=x,glow=6]\"}"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 9, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:unobtainium_cogwheel\",\"loaded\":true,\"pos\":[9,100,0],\"state\":\"create_redline:unobtainium_cogwheel[axis=y,glow=6]\"}"
+    },
+    {
+      "step": "26:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "27:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:unobtainium_large_cogwheel\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"create_redline:unobtainium_large_cogwheel[axis=y,glow=6]\"}"
+    },
+    {
+      "step": "28:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 11, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "29:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:unobtainium_gearbox\",\"loaded\":true,\"pos\":[11,100,0],\"state\":\"create_redline:unobtainium_gearbox[axis=y,glow=6]\"}"
+    },
+    {
+      "step": "30:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 13, 102, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "31:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"create_redline:steam_redliner\",\"loaded\":true,\"pos\":[13,102,0],\"state\":\"create_redline:steam_redliner[facing=north,rotor=unobtainium,running=false]\"}"
+    },
+    {
+      "step": "32:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[Redline] Steam Redliner (Unobtainium) @ (13,102,0) \u2014 No Create fluid tank behind turbine | 0 RPM | 0 SU\"],\"ok\":true}"
+    },
+    {
+      "step": "33:assert_message",
+      "ok": true,
+      "detail": "needle='Steam Redliner' matched=True seen=['Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 16 block(s)', '[Redline] Steam Redliner (Unobtainium) rated 8192 RPM / 393216 SU', '[Redline] blocks=14 items=16 nodes=0 caps=1024/4096/16384 strict=true turbine=393216SU']"
+    },
+    {
+      "step": "34:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No items were found on player Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "35:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Dropped 1 [Allthemodium Shaft] from loot table create_redline:blocks/allthemodium_shaft\"],\"ok\":true}"
+    },
+    {
+      "step": "36:assert_inventory",
+      "ok": true,
+      "detail": "create_redline:allthemodium_shaft count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"create"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/a8876b3dd3d4a6e7\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4740 images in 4549 places (191 repeats share one)\nHorizon: block sprites: 1347 layers at 64 px (largest 64 px, budget 256 MiB)\nload core tables: 2.20s\nload pack tables: 2.29s\nload items: 2.44s\nHorizon: resources loaded in 2.5s; 38138 block states, 1702 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-create_redline-60031-68182.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: network recipes key: mods=3e8a96 features=ed8377 packs=555b49 resources=694876 defaults=804f50 recipes=191d8c\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: worldgen data loaded in 695.82996ms\nHorizon: live features ready in 754.683415ms\nHorizon: network recipes key: mods=17ff7a features=7c998f packs=24ff22 resources=b6ed65 defaults=363567 recipes=2489ec\nHorizon: the network recipes are built (36 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 11.08
+}

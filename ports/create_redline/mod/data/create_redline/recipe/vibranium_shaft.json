@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "S",
+    "B",
+    "S"
+  ],
+  "key": {
+    "S": "create_redline:vibranium_sheet",
+    "B": "create_redline:allthemodium_shaft"
+  },
+  "result": {
+    "id": "create_redline:vibranium_shaft",
+    "count": 2
+  }
+}

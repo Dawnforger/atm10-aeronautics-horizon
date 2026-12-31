@@ -1,0 +1,27 @@
+{
+  "template": "minecraft:iron_block",
+  "item": true,
+  "properties": {
+    "hardness": 5.0,
+    "explosion_resistance": 12.0,
+    "sounds": "minecraft:netherite_block",
+    "requires_tool": true
+  },
+  "state_properties": {
+    "active": {
+      "type": "boolean"
+    }
+  },
+  "default_state": {
+    "active": "false"
+  },
+  "state_light": {
+    "properties": [
+      "active"
+    ],
+    "values": {
+      "false": 2,
+      "true": 15
+    }
+  }
+}

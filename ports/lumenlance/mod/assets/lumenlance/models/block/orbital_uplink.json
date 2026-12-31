@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "lumenlance:block/orbital_uplink_top",
+    "side": "lumenlance:block/orbital_uplink_side"
+  }
+}

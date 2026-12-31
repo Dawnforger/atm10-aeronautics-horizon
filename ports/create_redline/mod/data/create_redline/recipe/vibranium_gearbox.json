@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " S ",
+    "SGS",
+    " S "
+  ],
+  "key": {
+    "S": "create_redline:vibranium_shaft",
+    "G": "create_redline:allthemodium_gearbox"
+  },
+  "result": {
+    "id": "create_redline:vibranium_gearbox",
+    "count": 1
+  }
+}

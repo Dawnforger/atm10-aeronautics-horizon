@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "front": "lumenlance:block/target_designator_front",
+    "side": "lumenlance:block/target_designator_side",
+    "top": "lumenlance:block/target_designator_side",
+    "bottom": "lumenlance:block/target_designator_side",
+    "particle": "lumenlance:block/target_designator_side"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "mod_id": "lumenlance",
+  "client": "/home/dawn/.local/share/horizon-launcher/versions/native-0342a42-03b8c4e0b4ad/horizon-client",
+  "resources": "/home/dawn/.local/share/horizon-launcher/versions/nightly-2026-12-25-0342a42/.local/horizon-client/26.4.1",
+  "dev_mods": [],
+  "ok": true,
+  "steps": [
+    {
+      "step": "wait-ready",
+      "ok": true,
+      "detail": "{\"block_entities\":0,\"border\":{\"center\":[0.0,0.0],\"size\":59999968.0},\"carts\":[],\"chunks\":117,\"creative\":true,\"day_time\":11,\"debug\":{\"advanced_tooltips\":false,\"chunk_borders\":false,\"clipboard\":null,\"hitboxes\":false,\"overlay\":false,\"pause_menu\":true,\"pause_on_lost_focus\":true},\"destroying\":[],\"dimension\":\"minecraft:overworld\",\"dirty_light\":0,\"display\":null,\"fangs_vertices\":0,\"fight\":{\"alive_crystals\""
+    },
+    {
+      "step": "0:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LumenLance] blocks=4 items=15 emitters=0 uplinks=0 designators=0 bolts=0 strikes=0\"],\"ok\":true}"
+    },
+    {
+      "step": "1:assert_message",
+      "ok": true,
+      "detail": "needle='blocks=4 items=15' matched=True seen=['[LumenLance] blocks=4 items=15 emitters=0 uplinks=0 designators=0 bolts=0 strikes=0', '[LumenLance] blocks=4 items=15 emitters=0 uplinks=0 designators=0 bolts=0 strikes=0']"
+    },
+    {
+      "step": "2:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Successfully filled 65 block(s)\"],\"ok\":true}"
+    },
+    {
+      "step": "3:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"No blocks were filled\"],\"ok\":true}"
+    },
+    {
+      "step": "4:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 0, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "5:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"lumenlance:creative_power_cell\",\"loaded\":true,\"pos\":[0,100,0],\"state\":\"lumenlance:creative_power_cell\"}"
+    },
+    {
+      "step": "6:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 1, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "7:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"lumenlance:emitter\",\"loaded\":true,\"pos\":[1,100,0],\"state\":\"lumenlance:emitter[active=false,facing=east]\"}"
+    },
+    {
+      "step": "8:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 4, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "9:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 8, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "10:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"lumenlance:orbital_uplink\",\"loaded\":true,\"pos\":[8,100,0],\"state\":\"lumenlance:orbital_uplink[active=false]\"}"
+    },
+    {
+      "step": "11:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Changed the block at 10, 100, 0\"],\"ok\":true}"
+    },
+    {
+      "step": "12:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"lumenlance:target_designator\",\"loaded\":true,\"pos\":[10,100,0],\"state\":\"lumenlance:target_designator[facing=north,tracking=false]\"}"
+    },
+    {
+      "step": "13:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LumenLance] Equipped cap=resonant lens=emerald filter=advanced\"],\"ok\":true}"
+    },
+    {
+      "step": "14:assert_message",
+      "ok": true,
+      "detail": "needle='resonant' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 65 block(s)', '[LumenLance] blocks=4 items=15 emitters=0 uplinks=0 designators=0 bolts=0 strikes=0']"
+    },
+    {
+      "step": "15:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LumenLance] Emitter fire=true\"],\"ok\":true}"
+    },
+    {
+      "step": "16:assert_message",
+      "ok": true,
+      "detail": "needle='fire=true' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 65 block(s)', '[LumenLance] blocks=4 items=15 emitters=0 uplinks=0 designators=0 bolts=0 strikes=0']"
+    },
+    {
+      "step": "17:wait",
+      "ok": true,
+      "detail": "slept 1.0s"
+    },
+    {
+      "step": "18:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LumenLance] Emitter fire=false\"],\"ok\":true}"
+    },
+    {
+      "step": "19:assert_block",
+      "ok": true,
+      "detail": "{\"block\":\"minecraft:air\",\"loaded\":true,\"pos\":[4,100,0],\"state\":\"minecraft:air\"}"
+    },
+    {
+      "step": "20:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LumenLance] Uplink target set to (6,100,2)\"],\"ok\":true}"
+    },
+    {
+      "step": "21:assert_message",
+      "ok": true,
+      "detail": "needle='(6,100,2)' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 65 block(s)', '[LumenLance] blocks=4 items=15 emitters=0 uplinks=0 designators=0 bolts=0 strikes=0']"
+    },
+    {
+      "step": "22:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"[LumenLance] Emitter @ (1,100,0) cap=resonant lens=emerald mode=channel r=2 L=24 FE=4000000/4000000 firing=false\"],\"ok\":true}"
+    },
+    {
+      "step": "23:assert_message",
+      "ok": true,
+      "detail": "needle='Emitter' matched=True seen=['Changed the block at 1, 100, 0', 'Changed the block at 0, 100, 0', 'No blocks were filled', 'Successfully filled 65 block(s)', '[LumenLance] blocks=4 items=15 emitters=0 uplinks=0 designators=0 bolts=0 strikes=0']"
+    },
+    {
+      "step": "24:command",
+      "ok": true,
+      "detail": "{\"chat\":[\"Gave 1 [Singularity Capacitor] to Player93151\"],\"ok\":true}"
+    },
+    {
+      "step": "25:assert_inventory",
+      "ok": true,
+      "detail": "lumenlance:singularity_capacitor count=1 (need>=1) raw={\"armor\":[{\"item\":null,\"part\":\"head\",\"slot\":560},{\"item\":null,\"part\":\"chest\",\"slot\":561},{\"item\":null,\"part\":\"legs\",\"slot\":562},{\"item\":null,\"part\":\"feet\",\"slot\":563}],\"carried\":null,\"counts\":{\"lumenl"
+    }
+  ],
+  "log_errors": [],
+  "log_tail": "Horizon 0.1.0\nHorizon: starting the tick's helper threads\nHorizon: content from 2 mod(s) in /home/dawn/.local/share/horizon/instances/atm10a-test/.horizon-cache/mod-content/e0792ce3ca635f17\nHorizon: ignoring minecraft:ambient_entity_effect: no such vanilla particle in this version\nHorizon: HUD atlas packing: 4739 images in 4548 places (191 repeats share one)\nHorizon: block sprites: 1331 layers at 64 px (largest 64 px, budget 256 MiB)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nload core tables: 2.25s\nload pack tables: 2.33s\nload items: 2.47s\nHorizon: resources loaded in 2.5s; 37867 block states, 1705 items, 68 biomes; 31 worker threads\nHorizon: control socket /tmp/hzn-hl-lumenlance-62234-11829.sock\nHorizon: the server thread is pinned to CPUs [0, 16]\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: lumenlance:beam_piercing\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nCouldn't load tag minecraft:bypasses_armor as it is missing following references: lumenlance:beam_piercing\nCouldn't load tag minecraft:bypasses_shield as it is missing following references: #minecraft:bypasses_armor\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: network recipes key: mods=aab0fd features=b38977 packs=0d0f1b resources=cee90b defaults=7c2979 recipes=32ccb9\nHorizon: the network recipes are built (0 pack files, inert packs: true)\nHorizon: damage tag minecraft:bypasses_armor has unresolved required entries\nHorizon: damage tag minecraft:bypasses_shield has unresolved required entries\nHorizon: worldgen data loaded in 592.451442ms\nHorizon: live features ready in 650.565017ms\nHorizon: network recipes key: mods=57beca features=b027e0 packs=e4f505 resources=769795 defaults=8dbd1e recipes=affb01\nHorizon: the network recipes are built (21 pack files, inert packs: false)\nSelecting global world spawn...\nController reader started: 0 connected\nHorizon: conn 1's leave was dropped; the hub keeps its guest until a duplicate login replaces it",
+  "elapsed_s": 8.77
+}

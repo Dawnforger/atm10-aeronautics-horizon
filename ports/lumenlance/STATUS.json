@@ -1,0 +1,17 @@
+{
+  "port_id": "lumenlance",
+  "pkg_id": "lumenlance",
+  "mode": "native",
+  "asset_policy": "PERMISSIVE_EXTRACT",
+  "status": "verified",
+  "parity_pct": 88,
+  "tests_summary": "12/12 logic, 1/1 SDK, 27/27 headless, 100% texture audit (blk=4/4 itm=19/19 arr=0), 144238 bytes, sha256 5716b6b0436284f7dc5c0b6ccd476b035298c444eed7819a63f29065d355de6b",
+  "headless": "pass",
+  "hmod_path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/lumenlance.hmod",
+  "gaps": [
+    "Create Aeronautics / Sable sub-level airship mounting and recoil physics absent on Horizon 0342a42",
+    "Emitter/Uplink use custom mod_screen UIs (tier cyclers, sliders, roles, filter presets) rather than physical chest-slot container menus",
+    "Collected drops currently spawn safely above the emitter; adjacent container insertion awaits wiring into horizon:item capability",
+    "Ponder scenes and JEI info pages not ported; ATM10 conditional recipes omitted for standalone test compatibility"
+  ]
+}

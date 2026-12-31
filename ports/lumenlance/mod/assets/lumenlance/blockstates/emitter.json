@@ -1,0 +1,27 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "lumenlance:block/emitter"
+    },
+    "facing=south": {
+      "model": "lumenlance:block/emitter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "lumenlance:block/emitter",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "lumenlance:block/emitter",
+      "y": 90
+    },
+    "facing=up": {
+      "model": "lumenlance:block/emitter",
+      "x": -90
+    },
+    "facing=down": {
+      "model": "lumenlance:block/emitter",
+      "x": 90
+    }
+  }
+}

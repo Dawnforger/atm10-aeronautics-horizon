@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "  Q",
+    " C ",
+    "C  "
+  ],
+  "key": {
+    "Q": "#c:gems/quartz",
+    "C": "#c:ingots/copper"
+  },
+  "result": {
+    "id": "lumenlance:lumen_tuner",
+    "count": 1
+  }
+}

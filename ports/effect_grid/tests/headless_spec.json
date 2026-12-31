@@ -1,0 +1,23 @@
+{
+  "mod_id": "effectgrid",
+  "namespaces": [],
+  "steps": [
+    { "action": "command", "cmd": "effect give @p minecraft:speed 30 1" },
+    { "action": "command", "cmd": "effect give @p minecraft:poison 20 0" },
+    { "action": "command", "cmd": "effectgrid status" },
+    { "action": "assert_message", "contains": "[EffectGrid] enabled=true" },
+    { "action": "command", "cmd": "effectgrid set columns 4" },
+    { "action": "assert_message", "contains": "Set columns = 4" },
+    { "action": "command", "cmd": "effectgrid toggle" },
+    { "action": "assert_message", "contains": "Effect Grid hidden" },
+    { "action": "command", "cmd": "effectgrid reset" },
+    { "action": "assert_message", "contains": "reset to defaults" },
+    { "action": "command", "cmd": "effect clear @p" }
+  ],
+  "forbidden_log_patterns": [
+    "failed to load mod.*effectgrid",
+    "panicked at.*effectgrid",
+    "missing texture.*effectgrid",
+    "Missing texture.*effectgrid"
+  ]
+}
