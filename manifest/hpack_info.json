@@ -1,0 +1,21 @@
+{
+  "id": "atm10_aeronautics",
+  "name": "ATM10 Aeronautics",
+  "version": "0.5.0-alpha.1",
+  "game": "26.4.1",
+  "file": "atm10_aeronautics-0.5.0-alpha.1.hpack",
+  "path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/atm10_aeronautics-0.5.0-alpha.1.hpack",
+  "size": 64461,
+  "sha256": "eda0700a51f1e0d9d97ff9f427b32c67fc66061dc54c35b0acd273f117e127a3",
+  "mods_total": 300,
+  "mods_ours": 173,
+  "mods_registry": 127,
+  "skipped": [
+    [
+      "undergarden",
+      "disabled"
+    ]
+  ],
+  "draft_pr": 4611,
+  "draft_pr_url": "https://github.com/horizon-rust/horizon-mods/pull/4611"
+}

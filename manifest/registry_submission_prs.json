@@ -1,0 +1,697 @@
+{
+  "1": {
+    "batch": 1,
+    "branch": "submit/atm10a-batch-01",
+    "mods": [
+      "advanced_ae",
+      "ae2ct",
+      "ae2importexportcard"
+    ],
+    "pr": 4553,
+    "title": "Add Advanced AE, AE2:Crafting Tree, AE2 Import Export Card 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4553"
+  },
+  "10": {
+    "batch": 10,
+    "branch": "submit/atm10a-batch-10",
+    "mods": [
+      "createstockbridge",
+      "createthrusters_bundled",
+      "functionalstoragecreateaero"
+    ],
+    "pr": 4562,
+    "title": "Add Create Stock Bridge, Create Gadgets & Gizmos Bundled, Functional Storage Create & Aero 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4562"
+  },
+  "11": {
+    "batch": 11,
+    "branch": "submit/atm10a-batch-11",
+    "mods": [
+      "jumpboat",
+      "numismatics",
+      "rechiseledcreate"
+    ],
+    "pr": 4563,
+    "title": "Add Jumpy Boats, Create: Numismatics, Rechiseled: Create 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4563"
+  },
+  "12": {
+    "batch": 12,
+    "branch": "submit/atm10a-batch-12",
+    "mods": [
+      "simulatedcoasters",
+      "sophisticatedstoragecreateintegration",
+      "struts"
+    ],
+    "pr": 4564,
+    "title": "Add Create: Coasters Simulated, Sophisticated Storage Create Integration, Strut Your Stuff 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4564"
+  },
+  "13": {
+    "batch": 13,
+    "branch": "submit/atm10a-batch-13",
+    "mods": [
+      "allthecompressed",
+      "allthemodium",
+      "alltheores"
+    ],
+    "pr": 4565,
+    "title": "Add AllTheCompressed, Allthemodium, AllTheOres 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4565"
+  },
+  "14": {
+    "batch": 14,
+    "branch": "submit/atm10a-batch-14",
+    "mods": [
+      "allthetweaks",
+      "almostunified",
+      "atmcompat"
+    ],
+    "pr": 4566,
+    "title": "Add AllTheTweaks, AlmostUnified, ATM: Compat 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4566"
+  },
+  "15": {
+    "batch": 15,
+    "branch": "submit/atm10a-batch-15",
+    "mods": [
+      "aether",
+      "apotheosis_horizon",
+      "apothic_attributes"
+    ],
+    "pr": 4567,
+    "title": "Add The Aether, Apotheosis, Apothic Attributes 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4567"
+  },
+  "16": {
+    "batch": 16,
+    "branch": "submit/atm10a-batch-16",
+    "mods": [
+      "attributefix",
+      "cataclysm",
+      "forbidden_arcanus"
+    ],
+    "pr": 4568,
+    "title": "Add AttributeFix, L_Ender's Cataclysm 1.21.1, Forbidden Arcanus 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4568"
+  },
+  "17": {
+    "batch": 17,
+    "branch": "submit/atm10a-batch-17",
+    "mods": [
+      "hellish_trials",
+      "mcwbridges",
+      "mcwfurnitures"
+    ],
+    "pr": 4569,
+    "title": "Add Hellish Trials, Macaw's Bridges, Macaw's Furniture 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4569"
+  },
+  "18": {
+    "batch": 18,
+    "branch": "submit/atm10a-batch-18",
+    "mods": [
+      "mcwholidays",
+      "mcwlights",
+      "mcwroofs"
+    ],
+    "pr": 4570,
+    "title": "Add Macaw's Holidays, Macaw's Lights and Lamps, Macaw's Roofs 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4570"
+  },
+  "19": {
+    "batch": 19,
+    "branch": "submit/atm10a-batch-19",
+    "mods": [
+      "mcwstairs",
+      "mcwwindows",
+      "botanypotsmystical"
+    ],
+    "pr": 4571,
+    "title": "Add Macaw's Stairs and Balconies, Macaw's Windows, BotanyPots-Mystical 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4571"
+  },
+  "2": {
+    "batch": 2,
+    "branch": "submit/atm10a-batch-02",
+    "mods": [
+      "ae2netanalyser",
+      "ae2wtlib",
+      "aeinfinitybooster"
+    ],
+    "pr": 4554,
+    "title": "Add AE2NetworkAnalyzer, AE2WTLib, AEInfinityBooster 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4554"
+  },
+  "20": {
+    "batch": 20,
+    "branch": "submit/atm10a-batch-20",
+    "mods": [
+      "botanytrees",
+      "modularbees",
+      "productivebees"
+    ],
+    "pr": 4572,
+    "title": "Add BotanyTrees, ModularBees, Productive Bees 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4572"
+  },
+  "21": {
+    "batch": 21,
+    "branch": "submit/atm10a-batch-21",
+    "mods": [
+      "productivemetalworks",
+      "productivetrees",
+      "enderrf"
+    ],
+    "pr": 4573,
+    "title": "Add Productive Metalworks, Productive Trees, Ender Storage: Energy 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4573"
+  },
+  "22": {
+    "batch": 22,
+    "branch": "submit/atm10a-batch-22",
+    "mods": [
+      "extrastorage",
+      "fuelgoeshere",
+      "mekanisticrouters"
+    ],
+    "pr": 4574,
+    "title": "Add ExtraStorage, Fuel Goes Here, Mekanistic Routers 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4574"
+  },
+  "23": {
+    "batch": 23,
+    "branch": "submit/atm10a-batch-23",
+    "mods": [
+      "oritechsablecompat",
+      "oritechthings",
+      "refinedstorage_mekanism_integration"
+    ],
+    "pr": 4575,
+    "title": "Add Oritech-Sable Compat, Oritech Things, Refined Storage - Mekanism Integration alpha",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4575"
+  },
+  "24": {
+    "batch": 24,
+    "branch": "submit/atm10a-batch-24",
+    "mods": [
+      "solargeneration",
+      "wirelesschargers",
+      "ftbchunks"
+    ],
+    "pr": 4576,
+    "title": "Add SolarGeneration, Wireless Chargers, FTB Chunks 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4576"
+  },
+  "25": {
+    "batch": 25,
+    "branch": "submit/atm10a-batch-25",
+    "mods": [
+      "ftbessentials",
+      "ftbfiltersystem",
+      "ftbquests"
+    ],
+    "pr": 4577,
+    "title": "Add FTB Essentials, FTB Filter System, FTB Quests 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4577"
+  },
+  "26": {
+    "batch": 26,
+    "branch": "submit/atm10a-batch-26",
+    "mods": [
+      "ftbranks",
+      "ftbteams",
+      "ftbultimine"
+    ],
+    "pr": 4578,
+    "title": "Add FTB Ranks, FTB Teams, FTB Ultimine 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4578"
+  },
+  "27": {
+    "batch": 27,
+    "branch": "submit/atm10a-batch-27",
+    "mods": [
+      "sophisticatedbackpacks",
+      "sophisticateditemactions",
+      "sophisticatedstorage"
+    ],
+    "pr": 4579,
+    "title": "Add Sophisticated Backpacks, Sophisticated Item Actions, Sophisticated Storage 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4579"
+  },
+  "28": {
+    "batch": 28,
+    "branch": "submit/atm10a-batch-28",
+    "mods": [
+      "tempad",
+      "trashcans_horizon",
+      "trashslot"
+    ],
+    "pr": 4580,
+    "title": "Add Tempad, Trash Cans, TrashSlot 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4580"
+  },
+  "29": {
+    "batch": 29,
+    "branch": "submit/atm10a-batch-29",
+    "mods": [
+      "waystones",
+      "waystonessable",
+      "domum_ornamentum"
+    ],
+    "pr": 4581,
+    "title": "Add Waystones, WaystonesSable, Domum Ornamentum 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4581"
+  },
+  "3": {
+    "batch": 3,
+    "branch": "submit/atm10a-batch-03",
+    "mods": [
+      "expandedae",
+      "megacells",
+      "merequester"
+    ],
+    "pr": 4555,
+    "title": "Add Expanded AE, MEGA Cells, ME Requester alpha",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4555"
+  },
+  "30": {
+    "batch": 30,
+    "branch": "submit/atm10a-batch-30",
+    "mods": [
+      "moogs_end_structures",
+      "moogs_soaring_structures",
+      "moogs_voyager_structures"
+    ],
+    "pr": 4582,
+    "title": "Add MoogsEndStructures, Moog's Soaring Structures, Moog's Voyager Structures 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4582"
+  },
+  "31": {
+    "batch": 31,
+    "branch": "submit/atm10a-batch-31",
+    "mods": [
+      "structory_towers",
+      "structurize",
+      "chipped"
+    ],
+    "pr": 4583,
+    "title": "Add Structory: Towers, Structurize, Chipped 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4583"
+  },
+  "32": {
+    "batch": 32,
+    "branch": "submit/atm10a-batch-32",
+    "mods": [
+      "dyenamics",
+      "dyenamicsandfriends",
+      "luminax"
+    ],
+    "pr": 4584,
+    "title": "Add Dyenamics, Dyenamics and Friends, Luminax 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4584"
+  },
+  "33": {
+    "batch": 33,
+    "branch": "submit/atm10a-batch-33",
+    "mods": [
+      "rechiseled",
+      "rechiseled_chipped",
+      "supplementaries"
+    ],
+    "pr": 4585,
+    "title": "Add Rechiseled, Rechiseled: Chipped, Supplementaries 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4585"
+  },
+  "34": {
+    "batch": 34,
+    "branch": "submit/atm10a-batch-34",
+    "mods": [
+      "xycraft_core",
+      "xycraft_machines",
+      "xycraft_override"
+    ],
+    "pr": 4586,
+    "title": "Add XyCraft Core, XyCraft Machines, XyCraft Override 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4586"
+  },
+  "35": {
+    "batch": 35,
+    "branch": "submit/atm10a-batch-35",
+    "mods": [
+      "xycraft_world",
+      "akashictome",
+      "appmek"
+    ],
+    "pr": 4587,
+    "title": "Add XyCraft World, Akashic Tome, Applied Mekanistics 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4587"
+  },
+  "36": {
+    "batch": 36,
+    "branch": "submit/atm10a-batch-36",
+    "mods": [
+      "arseng",
+      "betteradvancements",
+      "blueflame"
+    ],
+    "pr": 4588,
+    "title": "Add Ars \u00c9nergistique, Better Advancements, Blue Flame Burning alpha",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4588"
+  },
+  "37": {
+    "batch": 37,
+    "branch": "submit/atm10a-batch-37",
+    "mods": [
+      "cabletiers",
+      "camol",
+      "cleanswing"
+    ],
+    "pr": 4589,
+    "title": "Add Cable Tiers, Camol, Clean Swing 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4589"
+  },
+  "38": {
+    "batch": 38,
+    "branch": "submit/atm10a-batch-38",
+    "mods": [
+      "cobblegengalore",
+      "colorfulhearts",
+      "connectedglass"
+    ],
+    "pr": 4590,
+    "title": "Add Cobblegen Galore, Colorful Hearts, Connected Glass 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4590"
+  },
+  "39": {
+    "batch": 39,
+    "branch": "submit/atm10a-batch-39",
+    "mods": [
+      "cookingforblockheads",
+      "cosmeticarmorreworked",
+      "crafting_on_a_stick"
+    ],
+    "pr": 4591,
+    "title": "Add Cooking for Blockheads, CosmeticArmorReworked, Crafting On A Stick 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4591"
+  },
+  "4": {
+    "batch": 4,
+    "branch": "submit/atm10a-batch-04",
+    "mods": [
+      "polyeng",
+      "ars_additions",
+      "ars_creo"
+    ],
+    "pr": 4556,
+    "title": "Add Polymorphic Energistics, Ars Additions, Ars Creo 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4556"
+  },
+  "40": {
+    "batch": 40,
+    "branch": "submit/atm10a-batch-40",
+    "mods": [
+      "craftingtweaks",
+      "draconicevolution",
+      "dummmmmmy"
+    ],
+    "pr": 4592,
+    "title": "Add Crafting Tweaks, Draconic Evolution, MmmMmmMmmMmm 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4592"
+  },
+  "41": {
+    "batch": 41,
+    "branch": "submit/atm10a-batch-41",
+    "mods": [
+      "easy_villagers",
+      "energymeter",
+      "entangled"
+    ],
+    "pr": 4593,
+    "title": "Add Easy Villagers, Energy Meter, Entangled 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4593"
+  },
+  "42": {
+    "batch": 42,
+    "branch": "submit/atm10a-batch-42",
+    "mods": [
+      "epitaphs",
+      "everythingcopper",
+      "excessive_utilities"
+    ],
+    "pr": 4594,
+    "title": "Add Epitaphs, Everything is Copper, Excessive Utilities 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4594"
+  },
+  "43": {
+    "batch": 43,
+    "branch": "submit/atm10a-batch-43",
+    "mods": [
+      "explorerscompass",
+      "extendedae",
+      "farmingforblockheads"
+    ],
+    "pr": 4595,
+    "title": "Add Explorer's Compass, ExtendedAE, Farming for Blockheads 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4595"
+  },
+  "44": {
+    "batch": 44,
+    "branch": "submit/atm10a-batch-44",
+    "mods": [
+      "fireproofboats",
+      "hardenedarmadillos",
+      "herbsandharvest"
+    ],
+    "pr": 4596,
+    "title": "Add Fireproof Boats, Hardened Armadillos, Mama's Herbs and Harvest 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4596"
+  },
+  "45": {
+    "batch": 45,
+    "branch": "submit/atm10a-batch-45",
+    "mods": [
+      "illagerwarship",
+      "immersiveengineering",
+      "integratedscripting"
+    ],
+    "pr": 4597,
+    "title": "Add Illager-Warship, Immersive Engineering, IntegratedScripting 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4597"
+  },
+  "46": {
+    "batch": 46,
+    "branch": "submit/atm10a-batch-46",
+    "mods": [
+      "integratedterminals",
+      "interdimensionalwirelesstransmitter",
+      "itemcollectors"
+    ],
+    "pr": 4598,
+    "title": "Add IntegratedTerminals, Interdimensional Wireless Transmitter, Item Collectors 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4598"
+  },
+  "47": {
+    "batch": 47,
+    "branch": "submit/atm10a-batch-47",
+    "mods": [
+      "journeymap",
+      "livingthings",
+      "logisticsnetworks"
+    ],
+    "pr": 4599,
+    "title": "Add Journeymap, Living Things, LogisticsNetworks 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4599"
+  },
+  "48": {
+    "batch": 48,
+    "branch": "submit/atm10a-batch-48",
+    "mods": [
+      "mahoutsukai",
+      "merrymaking",
+      "mffs"
+    ],
+    "pr": 4600,
+    "title": "Add Mahou Tsukai, Mama's MerryMaking, Modular Force Field System 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4600"
+  },
+  "49": {
+    "batch": 49,
+    "branch": "submit/atm10a-batch-49",
+    "mods": [
+      "mob_grinding_utils_horizon",
+      "mysticalautomation",
+      "mysticalcustomization"
+    ],
+    "pr": 4601,
+    "title": "Add Mob Grinding Utils, Mystical Automation, Mystical Customization 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4601"
+  },
+  "5": {
+    "batch": 5,
+    "branch": "submit/atm10a-batch-05",
+    "mods": [
+      "ars_elemancy",
+      "ars_elemental",
+      "ars_ocultas"
+    ],
+    "pr": 4557,
+    "title": "Add Ars Elemancy, Ars Elemental, Ars Ocultas 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4557"
+  },
+  "50": {
+    "batch": 50,
+    "branch": "submit/atm10a-batch-50",
+    "mods": [
+      "naturescompass",
+      "nullscape",
+      "pipez"
+    ],
+    "pr": 4602,
+    "title": "Add Nature's Compass, Nullscape, Pipez 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4602"
+  },
+  "51": {
+    "batch": 51,
+    "branch": "submit/atm10a-batch-51",
+    "mods": [
+      "polymorph",
+      "potionsmaster",
+      "pylons"
+    ],
+    "pr": 4603,
+    "title": "Add Polymorph, PotionsMaster, Pylons 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4603"
+  },
+  "52": {
+    "batch": 52,
+    "branch": "submit/atm10a-batch-52",
+    "mods": [
+      "railcraft",
+      "refinedstorage_curios_integration",
+      "refurbished_furniture"
+    ],
+    "pr": 4604,
+    "title": "Add Railcraft Reborn, Refined Storage - Curios Integration, MrCrayfish's Furniture Mod: Refurbished 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4604"
+  },
+  "53": {
+    "batch": 53,
+    "branch": "submit/atm10a-batch-53",
+    "mods": [
+      "relics",
+      "reliquary",
+      "reliquified_artifacts"
+    ],
+    "pr": 4605,
+    "title": "Add Relics, Reliquary Reincarnations, Reliquified Artifacts 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4605"
+  },
+  "54": {
+    "batch": 54,
+    "branch": "submit/atm10a-batch-54",
+    "mods": [
+      "retrofactorymanager",
+      "sable",
+      "sawmill"
+    ],
+    "pr": 4606,
+    "title": "Add Retro Factory Manager, Sable, Universal Sawmill 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4606"
+  },
+  "55": {
+    "batch": 55,
+    "branch": "submit/atm10a-batch-55",
+    "mods": [
+      "sgearmetalworks",
+      "shiny",
+      "shrink"
+    ],
+    "pr": 4607,
+    "title": "Add Silent Gear Metalworks, Shiny!, Shrink 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4607"
+  },
+  "56": {
+    "batch": 56,
+    "branch": "submit/atm10a-batch-56",
+    "mods": [
+      "simple_weather",
+      "simplemagnets",
+      "stevescarts"
+    ],
+    "pr": 4608,
+    "title": "Add Simple Weather, Simple Magnets, StevesCarts2 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4608"
+  },
+  "57": {
+    "batch": 57,
+    "branch": "submit/atm10a-batch-57",
+    "mods": [
+      "sussysniffers",
+      "treetap",
+      "trophymanager"
+    ],
+    "pr": 4609,
+    "title": "Add Sussy Sniffers, Tree Tap, Jonn's Trophies 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4609"
+  },
+  "58": {
+    "batch": 58,
+    "branch": "submit/atm10a-batch-58",
+    "mods": [
+      "utilitarian",
+      "wits"
+    ],
+    "pr": 4610,
+    "title": "Add Utilitarian, Wits 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4610"
+  },
+  "6": {
+    "batch": 6,
+    "branch": "submit/atm10a-batch-06",
+    "mods": [
+      "ars_polymorphia",
+      "ars_technica",
+      "ars_unification"
+    ],
+    "pr": 4558,
+    "title": "Add Ars Polymorphia, Ars Technica, Ars Unification 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4558"
+  },
+  "7": {
+    "batch": 7,
+    "branch": "submit/atm10a-batch-07",
+    "mods": [
+      "not_enough_glyphs",
+      "starbunclemania",
+      "aeronautics_bundled"
+    ],
+    "pr": 4559,
+    "title": "Add Not Enough Glyphs, Starbunclemania, Create Aeronautics 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4559"
+  },
+  "8": {
+    "batch": 8,
+    "branch": "submit/atm10a-batch-08",
+    "mods": [
+      "aeroworks",
+      "bits_n_bobs",
+      "create_aquatic_ambitions"
+    ],
+    "pr": 4560,
+    "title": "Add Create: Aeroworks, Create Bits 'n' Bobs, Create Aquatic Ambitions 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4560"
+  },
+  "9": {
+    "batch": 9,
+    "branch": "submit/atm10a-batch-09",
+    "mods": [
+      "create_dragons_plus",
+      "createdeliveryrequired",
+      "createpropulsion"
+    ],
+    "pr": 4561,
+    "title": "Add Create: Dragons Plus, Create Aeronautics: Delivery Required, Create Propulsion: Simulated 0.1.0-alpha.1",
+    "url": "https://github.com/horizon-rust/horizon-mods/pull/4561"
+  }
+}
