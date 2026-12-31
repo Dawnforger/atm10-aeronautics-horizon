@@ -1186,7 +1186,7 @@ fn dispatch_command(
                     None => 0,
                 };
                 let Some((level, pos)) = game::focused_block(host, player, 6.0) else {
-                    return Some(Err("Not looking at a block.".to_owned()));
+                    return Some(Err("No target block in view.".to_owned()));
                 };
                 let items = match game::read_block_container_items(host, level, pos) {
                     Ok(items) => items,
@@ -1223,7 +1223,7 @@ fn dispatch_command(
                     return Some(Err(format!("Kit '{name}' does not exist.")));
                 };
                 let Some((level, pos)) = game::focused_block(host, player, 6.0) else {
-                    return Some(Err("Not looking at a block.".to_owned()));
+                    return Some(Err("No target block in view.".to_owned()));
                 };
                 match game::put_kit_in_block_container(host, level, pos, &kit) {
                     Ok((inserted, skipped)) if skipped == 0 => Some(Ok(format!(

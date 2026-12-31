@@ -114,9 +114,9 @@ impl core::fmt::Display for ConfigError {
 /// Server configuration matching `cy.jdkdigital.jumpboat.Config$General`.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct JumpConfig {
-    /// Jump height modifier when in water (`Common.jumpHeightInWater`).
+    /// Vertical boost multiplier while floating in water (`Common.jumpHeightInWater`).
     pub jump_height_in_water: f64,
-    /// Jump height modifier when on land (`Common.jumpHeightOnLand`).
+    /// Vertical boost multiplier while grounded on land (`Common.jumpHeightOnLand`).
     pub jump_height_on_land: f64,
 }
 
@@ -157,11 +157,11 @@ impl JumpConfig {
     pub fn to_toml(&self) -> String {
         format!(
             "[Common]\n\
-             # Jump height modifier when in water.\n\
+             # Vertical boost multiplier while floating in water.\n\
              # Default: {DEFAULT_JUMP_HEIGHT_IN_WATER}\n\
              # Range: {MIN_JUMP_HEIGHT} ~ {MAX_JUMP_HEIGHT}\n\
              jumpHeightInWater = {}\n\
-             # Jump height modifier when on land.\n\
+             # Vertical boost multiplier while grounded on land.\n\
              # Default: {DEFAULT_JUMP_HEIGHT_ON_LAND}\n\
              # Range: {MIN_JUMP_HEIGHT} ~ {MAX_JUMP_HEIGHT}\n\
              jumpHeightOnLand = {}\n",

@@ -753,7 +753,7 @@ impl HintKind {
                 format!("You've toggled off the trash slot! Press {toggle_key} to re-enable it.")
             }
             Self::DeletedWhileHidden => "Item trashed!".to_owned(),
-            Self::DeletionDenied => "Item cannot be trashed!".to_owned(),
+            Self::DeletionDenied => "This item is protected from deletion.".to_owned(),
             Self::Locked => format!("Trash slot locked. Press {lock_key} to unlock it."),
             Self::Unlocked => format!("Trash slot unlocked. Press {lock_key} to lock it."),
         }

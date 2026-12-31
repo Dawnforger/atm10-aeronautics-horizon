@@ -724,7 +724,7 @@ pub enum TeamError {
 impl fmt::Display for TeamError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::PlayerAlreadyInParty => f.write_str("You are already in a party!"),
+            Self::PlayerAlreadyInParty => f.write_str("Leave your current party before creating or joining another."),
             Self::NotInParty => f.write_str("You are not in a party!"),
             Self::NotFound(q) => write!(f, "Team or player not found: {q}"),
             Self::InvalidTeamType { expected, actual } => {
@@ -745,7 +745,7 @@ impl fmt::Display for TeamError {
                 f.write_str("Cannot kick a member of equal or higher rank!")
             }
             Self::OwnerCantLeave => {
-                f.write_str("You must transfer ownership of the team before you can leave!")
+                f.write_str("Hand over team leadership first before exiting.")
             }
             Self::NotMember(name) => {
                 write!(f, "{name} is not a member of this party (or is already an officer/owner)!")

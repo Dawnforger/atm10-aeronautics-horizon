@@ -60,7 +60,7 @@ impl Hooks for Mcwwindows {
             hammer_key,
             game::DescriptionTooltipPart {
                 key: rules::TOOLTIP_HAMMER_KEY,
-                fallback: "Right click on a window, to change their shape",
+                fallback: "Use a window to switch its style",
             },
         );
         let key_item_key = r.item_key(rules::KEY_ITEM);
@@ -68,7 +68,7 @@ impl Hooks for Mcwwindows {
             key_item_key,
             game::DescriptionTooltipPart {
                 key: rules::TOOLTIP_KEY_KEY,
-                fallback: "Right click on a window, to lock them.",
+                fallback: "Use a window to toggle its lock",
             },
         );
         for crafting_id in [
@@ -219,11 +219,11 @@ mod tests {
     fn tooltip_parts_define_upstream_keys_and_fallbacks() {
         let hammer = game::DescriptionTooltipPart {
             key: rules::TOOLTIP_HAMMER_KEY,
-            fallback: "Right click on a window, to change their shape",
+            fallback: "Use a window to switch its style",
         };
         let key_item = game::DescriptionTooltipPart {
             key: rules::TOOLTIP_KEY_KEY,
-            fallback: "Right click on a window, to lock them.",
+            fallback: "Use a window to toggle its lock",
         };
         let crafting = game::DescriptionTooltipPart {
             key: rules::TOOLTIP_CRAFTING_KEY,

@@ -354,8 +354,8 @@ mod tests {
             assert!(joined.contains("crafts=0 block_crafts=0"));
             assert!(joined.contains("AlmostUnified duplicates: groups=0"));
             assert!(joined.contains("target=minecraft:iron_ingot"));
-            assert!(joined.contains("This command can only be used in-game!"));
-            assert!(joined.contains("Please provide a valid radius! (0..128)"));
+            assert!(joined.contains("Run this command as a connected player."));
+            assert!(joined.contains("Enter a numeric radius within range. (0..128)"));
         });
     }
 

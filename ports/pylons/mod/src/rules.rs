@@ -296,9 +296,9 @@ impl HarvesterStatus {
     pub const fn label(self) -> &'static str {
         match self {
             HarvesterStatus::Working => "Pylon is working.",
-            HarvesterStatus::MissingInventory => "Place inventory above pylon.",
+            HarvesterStatus::MissingInventory => "Put a storage container directly on top of the pylon.",
             HarvesterStatus::InventoryFull => "Inventory is full.",
-            HarvesterStatus::MissingTool => "Hoe required for operation.",
+            HarvesterStatus::MissingTool => "Insert a hoe tool so the harvester can run.",
             HarvesterStatus::MissingPower => "Not enough power.",
             HarvesterStatus::Disabled => "Pylon is disabled.",
         }

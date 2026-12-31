@@ -31,7 +31,7 @@ pub const DEFAULT_IDLE_MESSAGES: &[&str] = &[
     "Getting coffee",
     "Making a sandwich",
     "Reading the changelog",
-    "Looking for the right button",
+    "Searching for the matching button",
     "Doomscrolling",
 ];
 

@@ -468,7 +468,7 @@ mod tests {
         assert_eq!(HintKind::DeletedWhileHidden.message("T", "L"), "Item trashed!");
         assert_eq!(
             HintKind::DeletionDenied.message("T", "L"),
-            "Item cannot be trashed!"
+            "This item is protected from deletion."
         );
         assert_eq!(
             HintKind::Locked.message("T", "L"),

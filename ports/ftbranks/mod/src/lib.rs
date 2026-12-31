@@ -149,7 +149,7 @@ impl Ftbranks {
                     match game::reload_store(host, &mut st.store) {
                         Ok((_ranks, _players)) => {
                             st.spawn_protection_radius = game::read_spawn_protection_radius(host);
-                            feedback_lines.push("Ranks reloaded from disk!".to_owned());
+                            feedback_lines.push("Rank definitions refreshed from storage.".to_owned());
                             needs_refresh = true;
                         }
                         Err(e) => {

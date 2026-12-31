@@ -179,7 +179,7 @@ impl TooltipKind {
         match self {
             Self::None => None,
             Self::Stackable => Some("Stackable vertically; right-click top/base to toggle"),
-            Self::Dyeable => Some("Right-click with any dye to recolor"),
+            Self::Dyeable => Some("Use a dye item to tint this light"),
             Self::TikiTorch => Some("Stackable torch; right-click top/base to ignite or douse"),
         }
     }

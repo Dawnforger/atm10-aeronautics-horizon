@@ -143,12 +143,12 @@
     {
       "step": "26:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Ranks reloaded from disk!\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Rank definitions refreshed from storage.\"],\"ok\":true}"
     },
     {
       "step": "27:assert_message",
       "ok": true,
-      "detail": "needle='Ranks reloaded from disk!' matched=True seen=[\"1 permission node(s) in rank 'helper':\", \"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\", \"Created rank 'mvp_plus' (name 'MVP+', power 1)\", \"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)']"
+      "detail": "needle='Rank definitions refreshed from storage.' matched=True seen=[\"1 permission node(s) in rank 'helper':\", \"Permission node 'ftbranks.name_format'='&e[Helper] {name}' added to rank 'helper'\", \"Created rank 'mvp_plus' (name 'MVP+', power 1)\", \"Created rank 'helper' (name 'helper', power 25)\", '- member (Member, power 1)']"
     },
     {
       "step": "28:command",

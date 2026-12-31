@@ -855,7 +855,7 @@ impl SubLevelWorld {
             .cloned()
             .ok_or_else(|| format!("Sub-level #{id} not found"))?;
         if src.blocks.len() <= 1 {
-            return Err("Can't shatter single-block sub-levels".to_owned());
+            return Err("Single-block sub-levels cannot be split further".to_owned());
         }
         let comps = src.connected_components();
         let pieces: Vec<BTreeMap<[i32; 3], SubLevelBlock>> = if comps.len() > 1 {

@@ -531,7 +531,7 @@ fn handle_dump_components(
     let mut out = Vec::with_capacity(lines.len() + 2);
     out.push(format!("Components on {label} ({}):", lines.len()));
     if !all {
-        out.push("Showing non-default components only".into());
+        out.push("Displaying only modified data components".into());
     }
     out.extend(lines);
     Ok(out)

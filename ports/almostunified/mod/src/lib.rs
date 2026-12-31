@@ -371,12 +371,12 @@ impl Almostunified {
             }
             Some("strip") => {
                 if !matches!(event.source, CommandSource::Player { .. }) {
-                    game::feedback(host, "This command can only be used in-game!");
+                    game::feedback(host, "Run this command as a connected player.");
                     return Flow::Cancel;
                 }
                 let raw_radius = arg_int(event.command, "radius").unwrap_or(STRIP_DEFAULT_RADIUS);
                 if !(0..=STRIP_MAX_RADIUS).contains(&raw_radius) {
-                    game::feedback(host, "Please provide a valid radius! (0..128)");
+                    game::feedback(host, "Enter a numeric radius within range. (0..128)");
                     return Flow::Cancel;
                 }
                 let radius = raw_radius;

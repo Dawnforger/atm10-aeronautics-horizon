@@ -47,7 +47,7 @@ pub const STING_RESIST_SCALE_PER_LEVEL: f32 = 0.25;
 
 /// Clean-room tooltip warning shown on Silent Gear blueprint items.
 pub const BLUEPRINT_TOOLTIP_TEXT: &str =
-    "All metal and gem tool parts require casting in a foundry from Productive Metalworks";
+    "Metal and gem components must be cast using a Productive Metalworks foundry";
 
 /// Classification of a molten fluid's unit ratios.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -262,7 +262,7 @@ fn run_server_command(state: &State, cmd: &CommandInvocation) -> Option<String> 
         }
         ["ae2ct", "screenshot"] => {
             let Some(mgr) = CraftingTreeBuilder::build(&plan, cfg.show_missing_only_by_default, cfg.use_compact_tree) else {
-                return Some("ae2ct: Waiting for craft confirm calculation to complete".to_owned());
+                return Some("ae2ct: Crafting calculation is still running".to_owned());
             };
             let png = render_tree_png(&mgr, cfg.screenshot_show_count);
             let cwd = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));

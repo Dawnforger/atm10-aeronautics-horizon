@@ -17,8 +17,8 @@
           "name": "Advanced AE",
           "version": "0.1.0-alpha.1",
           "file": "advanced_ae-0.1.0-alpha.1.hmod",
-          "sha256": "d1a84e7c6e0eb389e5e2928cb8687918f12ebaeaa10ff00f2b16e1a475ce387a",
-          "size": 3813263,
+          "sha256": "8acad83f4896621d855082afcd3db3018995a9465db667067cef3a29e0eb8b20",
+          "size": 3812111,
           "license": "LGPL-3.0-only",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -28,7 +28,8 @@
             "utility"
           ],
           "parity_pct": 54,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/advanced_ae-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/advanced_ae-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ae2ct",
@@ -37,8 +38,8 @@
           "name": "AE2:Crafting Tree",
           "version": "0.1.0-alpha.1",
           "file": "ae2ct-0.1.0-alpha.1.hmod",
-          "sha256": "be347dbd218936fcf690009b4afb49fa6a874e85051570a377540fc1b5285f3d",
-          "size": 38476,
+          "sha256": "3b7c6cef39bebfe1f4af9b239ba771b527c7146419665af5d198ca852af65acd",
+          "size": 38561,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -48,7 +49,8 @@
             "worldgen"
           ],
           "parity_pct": 78,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ae2ct-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/ae2ct-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ae2importexportcard",
@@ -233,8 +235,8 @@
           "name": "Ars Additions",
           "version": "0.1.0-alpha.1",
           "file": "ars_additions-0.1.0-alpha.1.hmod",
-          "sha256": "65907a8b6160c5ca6ec27f3bee8be1ee01eb798885daf51c14baa459f3befd21",
-          "size": 312302,
+          "sha256": "b9f0ab2e90f3a2873aba4ef074d9bafb139513a4214ba6945d1b2aef66f25dea",
+          "size": 311638,
           "license": "LGPL-3.0-only",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -244,7 +246,8 @@
             "utility"
           ],
           "parity_pct": 58,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_additions-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/ars_additions-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ars_creo",
@@ -299,8 +302,8 @@
           "name": "Ars Elemental",
           "version": "0.1.0-alpha.1",
           "file": "ars_elemental-0.1.0-alpha.1.hmod",
-          "sha256": "b598fcb9d5581e289791c55f79300c75469de9218fdb4ccdfbb170b07a5ddbc3",
-          "size": 796593,
+          "sha256": "7fc0324c1d69ea7f3d284c83790872e050da3400c66961a2b2d657c4d3e94b80",
+          "size": 788290,
           "license": "LGPL-3.0-only",
           "asset_policy": "COPY_ASSETS",
           "is_cleanroom": false,
@@ -311,7 +314,8 @@
             "worldgen"
           ],
           "parity_pct": 58,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ars_elemental-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/ars_elemental-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ars_ocultas",
@@ -432,8 +436,8 @@
           "name": "Starbunclemania",
           "version": "0.1.0-alpha.1",
           "file": "starbunclemania-0.1.0-alpha.1.hmod",
-          "sha256": "ee179cc0e12d8a58c7a54b9a472bafb27da5c4179463cf01a92d4795f7fdbce8",
-          "size": 180407,
+          "sha256": "2b3252c5dea0e77ac956e76c8a58a4a4352f8996f839d7aa3f1e86fe456bba08",
+          "size": 174781,
           "license": "LGPL-3.0-only",
           "asset_policy": "COPY_ASSETS",
           "is_cleanroom": false,
@@ -443,7 +447,8 @@
             "worldgen"
           ],
           "parity_pct": 58,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/starbunclemania-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/starbunclemania-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "aeronautics_bundled",
@@ -498,8 +503,8 @@
           "name": "Create Bits 'n' Bobs",
           "version": "0.1.0-alpha.1",
           "file": "bits_n_bobs-0.1.0-alpha.1.hmod",
-          "sha256": "3bcd47ac311d1f922a78557b2e73cd65673d84ad02955c633e19f825adc45fc0",
-          "size": 1340484,
+          "sha256": "a584da1f35dbe4745082127aea32a160a9657a1678511bf3c828575bfb33955d",
+          "size": 1340428,
           "license": "MIT",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -509,7 +514,8 @@
             "decoration"
           ],
           "parity_pct": 64,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/bits_n_bobs-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/bits_n_bobs-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "create_aquatic_ambitions",
@@ -518,8 +524,8 @@
           "name": "Create Aquatic Ambitions",
           "version": "0.1.0-alpha.1",
           "file": "create_aquatic_ambitions-0.1.0-alpha.1.hmod",
-          "sha256": "4674b3cd90588f277e362ede21497bf4b6b63c95c0a7aa90ca7eb34bc57e87a1",
-          "size": 118215,
+          "sha256": "4b7f2ba9b6edbf2668af6e59d639bc48f37a4145a65c2fb8a2f67e3d5932d755",
+          "size": 118135,
           "license": "MIT",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -528,7 +534,8 @@
             "technology"
           ],
           "parity_pct": 74,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/create_aquatic_ambitions-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/create_aquatic_ambitions-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -543,8 +550,8 @@
           "name": "Create: Dragons Plus",
           "version": "0.1.0-alpha.1",
           "file": "create_dragons_plus-0.1.0-alpha.1.hmod",
-          "sha256": "438dee468b701bc214472d0285c4f4079e93994892965df4f9b83e875ae14c77",
-          "size": 215804,
+          "sha256": "4d93d4b95ff9fb5ba5b488b3012f8a9f20db65fb1efc8033ce4bf82263304ff4",
+          "size": 211048,
           "license": "LGPL-3.0-or-later",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -554,7 +561,8 @@
             "utility"
           ],
           "parity_pct": 68,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/create_dragons_plus-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/create_dragons_plus-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "createdeliveryrequired",
@@ -563,8 +571,8 @@
           "name": "Create Aeronautics: Delivery Required",
           "version": "0.1.0-alpha.1",
           "file": "createdeliveryrequired-0.1.0-alpha.1.hmod",
-          "sha256": "26c1f6a0f8daf8f7c72c0b64357808a253c0f94d72a1ed63aee7e8bb9673a955",
-          "size": 55917,
+          "sha256": "df27cd1d52d1271191b3de996888a3ea1731e47ec1c107af9f2d9a7d91ddea31",
+          "size": 55934,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -574,7 +582,8 @@
             "equipment"
           ],
           "parity_pct": 68,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/createdeliveryrequired-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/createdeliveryrequired-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "createpropulsion",
@@ -583,9 +592,9 @@
           "name": "Create Propulsion: Simulated",
           "version": "0.1.0-alpha.1",
           "file": "createpropulsion-0.1.0-alpha.1.hmod",
-          "sha256": "77ab5a9ffb3faca174498b5668ee9110429842f0ea5393b1b681c094c1b4b5ed",
-          "size": 735620,
-          "license": "MIT",
+          "sha256": "18fb04acf23b00248448616510638384e236819ed34d7300cbbe2561b1fd1313",
+          "size": 752609,
+          "license": "GPL-3.0-or-later AND CC-BY-NC-SA-4.0",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
           "upstream_url": "https://www.curseforge.com/minecraft/mc-mods/create-propulsion-simulated",
@@ -594,7 +603,8 @@
             "worldgen"
           ],
           "parity_pct": 66,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/createpropulsion-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/createpropulsion-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -678,8 +688,8 @@
           "name": "Jumpy Boats",
           "version": "0.1.0-alpha.1",
           "file": "jumpboat-0.1.0-alpha.1.hmod",
-          "sha256": "a3c115227dfafa0bf43938e2d6070d9002b980c51ed7524d80b2ba645a91c053",
-          "size": 29303,
+          "sha256": "db4ccc4fddd0015e136e9a1bdbd12e86534861b8fd065b72564dbeb6bb130502",
+          "size": 29316,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -688,7 +698,8 @@
             "transportation"
           ],
           "parity_pct": 88,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/jumpboat-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/jumpboat-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "numismatics",
@@ -697,8 +708,8 @@
           "name": "Create: Numismatics",
           "version": "0.1.0-alpha.1",
           "file": "numismatics-0.1.0-alpha.1.hmod",
-          "sha256": "8e691456a75cee90f86c43bad0721debc643b1da6681bb0132462ae20eed491c",
-          "size": 441748,
+          "sha256": "9edbdf37a210df05495507ee48af130b8196ba0af7cd5a131502ecaa611bfdef",
+          "size": 441614,
           "license": "LGPL-3.0-or-later",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -707,7 +718,8 @@
             "technology"
           ],
           "parity_pct": 76,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/numismatics-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/numismatics-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "rechiseledcreate",
@@ -872,8 +884,8 @@
           "name": "AllTheTweaks",
           "version": "0.1.0-alpha.1",
           "file": "allthetweaks-0.1.0-alpha.1.hmod",
-          "sha256": "27a5ba97d061a02a56faf0637c4d5c5f6d1cd247a68f68a1cd3995bc9f345b31",
-          "size": 64026,
+          "sha256": "0a53333125bcd88d75d04c68de2a44add80e10624ad0cf93525a208f10294172",
+          "size": 64025,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -882,7 +894,8 @@
             "utility"
           ],
           "parity_pct": 64,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/allthetweaks-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/allthetweaks-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "almostunified",
@@ -891,8 +904,8 @@
           "name": "AlmostUnified",
           "version": "0.1.0-alpha.1",
           "file": "almostunified-0.1.0-alpha.1.hmod",
-          "sha256": "f811411b1b425003832bb7a21e960e7440743b29050f3c05b9d8dbb260fc7688",
-          "size": 38574,
+          "sha256": "0444775f758ae0cf48dfdfbcd7a713dfebc83844a5b04d54aaadba7adf5566fd",
+          "size": 38575,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -901,7 +914,8 @@
             "utility"
           ],
           "parity_pct": 72,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/almostunified-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/almostunified-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "atmcompat",
@@ -978,8 +992,8 @@
           "name": "Apothic Attributes",
           "version": "0.1.0-alpha.1",
           "file": "apothic_attributes-0.1.0-alpha.1.hmod",
-          "sha256": "6dbcb7b783732b6b3f2834503d2864a5044dbed3564e11572a30c165ba9845c5",
-          "size": 110472,
+          "sha256": "dd2e24816b667969fa4e535cf3c6cfea2a371414802137124bf51f31ba0888b2",
+          "size": 110393,
           "license": "MIT",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -989,7 +1003,8 @@
             "utility"
           ],
           "parity_pct": 74,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/apothic_attributes-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/apothic_attributes-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -1135,8 +1150,8 @@
           "name": "Macaw's Holidays",
           "version": "0.1.0-alpha.1",
           "file": "mcwholidays-0.1.0-alpha.1.hmod",
-          "sha256": "6659eaa7e1a9cc4c7e0545db051e972eb611fa0efeacec1f714da6020ec8a1db",
-          "size": 811145,
+          "sha256": "5ac1c9ea2b2736e6ad91d954afc10a26b93f81d2030e42b277e53455eef7c88e",
+          "size": 811147,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1145,7 +1160,8 @@
             "decoration"
           ],
           "parity_pct": 95,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwholidays-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/mcwholidays-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "mcwlights",
@@ -1154,8 +1170,8 @@
           "name": "Macaw's Lights and Lamps",
           "version": "0.1.0-alpha.1",
           "file": "mcwlights-0.1.0-alpha.1.hmod",
-          "sha256": "fbf42a56ff499065b48d05792407788b5dc79f981bf4b1d61e307b06d94535b9",
-          "size": 366129,
+          "sha256": "4d34ce41e2f39c963919854f5715abce4a30e2ee6bce808b6cf85042f0ac0403",
+          "size": 366127,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1165,7 +1181,8 @@
             "decoration"
           ],
           "parity_pct": 94,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwlights-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/mcwlights-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "mcwroofs",
@@ -1174,8 +1191,8 @@
           "name": "Macaw's Roofs",
           "version": "0.1.0-alpha.1",
           "file": "mcwroofs-0.1.0-alpha.1.hmod",
-          "sha256": "69eea7c7e2c19bb658c2622052e3d6a50fdadd54fabb90257a2990a839695082",
-          "size": 974305,
+          "sha256": "9a181101a84f8643d040a79d1d0c1ea4d350318d4c9db5cb92a6d8b464af95ad",
+          "size": 974394,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1185,7 +1202,8 @@
             "decoration"
           ],
           "parity_pct": 95,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwroofs-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/mcwroofs-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -1220,8 +1238,8 @@
           "name": "Macaw's Windows",
           "version": "0.1.0-alpha.1",
           "file": "mcwwindows-0.1.0-alpha.1.hmod",
-          "sha256": "047f4639e3838a865278cb793d484da2c5a8e292fba8029db4b515eeef539210",
-          "size": 829804,
+          "sha256": "eb7d5d0f992c234e37e4d1c81c8aca72fed879bec1f3992dd8e6bf81481406eb",
+          "size": 829798,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1231,7 +1249,8 @@
             "decoration"
           ],
           "parity_pct": 95,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/mcwwindows-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/mcwwindows-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "botanypotsmystical",
@@ -1285,8 +1304,8 @@
           "name": "ModularBees",
           "version": "0.1.0-alpha.1",
           "file": "modularbees-0.1.0-alpha.1.hmod",
-          "sha256": "667a459fb27d4c76d2352c599830ba2cfeca1b13ef79661f6047390e1af9bf49",
-          "size": 157423,
+          "sha256": "7da3126b89b4395a646ac1da19fc43f80d9894c0f8e411d169a24e9c67c0d4eb",
+          "size": 157200,
           "license": "LGPL-3.0-only",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -1295,7 +1314,8 @@
             "mobs"
           ],
           "parity_pct": 58,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/modularbees-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/modularbees-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "productivebees",
@@ -1586,8 +1606,8 @@
           "name": "FTB Essentials",
           "version": "0.1.0-alpha.1",
           "file": "ftbessentials-0.1.0-alpha.1.hmod",
-          "sha256": "8e4a1048d7da8ff822d9039b673c567dcb40ac2c265bf24eb2fcd9875ef4aebd",
-          "size": 47573,
+          "sha256": "e0ffe862995e67da19bc9f576d7d71f4abd5dc7ed29aa062dbe987b24eccdb44",
+          "size": 47568,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1596,7 +1616,8 @@
             "utility"
           ],
           "parity_pct": 92,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbessentials-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/ftbessentials-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ftbfiltersystem",
@@ -1605,8 +1626,8 @@
           "name": "FTB Filter System",
           "version": "0.1.0-alpha.1",
           "file": "ftbfiltersystem-0.1.0-alpha.1.hmod",
-          "sha256": "fa5c57c53bdbeb624119bd3d100b783b4ee9c0b2db1e474596e542c925e0c335",
-          "size": 33148,
+          "sha256": "8b2677984b31d0d7c4486d79f4ceb5bc61c31728493d360ca0fcae683005b79e",
+          "size": 33150,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1615,7 +1636,8 @@
             "utility"
           ],
           "parity_pct": 82,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbfiltersystem-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/ftbfiltersystem-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ftbquests",
@@ -1650,8 +1672,8 @@
           "name": "FTB Ranks",
           "version": "0.1.0-alpha.1",
           "file": "ftbranks-0.1.0-alpha.1.hmod",
-          "sha256": "06102f9661adfac3b3b5d750933375efb1e4ef412ecac54ee073a5f43229aec1",
-          "size": 40792,
+          "sha256": "dc8adfa7e74cff6b65497ec1483a48150d1a9def8ea2e18d1055378729238466",
+          "size": 40840,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1661,7 +1683,8 @@
             "utility"
           ],
           "parity_pct": 94,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbranks-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/ftbranks-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ftbteams",
@@ -1670,8 +1693,8 @@
           "name": "FTB Teams",
           "version": "0.1.0-alpha.1",
           "file": "ftbteams-0.1.0-alpha.1.hmod",
-          "sha256": "c6fac60aa266215800e5dc18561d604e6e6fdc42373084aede2d0c7ca999471a",
-          "size": 38708,
+          "sha256": "06da81fded818b63c78ca2513d4b6abb881e6f553e7f653789b9ab0ddcba1622",
+          "size": 38731,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1682,7 +1705,8 @@
             "utility"
           ],
           "parity_pct": 82,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/ftbteams-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/ftbteams-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "ftbultimine",
@@ -1780,8 +1804,8 @@
           "name": "Tempad",
           "version": "0.1.0-alpha.1",
           "file": "tempad-0.1.0-alpha.1.hmod",
-          "sha256": "3c0a05ea8754391e0acf862e08329957e78a01fdaead3d04c8c2f942bb92abff",
-          "size": 89313,
+          "sha256": "9a0122234e3bc13d4db8eda7d9fc0ba499b12bfa07a47eef3575c53f6b1d53b6",
+          "size": 89305,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1791,7 +1815,8 @@
             "transportation"
           ],
           "parity_pct": 74,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/tempad-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/tempad-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "trashcans_horizon",
@@ -1800,8 +1825,8 @@
           "name": "Trash Cans",
           "version": "0.1.0-alpha.1",
           "file": "trashcans_horizon-0.1.0-alpha.1.hmod",
-          "sha256": "25a595997b60aa829cf4479a1a0a5a448fc8520e771ae3b2cb39e0edc83f5374",
-          "size": 46420,
+          "sha256": "38d380cf01d9f746f8a281bd3c5195efdba235e8e89d754cc19671ab32714d99",
+          "size": 46444,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1811,7 +1836,8 @@
             "technology"
           ],
           "parity_pct": 84,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/trashcans_horizon-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/trashcans_horizon-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "trashslot",
@@ -1820,8 +1846,8 @@
           "name": "TrashSlot",
           "version": "0.1.0-alpha.1",
           "file": "trashslot-0.1.0-alpha.1.hmod",
-          "sha256": "b5a14c85c83057035c3c60eea911bb189f868cde4a8577f515416c84559e9b6a",
-          "size": 39318,
+          "sha256": "146e769dd561cd2d9e401cc6b93173b271324f795bd7530c2d8dcc0c9800be96",
+          "size": 39352,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -1830,7 +1856,8 @@
             "storage"
           ],
           "parity_pct": 93,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/trashslot-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/trashslot-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -1886,8 +1913,8 @@
           "name": "Domum Ornamentum",
           "version": "0.1.0-alpha.1",
           "file": "domum_ornamentum-0.1.0-alpha.1.hmod",
-          "sha256": "db48f062a8c58e7fc00c0c2fe627c165686e283467fe8067949e212eaecd23e9",
-          "size": 679077,
+          "sha256": "113e60ab163c94da0ad4a66efebf4f31f042da1d901088ab19ca274d283a8e3b",
+          "size": 678657,
           "license": "GPL-3.0-only",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -1896,7 +1923,8 @@
             "decoration"
           ],
           "parity_pct": 76,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/domum_ornamentum-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/domum_ornamentum-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -1993,8 +2021,8 @@
           "name": "Structurize",
           "version": "0.1.0-alpha.1",
           "file": "structurize-0.1.0-alpha.1.hmod",
-          "sha256": "0209df5f6710fa2536888fc8ec26281738c8c2158663ea640f5800ca6852fe9a",
-          "size": 469409,
+          "sha256": "14bda2074720daac26c2f15fc00b5eef19071e64f59b9815b28b245025a24930",
+          "size": 444607,
           "license": "GPL-3.0-only",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -2004,7 +2032,8 @@
             "worldgen"
           ],
           "parity_pct": 55,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/structurize-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/structurize-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "chipped",
@@ -2166,8 +2195,8 @@
           "name": "XyCraft Core",
           "version": "0.1.0-alpha.1",
           "file": "xycraft_core-0.1.0-alpha.1.hmod",
-          "sha256": "ea49f11be977c6ab67cbb432f1b02358d47cd2a12811d733aa493c2067b6d30b",
-          "size": 27760,
+          "sha256": "c53def1ca904d9d737f197b93cf4f380fef43b8be3e8a3686b82a84387dcf03c",
+          "size": 27812,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -2177,7 +2206,8 @@
             "library"
           ],
           "parity_pct": 58,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/xycraft_core-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/xycraft_core-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "xycraft_machines",
@@ -2251,8 +2281,8 @@
           "name": "Akashic Tome",
           "version": "0.1.0-alpha.1",
           "file": "akashictome-0.1.0-alpha.1.hmod",
-          "sha256": "6a2faf9c4a87a738c4062ee35a593869eafcb608ffc2c42741c9f74c89a51bed",
-          "size": 41001,
+          "sha256": "0ce5cff866e26f4ba30dc8c6ad4d79b1bc19d7a6a771286de3a463787f40a5cb",
+          "size": 41002,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -2261,7 +2291,8 @@
             "utility"
           ],
           "parity_pct": 90,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/akashictome-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/akashictome-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "appmek",
@@ -2317,8 +2348,8 @@
           "name": "Better Advancements",
           "version": "0.4.3-alpha.1",
           "file": "betteradvancements-0.4.3-alpha.1.hmod",
-          "sha256": "124b41c2388e8eaf486eca2a9809c172da7ffda23555eb384f48f22c88624ed9",
-          "size": 42802,
+          "sha256": "b4281a9b5b4b0a9b639425b48d298242f85af888fefc36aba43b2135d14b0ea1",
+          "size": 42806,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -2327,7 +2358,8 @@
             "game-mechanics"
           ],
           "parity_pct": 78,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/betteradvancements-0.4.3-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/betteradvancements-0.4.3-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "blueflame",
@@ -2400,8 +2432,8 @@
           "name": "Clean Swing",
           "version": "0.1.0-alpha.1",
           "file": "cleanswing-0.1.0-alpha.1.hmod",
-          "sha256": "6ddbcf6f9481c585d942e6f688f4279ec1c44ccddd534eaf764bce542eef8b4c",
-          "size": 19079,
+          "sha256": "ac4bf3c225dbd110c6b84c95155dd3ff73890a7f3873a8ba77083f6095af7683",
+          "size": 19109,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -2410,7 +2442,8 @@
             "food"
           ],
           "parity_pct": 95,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/cleanswing-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/cleanswing-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -2445,8 +2478,8 @@
           "name": "Colorful Hearts",
           "version": "0.1.0-alpha.1",
           "file": "colorfulhearts-0.1.0-alpha.1.hmod",
-          "sha256": "57653d175ca70c01eb5c07ea5555c5f24bbb9cb162bf0645c34c32a14c737ff4",
-          "size": 177064,
+          "sha256": "613a3942ff47a743145599abf6ea2fcf9457d3df80ee6881a3ce3cbde4bb0f4c",
+          "size": 182886,
           "license": "MIT",
           "asset_policy": "PERMISSIVE_EXTRACT",
           "is_cleanroom": false,
@@ -2457,7 +2490,8 @@
             "utility"
           ],
           "parity_pct": 88,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/colorfulhearts-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/colorfulhearts-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "connectedglass",
@@ -3022,8 +3056,8 @@
           "name": "Living Things",
           "version": "0.1.0-alpha.1",
           "file": "livingthings-0.1.0-alpha.1.hmod",
-          "sha256": "062db045a3da1bf0d8f6912135674d67327de3cc8a108b96fc5aaf64fe6ead09",
-          "size": 130090,
+          "sha256": "89445b22d7b46e4acfd0d480eb76343101934c95edc96a5ae9eb4edef7b11494",
+          "size": 130078,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -3032,7 +3066,8 @@
             "mobs"
           ],
           "parity_pct": 84,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/livingthings-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/livingthings-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "logisticsnetworks",
@@ -3298,8 +3333,8 @@
           "name": "Pylons",
           "version": "0.1.0-alpha.1",
           "file": "pylons-0.1.0-alpha.1.hmod",
-          "sha256": "65c2b065cd3a5cc69c44eb5e29c819a4cfa6fd97c36ee72611f2cc5c9a0b6a4e",
-          "size": 71133,
+          "sha256": "4ad99ba1c91739957f758969a0fa98c9062c1a229811bfbd2a71ae4471544dc8",
+          "size": 71156,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -3309,7 +3344,8 @@
             "utility"
           ],
           "parity_pct": 93,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/pylons-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/pylons-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },
@@ -3474,8 +3510,8 @@
           "name": "Sable",
           "version": "0.1.0-alpha.1",
           "file": "sable-0.1.0-alpha.1.hmod",
-          "sha256": "80307a9b77cda0e1b382efe958dfed9b38a6f2e4ff68e775e13e37dc0457c38f",
-          "size": 44427,
+          "sha256": "1a657557d2f842155302acc3081f8798c1bac0ab48da1283205aa54f1ab0edb7",
+          "size": 44441,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -3485,7 +3521,8 @@
             "worldgen"
           ],
           "parity_pct": 40,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sable-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/sable-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "sawmill",
@@ -3519,8 +3556,8 @@
           "name": "Silent Gear Metalworks",
           "version": "0.1.0-alpha.1",
           "file": "sgearmetalworks-0.1.0-alpha.1.hmod",
-          "sha256": "d069c40023641b0c58425c108979446397179d6cc81a953d95b85203c370cfb7",
-          "size": 132693,
+          "sha256": "4806943c7729dcac08cb2837e99a3a798ec7609d7a38734ce4ce623f482118a4",
+          "size": 132690,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -3529,7 +3566,8 @@
             "equipment"
           ],
           "parity_pct": 66,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/sgearmetalworks-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/sgearmetalworks-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         },
         {
           "pkg_id": "shiny",
@@ -3683,8 +3721,8 @@
           "name": "Jonn's Trophies",
           "version": "0.1.0-alpha.1",
           "file": "trophymanager-0.1.0-alpha.1.hmod",
-          "sha256": "0e6145bbd887676b1bc7bdd69a71c8837a24d0ed2088a3ccde6e6729932f6992",
-          "size": 46024,
+          "sha256": "8cdbf33fb091236edd625d0d8d870e74ecacbff1b84da19ed1eed6ff0a819b4c",
+          "size": 46037,
           "license": "MIT",
           "asset_policy": "CLEAN_ROOM_ORIGINAL",
           "is_cleanroom": true,
@@ -3693,7 +3731,8 @@
             "decoration"
           ],
           "parity_pct": 72,
-          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.0-registry/trophymanager-0.1.0-alpha.1.hmod"
+          "release_url": "https://github.com/Dawnforger/atm10-aeronautics-horizon/releases/download/v0.5.1-registry/trophymanager-0.1.0-alpha.1.hmod",
+          "release_tag": "v0.5.1-registry"
         }
       ]
     },

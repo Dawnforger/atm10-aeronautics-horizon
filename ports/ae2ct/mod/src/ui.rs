@@ -177,7 +177,7 @@ impl TreeUi {
     pub fn export_png(&self, cfg: Config) -> Result<String, String> {
         let st = lock(&self.inner);
         let Some(ref mgr) = st.manager else {
-            return Err("Waiting for craft confirm calculation to complete".to_owned());
+            return Err("Crafting calculation is still running".to_owned());
         };
         let bytes = render_tree_png(mgr, cfg.screenshot_show_count);
         let cwd = std::env::current_dir().unwrap_or_else(|_| std::path::PathBuf::from("."));

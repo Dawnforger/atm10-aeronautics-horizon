@@ -97,7 +97,7 @@ fn open_p2p_terminal(state: &State, host: &mut dyn ServerHost, player: u128, pos
         if let Some(owner) = w.p2p_terminal_owner(&dim, pos)
             && owner != player
         {
-            "[CDR] This P2P Terminal belongs to another player.".to_string()
+            "[CDR] Only the owner of this P2P Terminal may access it.".to_string()
         } else {
             let listings = w.p2p_listings.iter().filter(|l| l.dimension == dim).count();
             let reqs = w.p2p_requests.iter().filter(|r| r.dimension == dim).count();
@@ -139,7 +139,7 @@ fn interact_p2p_link(state: &State, host: &mut dyn ServerHost, player: u128, pos
     };
     match existing {
         Some(link) if link.owner != player => {
-            tell(host, player, "[CDR] This P2P Link belongs to another player.");
+            tell(host, player, "[CDR] Only the owner of this P2P Link may modify it.");
         }
         Some(link) => {
             tell(
@@ -172,7 +172,7 @@ fn open_admin_market(
         tell(
             host,
             player,
-            "[CDR] You must be in Creative mode or have operator permissions to use this.",
+            "[CDR] Creative mode or operator rank is required here.",
         );
         return;
     }
@@ -930,7 +930,7 @@ pub fn run_cadr_command_in_dim(
                 .map(|l| format!("#{} {}x {} @ {}sp", l.id, l.amount, l.item_id, l.unit_price_spurs))
                 .collect();
             if list.is_empty() {
-                "[CDR] No P2P listings in this dimension.".into()
+                "[CDR] There are no active P2P listings in the current dimension.".into()
             } else {
                 format!("[CDR] P2P listings: {}", list.join("; "))
             }
@@ -950,7 +950,7 @@ pub fn run_cadr_command_in_dim(
                 })
                 .collect();
             if list.is_empty() {
-                "[CDR] No P2P requests in this dimension.".into()
+                "[CDR] There are no open P2P requests in the current dimension.".into()
             } else {
                 format!("[CDR] P2P requests: {}", list.join("; "))
             }

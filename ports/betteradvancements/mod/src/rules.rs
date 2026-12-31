@@ -168,9 +168,9 @@ pub enum CriteriaDetail {
     /// List which criteria have already been obtained plus remaining count.
     #[default]
     Default,
-    /// Only reveal unobtained criteria.
+    /// Show remaining missing criteria only.
     Spoiler,
-    /// Show both obtained and unobtained criteria.
+    /// Include both completed and remaining criteria.
     All,
 }
 
@@ -213,9 +213,9 @@ impl CriteriaDetail {
     pub const fn comment(self) -> &'static str {
         match self {
             CriteriaDetail::Off => "Vanilla default",
-            CriteriaDetail::Default => "List which criteria you have already obtained",
-            CriteriaDetail::Spoiler => "Only reveal unobtained criteria",
-            CriteriaDetail::All => "Show both obtained and unobtained criteria",
+            CriteriaDetail::Default => "Display completed criteria only",
+            CriteriaDetail::Spoiler => "Show remaining missing criteria only",
+            CriteriaDetail::All => "Include both completed and remaining criteria",
         }
     }
 

@@ -45,14 +45,14 @@ impl Config {
     pub const KEY_SCREENSHOT_SHOW_COUNT: &'static str = "screenshot_show_count";
     pub const KEY_SHOW_MISSING_ONLY_BY_DEFAULT: &'static str = "show_missing_only_by_default";
 
-    /// Render the canonical TOML file matching upstream comments and keys.
+    /// Serialize settings to TOML with Horizon port comments.
     pub fn to_toml(self) -> String {
         format!(
-            "# true: compact, false: loose\n\
+            "# Compact layout when true, spaced layout when false\n\
              use_compact_tree = {}\n\
-             # show count in screenshot\n\
+             # Include item counts inside exported screenshots\n\
              screenshot_show_count = {}\n\
-             # show missing only by default\n\
+             # Default to hiding satisfied ingredients in the missing view\n\
              show_missing_only_by_default = {}\n",
             self.use_compact_tree, self.screenshot_show_count, self.show_missing_only_by_default
         )
@@ -868,26 +868,30 @@ pub fn format_number(value: f64) -> String {
     }
 }
 
-/// Format node quantity matching `CraftingTreeWidget.getDrawAmount`.
-///
-/// - Fluids >= 1000 mB -> `<n>B`, else `<n>`
-/// - Items >= 1_000_000_000 -> `<n>G`, >= 1_000_000 -> `<n>M`, >= 1_000 -> `<n>K`, else `<n>`
-pub fn get_draw_amount(key: &StackKey, amount: i64) -> String {
-    if key.kind == StackKind::Fluid {
-        if amount >= 1_000 {
-            format!("{}B", format_number(amount as f64 / 1_000.0))
-        } else {
-            amount.to_string()
+const FLUID_SCALES: &[(i64, &str)] = &[(1_000, "B")];
+const ITEM_SCALES: &[(i64, &str)] = &[
+    (1_000_000_000, "G"),
+    (1_000_000, "M"),
+    (1_000, "K"),
+];
+
+fn format_with_scales(amount: i64, scales: &[(i64, &str)]) -> String {
+    for &(divisor, suffix) in scales {
+        if amount >= divisor {
+            let scaled = format_number(amount as f64 / divisor as f64);
+            return format!("{scaled}{suffix}");
         }
-    } else if amount >= 1_000_000_000 {
-        format!("{}G", format_number(amount as f64 / 1_000_000_000.0))
-    } else if amount >= 1_000_000 {
-        format!("{}M", format_number(amount as f64 / 1_000_000.0))
-    } else if amount >= 1_000 {
-        format!("{}K", format_number(amount as f64 / 1_000.0))
-    } else {
-        amount.to_string()
     }
+    amount.to_string()
+}
+
+/// Format a node quantity using compact SI suffixes for items and buckets for fluids.
+pub fn get_draw_amount(key: &StackKey, amount: i64) -> String {
+    let scales = match key.kind {
+        StackKind::Fluid => FLUID_SCALES,
+        _ => ITEM_SCALES,
+    };
+    format_with_scales(amount, scales)
 }
 
 /// Category of tooltip shown for a hovered tree node.

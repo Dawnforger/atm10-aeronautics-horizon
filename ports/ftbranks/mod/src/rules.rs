@@ -416,7 +416,7 @@ impl Condition {
     /// Human-readable summary for `/ftbranks show_rank`.
     pub fn describe(&self) -> String {
         match self {
-            Self::Default => "(none: players must be added)".to_owned(),
+            Self::Default => "(empty — assign members manually)".to_owned(),
             Self::AlwaysActive => "always_active".to_owned(),
             Self::Op => "op".to_owned(),
             Self::CreativeMode => "creative_mode".to_owned(),
@@ -598,7 +598,7 @@ impl Condition {
                             .ok_or_else(|| "xor condition missing 'conditions' array".to_owned())?;
                         if list.len() != 2 {
                             return Err(
-                                "XOR condition takes exactly two sub-conditions".to_owned()
+                                "XOR requires precisely 2 child predicates".to_owned()
                             );
                         }
                         let a = Self::from_json(&list[0])?;
@@ -1382,9 +1382,9 @@ pub fn generate_readme(command_names: &[String]) -> String {
         "=== FTB Ranks ===".to_owned(),
         String::new(),
         "Wiki: https://docs.feed-the-beast.com/mod-docs/mods/suite/Ranks/".to_owned(),
-        "To refresh this file, run /ftbranks refresh_readme".to_owned(),
+        "Regenerate this reference with /ftbranks refresh_readme".to_owned(),
         String::new(),
-        "= All available command nodes =".to_owned(),
+        "=== Registered Command Permission Nodes ===".to_owned(),
     ];
     let mut sorted: Vec<String> = command_names
         .iter()

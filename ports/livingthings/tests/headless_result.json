@@ -63,7 +63,7 @@
     {
       "step": "10:command",
       "ok": true,
-      "detail": "{\"chat\":[\"Check out the source code on GitHub: https://github.com/tristankechlo/LivingThings\"],\"ok\":true}"
+      "detail": "{\"chat\":[\"Source repository (GitHub): https://github.com/tristankechlo/LivingThings\"],\"ok\":true}"
     },
     {
       "step": "11:assert_message",

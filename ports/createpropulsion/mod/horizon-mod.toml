@@ -1,8 +1,9 @@
 id = "createpropulsion"
 name = "Create Propulsion: Simulated"
 version = "0.1.0-alpha.1"
-description = "Unofficial Horizon port of Create Propulsion: Simulated (MIT License). Clean-room Rust rewrite matching ATM10 Aeronautics behavior: thrusters (liquid, solid, ion, vector, creative), fuels, coral generator, burners, stirling engine, redstone transmission/converter, tilt adapters, cables, platinum ores/tanks/vessels, wings, and contraption scan tools."
+description = "Unofficial Horizon port of Create Propulsion: Simulated (GPL-3.0-or-later code, CC-BY-NC-SA-4.0 assets). Clean-room Rust rewrite matching ATM10 Aeronautics behavior: thrusters (liquid, solid, ion, vector, creative), fuels, coral generator, burners, stirling engine, redstone transmission/converter, tilt adapters, cables, platinum ores/tanks/vessels, wings, and contraption scan tools."
 authors = ["Sergey Feduk, Tronco_78, Bunting_chj, SSnowly, KyivSec", "Dawnforger (Horizon port)"]
+license = "GPL-3.0-or-later AND CC-BY-NC-SA-4.0"
 api = "0.2"
 side = "both"
 capabilities = ["registries"]

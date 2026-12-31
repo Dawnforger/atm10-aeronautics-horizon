@@ -622,7 +622,7 @@ pub(crate) fn run_command_with_ops(
                 }
             }
             if ids.len() == 1 {
-                "Cleared name of sub-level".to_owned()
+                "Removed custom label from sub-level".to_owned()
             } else {
                 format!("Cleared name of {} sub-levels", ids.len())
             }
@@ -1170,13 +1170,13 @@ pub(crate) fn run_command_with_ops(
             };
             let mut w = state.world.lock().unwrap();
             let Some(&id1) = w.resolve_selector(&t1, origin).first() else {
-                return Some("Failed to find sub-level for joint".to_owned());
+                return Some("No matching sub-level located for this joint".to_owned());
             };
             let body2 = if t2 == "world" {
                 None
             } else {
                 let Some(&id2) = w.resolve_selector(&t2, origin).first() else {
-                    return Some("Failed to find sub-level for joint".to_owned());
+                    return Some("No matching sub-level located for this joint".to_owned());
                 };
                 Some(id2)
             };
@@ -1282,7 +1282,7 @@ fn assemble_area_cmd(
         return e;
     }
     if !ops.has_level(dim) {
-        return "Couldn't find sub-level container for this level!".to_owned();
+        return "Missing sub-level registry for the current dimension.".to_owned();
     }
     let min = [from[0].min(to[0]), from[1].min(to[1]), from[2].min(to[2])];
     let max = [from[0].max(to[0]), from[1].max(to[1]), from[2].max(to[2])];
@@ -1302,9 +1302,9 @@ fn assemble_area_cmd(
     }
     if blocks.is_empty() {
         return if shatter {
-            "Couldn't shatter into sub-levels, no valid blocks found".to_owned()
+            "Shatter aborted: no eligible blocks detected".to_owned()
         } else {
-            "Couldn't assemble sub-level, no valid blocks found".to_owned()
+            "Assembly aborted: no eligible blocks detected".to_owned()
         };
     }
 
@@ -1371,7 +1371,7 @@ fn assemble_sphere_cmd(
     shatter: bool,
 ) -> String {
     if !ops.has_level(dim) {
-        return "Couldn't find sub-level container for this level!".to_owned();
+        return "Missing sub-level registry for the current dimension.".to_owned();
     }
     let r2 = radius * radius;
     let mut blocks = BTreeMap::new();
@@ -1391,9 +1391,9 @@ fn assemble_sphere_cmd(
     }
     if blocks.is_empty() {
         return if shatter {
-            "Couldn't shatter into sub-levels, no valid blocks found".to_owned()
+            "Shatter aborted: no eligible blocks detected".to_owned()
         } else {
-            "Couldn't assemble sub-level, no valid blocks found".to_owned()
+            "Assembly aborted: no eligible blocks detected".to_owned()
         };
     }
     for wp in &world_positions {
@@ -1460,14 +1460,14 @@ fn assemble_connected_cmd(
     shatter: bool,
 ) -> String {
     if !ops.has_level(dim) {
-        return "Couldn't find sub-level container for this level!".to_owned();
+        return "Missing sub-level registry for the current dimension.".to_owned();
     }
     let blocks = physics::flood_fill_connected(from, capacity, |pos| ops.read_block(dim, pos));
     if blocks.is_empty() {
         return if shatter {
-            "Couldn't shatter into sub-levels, no valid blocks found".to_owned()
+            "Shatter aborted: no eligible blocks detected".to_owned()
         } else {
-            "Couldn't assemble sub-level, no valid blocks found".to_owned()
+            "Assembly aborted: no eligible blocks detected".to_owned()
         };
     }
     for &lpos in blocks.keys() {

@@ -8,7 +8,7 @@
 ## Wave 5 Deep Audit Fixes (vs `ftb-teams-neoforge-2101.1.10.jar` bytecode)
 
 1. Added `promote_members` / `demote_members` in `rules.rs` plus `/ftbteams party promote <players:players>` and `/ftbteams party demote <players:players>` commands (Owner-only; exact upstream `PartyTeam.promote`/`demote` semantics rejecting non-`Member` / non-`Officer` targets).
-2. Fixed `leave_party` to match `PartyTeam.leave(UUID)`: an owner with `> 1` party members now receives `TeamError::OwnerCantLeave` (`"You must transfer ownership of the team before you can leave!"`); leaving as the sole remaining member still disbands the party.
+2. Fixed `leave_party` to match `PartyTeam.leave(UUID)`: an owner with `> 1` party members now receives `TeamError::OwnerCantLeave` (`"Hand over team leadership first before exiting."`); leaving as the sole remaining member still disbands the party.
 3. Fixed `/ftbteams info server_id` to return a persistent non-nil `server_id` UUID stored in `state.json` (matching `TeamManagerImpl.getId()`), with backward-compatible generation when loading legacy state files lacking `server_id`.
 4. Fixed `/ftbteams party allies list` to reject non-party (personal) teams with `NotInParty`.
 5. Added upstream-matching team/target notifications on `party kick`, `party allies add`, and `party allies remove`, and updated `force-disband` feedback to print the party's display name and UUID.

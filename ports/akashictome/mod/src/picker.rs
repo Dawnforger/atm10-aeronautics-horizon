@@ -263,7 +263,7 @@ pub fn draw_crosshair_hint(host: &dyn ClientHost, cfg: &Config, draw: &mut dyn D
     }
     let hint = host
         .translate("akashictome.click_morph")
-        .unwrap_or_else(|| "Shift-right click to change".to_string());
+        .unwrap_or_else(|| "Sneak-use to cycle entries".to_string());
 
     let size = draw.size();
     let x = size[0] * 0.5 - 17.0;

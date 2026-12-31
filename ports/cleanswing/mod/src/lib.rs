@@ -101,6 +101,9 @@ impl Hooks for Cleanswing {
         if !event.targets.is_empty() {
             return Flow::Continue;
         }
+        if !host.on(rules::MOD_ID) {
+            return Flow::Continue;
+        }
         if host
             .local_player()
             .is_some_and(|p| p.is_spectator(host) == Some(true))

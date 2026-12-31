@@ -25,7 +25,7 @@
      - `UnmeltableSnowPart::random_tick` returns `Flow::Cancel`
      - `FlammableLeavesPart` & `FaceAttachedPart { flammable: true }` return `(60, 30)` (`ignite`, `burn`)
      - `SixDirectionalWebPart::entity_inside` queues `EntityWrite::StuckIn([0.25, 0.05000000074505806, 0.25])`
-     - `ToggleInfoItemPart::tooltip` appends gray (`0xFFAAAAAA`) translatable `mcwholidays.toggle.desc` with upstream fallback `"Right click to toggle between variations"`
+     - `ToggleInfoItemPart::tooltip` appends gray (`0xFFAAAAAA`) translatable `mcwholidays.toggle.desc` with upstream fallback `"Use the block to cycle decorative variants"`
      - `PlacementOrient` rules verification
   3. Content build (`tools/build_content.py`): **PASS**
      - 334 clean-room block declarations (`data/mcwholidays/horizon/block/*.json`), verified 0 blockstate property mismatches across all 334 blocks
@@ -58,7 +58,7 @@
 - Confirmed all 49 non-Part-wired blocks are pure vanilla-template blocks (candy cane blocks/slabs/stairs, carved/lit pumpkins, cobwebs, icicles, mistletoe, pines, snowy grass/ferns, snowy grass block).
 - Verified `Garland.isBlockStairs` checks `instanceof Garland`, matching our `rules::is_garland`.
 - Verified `SixDirectionalLeaves` and all `BlockInit$1..$7` return `getFlammability = 30`, `getFireSpreadSpeed = 60`, matching `rules.rs`.
-- Aligned `ToggleInfoItemPart::tooltip` fallback text verbatim with `en_us.json` (`"Right click to toggle between variations"`).
+- Aligned `ToggleInfoItemPart::tooltip` fallback text verbatim with `en_us.json` (`"Use the block to cycle decorative variants"`).
 
 ## Headless Live Spec (`tests/headless_spec.json`)
 

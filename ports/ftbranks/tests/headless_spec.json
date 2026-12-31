@@ -114,7 +114,7 @@
     },
     {
       "action": "assert_message",
-      "contains": "Ranks reloaded from disk!"
+      "contains": "Rank definitions refreshed from storage."
     },
     {
       "action": "command",

@@ -1,6 +1,7 @@
 Create Propulsion: Simulated Horizon Port
 Original mod: Create Propulsion: Simulated (createpropulsion)
 Authors: Sergey Feduk, Tronco_78, Bunting_chj, SSnowly, KyivSec
-License: MIT License
+Upstream License: GPL-3.0-or-later (code) AND CC-BY-NC-SA-4.0 (assets)
+Bundled license texts: LICENSE-GPL-3.0.txt, LICENSE-CC-BY-NC-SA-4.0.txt
 URL: https://www.curseforge.com/minecraft/mc-mods/create-propulsion-simulated
-Asset policy: PERMISSIVE_EXTRACT
+Asset policy: PERMISSIVE_EXTRACT (flagged Mojang-derived textures replaced with original art)

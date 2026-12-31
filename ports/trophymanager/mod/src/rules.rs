@@ -114,7 +114,7 @@ pub const CREATIVE_ENTITY_TROPHIES: &[&str] = &[
 pub struct TrophyConfig {
     /// Should trophies drop from players when killed by another player?
     pub drop_from_players: bool,
-    /// Should trophies drop from mobs when killed by a player?
+    /// Controls whether player mob kills can award trophies.
     pub drop_from_mobs: bool,
     /// Does Looting increase drop chance (adds `1 + looting` extra rolls)?
     pub apply_looting: bool,

@@ -269,7 +269,7 @@ impl ItemPart for ToggleInfoItemPart {
         event.lines.push((
             Text::translate_with_fallback(
                 rules::TOGGLE_DESC_KEY,
-                "Right click to toggle between variations",
+                "Use the block to cycle decorative variants",
                 Vec::new(),
             ),
             rules::TOGGLE_DESC_COLOR,
@@ -717,7 +717,7 @@ mod tests {
             ToggleInfoItemPart.tooltip(&host, &mut event);
             let rendered = format!("{:?}", lines[0].0);
             assert!(rendered.contains("mcwholidays.toggle.desc"));
-            assert!(rendered.contains("Right click to toggle between variations"));
+            assert!(rendered.contains("Use the block to cycle decorative variants"));
         });
     }
 }

@@ -14,7 +14,7 @@
 - **MC 26.4.1 loot table schema fix**: Removed `"bonus_rolls": 0.0` from all 5 generated block loot tables in `tools/build_content.py` (`rolls` is integer `1`).
 - **Item stack size parity**: Fixed `delivery_marker` `max_stack_size` from `16` to `1` in `tools/build_content.py` (matches upstream `ModItems.java` `stacksTo(1)`).
 - **P2P Link & Terminal ownership + cascade cleanup**:
-  - `P2PLinkBlockPart` right-click no longer overwrites another player's link owner; now denies non-owners with `[CDR] This P2P Link belongs to another player.` (matching upstream `P2PLinkBlock.useWithoutItem`). Unbound links (e.g. from `/setblock`) bind on first interact.
+  - `P2PLinkBlockPart` right-click no longer overwrites another player's link owner; now denies non-owners with `[CDR] Only the owner of this P2P Link may modify it.` (matching upstream `P2PLinkBlock.useWithoutItem`). Unbound links (e.g. from `/setblock`) bind on first interact.
   - Added `DeliveryWorldState::remove_p2p_link_at` called from `player_destroyed_block` to cancel all `p2p_requests` and `p2p_listings` referencing the broken link's `link_id` (matching upstream `P2PLinkBlock.onRemove`).
   - `P2PTerminalBlockPart` now records `set_placed_by` owner in `terminal_owners`, enforces ownership on right-click, and cleans up on `player_destroyed_block` (matching upstream `P2PTerminalBlock`).
 - **Admin Market permission parity**: `open_admin_market` now allows players who are Creative **or** have `player.permission_level(&*host) >= 2` (matching upstream `AdminBlock.openAdmin`).

@@ -411,32 +411,32 @@ pub struct ProjectLink {
 pub const PROJECT_LINKS: &[ProjectLink] = &[
     ProjectLink {
         key: "github",
-        message: "Check out the source code on GitHub:",
+        message: "Source repository (GitHub):",
         url: "https://github.com/tristankechlo/LivingThings",
     },
     ProjectLink {
         key: "issue",
-        message: "If you found an issue, submit it here:",
+        message: "Bug tracker:",
         url: "https://github.com/tristankechlo/LivingThings/issues",
     },
     ProjectLink {
         key: "wiki",
-        message: "The wiki can be found here:",
+        message: "Documentation wiki:",
         url: "https://github.com/tristankechlo/Living-Things/wiki",
     },
     ProjectLink {
         key: "discord",
-        message: "Join the Discord here:",
+        message: "Community Discord server:",
         url: "https://discord.gg/bhUaWhq",
     },
     ProjectLink {
         key: "curseforge",
-        message: "Check out the CurseForge page here:",
+        message: "Upstream CurseForge listing:",
         url: "https://curseforge.com/minecraft/mc-mods/living-things",
     },
     ProjectLink {
         key: "modrinth",
-        message: "Check out the Modrinth page here:",
+        message: "Upstream Modrinth listing:",
         url: "https://modrinth.com/mod/living-things",
     },
 ];

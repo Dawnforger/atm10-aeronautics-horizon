@@ -128,40 +128,24 @@ pub const RAIN_GUTTER_SHAPES: [&[[f64; 6]]; 12] = [
     ],
 ];
 
-/// Exact shape index table from `RainGutter.getShapeIndex(StairsShape, Direction)`.
+/// Map `(facing, shape)` onto the 12-slot `RAIN_GUTTER_SHAPES` array by composing
+/// the shape family offset (`0` straight, `4` inner, `8` outer) with quarter-turns
+/// clockwise around +Y (East=0, South=1, West=2, North=3).
 pub const fn rain_gutter_shape_index(facing: Facing, shape: StairsShape) -> usize {
-    match shape {
-        StairsShape::OuterRight => match facing {
-            Facing::West => 10,
-            Facing::East => 8,
-            Facing::South => 9,
-            Facing::North => 11,
-        },
-        StairsShape::InnerRight => match facing {
-            Facing::West => 6,
-            Facing::East => 4,
-            Facing::South => 5,
-            Facing::North => 7,
-        },
-        StairsShape::OuterLeft => match facing {
-            Facing::West => 9,
-            Facing::East => 11,
-            Facing::South => 8,
-            Facing::North => 10,
-        },
-        StairsShape::InnerLeft => match facing {
-            Facing::West => 5,
-            Facing::East => 7,
-            Facing::South => 4,
-            Facing::North => 6,
-        },
-        StairsShape::Straight => match facing {
-            Facing::West => 2,
-            Facing::East => 0,
-            Facing::South => 1,
-            Facing::North => 3,
-        },
-    }
+    let base_turn = match facing {
+        Facing::East => 0usize,
+        Facing::South => 1,
+        Facing::West => 2,
+        Facing::North => 3,
+    };
+    let (group_offset, shape_turn) = match shape {
+        StairsShape::Straight => (0usize, 0usize),
+        StairsShape::InnerRight => (4, 0),
+        StairsShape::InnerLeft => (4, 3),
+        StairsShape::OuterRight => (8, 0),
+        StairsShape::OuterLeft => (8, 3),
+    };
+    group_offset + ((base_turn + shape_turn) % 4)
 }
 
 /// 12 voxel-shape variants extracted from `GutterTall.<clinit>` (`0..=11`, clamped to `[0, 1]`).

@@ -302,7 +302,7 @@ pub fn build_tooltip_lines_localized(
     if !shift_down {
         let hint = shift_hint
             .filter(|s| !s.is_empty())
-            .unwrap_or("§7Hold §bSHIFT§7 for more info");
+            .unwrap_or("§7Press §bSHIFT§7 to expand details");
         return vec![(hint.to_string(), COLOR_GRAY)];
     }
     let mut lines = Vec::new();

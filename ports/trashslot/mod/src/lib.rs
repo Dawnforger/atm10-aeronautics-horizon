@@ -220,7 +220,7 @@ fn handle_server_trash_click(
     ) {
         TrashClickOutcome::NoOp => {}
         TrashClickOutcome::Denied => {
-            game::action_bar(host, player.uuid(), "Item cannot be trashed!");
+            game::action_bar(host, player.uuid(), "This item is protected from deletion.");
             game::sync_trash_item(host, player, stored);
         }
         TrashClickOutcome::Trash {
@@ -332,7 +332,7 @@ fn handle_server_delete_from_slot(
     let target_id = target_item.id(&*host);
     let tagged = game::is_in_cannot_delete_tag(&*host, target_item);
     if !rules::can_delete(&target_id, tagged, &cfg.deletion_deny_list) {
-        game::action_bar(host, player.uuid(), "Item cannot be trashed!");
+        game::action_bar(host, player.uuid(), "This item is protected from deletion.");
         let stored = game::load_trash_item(host, player);
         game::sync_trash_item(host, player, stored);
         return;
@@ -627,7 +627,7 @@ impl Hooks for Trashslot {
         ));
         let _ = r.register_setting(SettingSpec::toggle(
             "enable_delete_keys_in_creative",
-            "Delete Keys in Creative",
+            "Allow Delete Shortcuts in Creative Mode",
             true,
         ));
         let _ = r.register_setting(SettingSpec::toggle(
@@ -943,7 +943,7 @@ impl Hooks for Trashslot {
             event.draw.fill([ir.x, ir.y, 16.0, 16.0], hl);
 
             let tip = if !carried_allowed {
-                "Item cannot be trashed!".to_owned()
+                "This item is protected from deletion.".to_owned()
             } else if is_creative || instant_deletion {
                 "Destroy Item".to_owned()
             } else if carried_stack.is_some() {

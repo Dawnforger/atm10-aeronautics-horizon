@@ -558,7 +558,7 @@ impl TravelError {
             Self::NotEnoughChronons => "Error: Not enough chronons",
             Self::AlreadyOpen => "Timedoor already opened",
             Self::DynamicLocationNotAllowed => {
-                "You may not add player, spatial anchor, or other dynamic locations to this device"
+                "Dynamic targets (players or spatial anchors) cannot be stored on this device"
             }
             Self::WalletFull => "Error: Card Wallet is full (18/18)",
         }
