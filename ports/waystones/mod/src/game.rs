@@ -201,6 +201,14 @@ pub fn is_creative(host: &dyn ServerHost, player: u128) -> bool {
         .unwrap_or(false)
 }
 
+/// Whether a player may run operator commands.
+pub fn is_op(host: &dyn ServerHost, player: u128) -> bool {
+    host.player(player)
+        .and_then(|p| p.permission_level(host))
+        .unwrap_or(0)
+        >= 2
+}
+
 /// Read player's current XP level.
 pub fn player_levels(host: &dyn ServerHost, player: u128) -> i32 {
     host.player(player)
