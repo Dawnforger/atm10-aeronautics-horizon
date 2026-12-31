@@ -2,7 +2,6 @@
 
 use crate::rules::{GlobalPos, WaystoneKind, WaystoneRecord, WaystoneRegistry, format_distance};
 use mod_api::*;
-use std::path::PathBuf;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Current unix timestamp in seconds (used for wall-clock cooldowns matching Waystones).
@@ -274,33 +273,36 @@ pub fn give_item(host: &mut dyn ServerHost, player: u128, item_id: &str, count: 
         .is_ok()
 }
 
-/// Path to the persistent waystone registry file inside the active world directory.
-pub fn save_path(host: &dyn ServerHost) -> Option<PathBuf> {
-    Some(host.world_dir()?.join("waystones").join("registry.tsv"))
+/// The registry's file in the world's `horizon-mod-data/waystones/`, the same on native and wasm builds.
+const SAVE_FILE: &str = "registry.tsv";
+
+/// Persist the registry with the world; the host replaces the file at once.
+pub fn save_registry(host: &dyn ServerHost, reg: &WaystoneRegistry) -> Result<(), ConfigFileError> {
+    host.world_data_files()
+        .write(&ConfigPath::new(SAVE_FILE)?, reg.to_save_string().as_bytes())
 }
 
-/// Atomically persist the registry to disk.
-pub fn save_registry(host: &dyn ServerHost, reg: &WaystoneRegistry) -> bool {
-    let Some(path) = save_path(host) else {
-        return false;
+/// The open world's registry, an empty one when the world has none yet. An error means it is not
+/// known what the world holds (no world is open yet, an unreadable file): ask again later, and
+/// don't save over it.
+pub fn load_registry(host: &dyn ServerHost) -> Result<WaystoneRegistry, ConfigFileError> {
+    let bytes = match host.world_data_files().read(&ConfigPath::new(SAVE_FILE)?) {
+        Err(ConfigFileError::NotFound) => legacy_save(host).unwrap_or_default(),
+        read => read?,
     };
-    if let Some(parent) = path.parent()
-        && std::fs::create_dir_all(parent).is_err()
-    {
-        return false;
-    }
-    let tmp = path.with_extension("tsv.tmp");
-    if std::fs::write(&tmp, reg.to_save_string()).is_err() {
-        return false;
-    }
-    std::fs::rename(&tmp, &path).is_ok()
+    Ok(WaystoneRegistry::from_save_string(&String::from_utf8_lossy(&bytes)))
 }
 
-/// Load the registry from disk if a save file exists.
-pub fn load_registry(host: &dyn ServerHost) -> Option<WaystoneRegistry> {
-    let path = save_path(host)?;
-    let raw = std::fs::read_to_string(path).ok()?;
-    Some(WaystoneRegistry::from_save_string(&raw))
+/// What 0.1.0-alpha.1 saved in `<world>/waystones/`; the next save writes it to the new place.
+#[cfg(not(target_arch = "wasm32"))]
+fn legacy_save(host: &dyn ServerHost) -> Option<Vec<u8>> {
+    std::fs::read(host.world_dir()?.join("waystones").join(SAVE_FILE)).ok()
+}
+
+/// A wasm mod has no path in the game's file system, and no wasm build saved there.
+#[cfg(target_arch = "wasm32")]
+fn legacy_save(_: &dyn ServerHost) -> Option<Vec<u8>> {
+    None
 }
 
 /// Format a human-readable list of destination waystones for chat selection.

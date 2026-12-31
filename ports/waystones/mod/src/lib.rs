@@ -29,15 +29,33 @@ impl State {
         if *loaded {
             return;
         }
-        if let Some(reg) = game::load_registry(host) {
-            *self.registry.lock().unwrap_or_else(|e| e.into_inner()) = reg;
+        match game::load_registry(host) {
+            Ok(reg) => {
+                *self.registry.lock().unwrap_or_else(|e| e.into_inner()) = reg;
+                *loaded = true;
+            }
+            Err(ConfigFileError::NoWorld) => {}
+            Err(error) => eprintln!("[waystones] could not read the world's waystones: {error:?}"),
         }
-        *loaded = true;
     }
 
+    /// Saves the world's registry; nothing when it was never read, so an unread save isn't lost.
     fn save(&self, host: &dyn ServerHost) {
+        let loaded = self.loaded.lock().unwrap_or_else(|e| e.into_inner());
+        if !*loaded {
+            return;
+        }
         let reg = self.registry.lock().unwrap_or_else(|e| e.into_inner());
-        let _ = game::save_registry(host, &reg);
+        if let Err(error) = game::save_registry(host, &reg) {
+            eprintln!("[waystones] could not save the world's waystones: {error:?}");
+        }
+    }
+
+    /// Forgets the world before: the game keeps one value of a mod for every world it opens.
+    fn leave_world(&self) {
+        *self.loaded.lock().unwrap_or_else(|e| e.into_inner()) = false;
+        *self.registry.lock().unwrap_or_else(|e| e.into_inner()) = WaystoneRegistry::default();
+        *self.plates.lock().unwrap_or_else(|e| e.into_inner()) = WarpPlateTracker::default();
     }
 
     /// Perform a validated teleport, deduct XP levels, record cooldown, and consume memorial if applicable.
@@ -1019,7 +1037,15 @@ impl Hooks for Waystones {
         }
     }
 
-    fn server_starting(&self, host: &mut dyn ServerHost, _event: &mut ServerStartingEvent) {
+    fn server_about_to_start(
+        &self,
+        _host: &mut dyn ServerHost,
+        _event: &mut ServerAboutToStartEvent,
+    ) {
+        self.s.leave_world();
+    }
+
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
         self.s.ensure_loaded(host);
     }
 
