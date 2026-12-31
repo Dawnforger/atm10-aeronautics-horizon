@@ -1,31 +1,26 @@
 {
   "id": "horizon_skybound",
   "name": "Horizon Skybound",
-  "version": "0.5.0-alpha.1",
+  "version": "0.5.0-alpha.2",
   "game": "26.4.1",
-  "file": "horizon_skybound-0.5.0-alpha.1.hpack",
-  "path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/horizon_skybound-0.5.0-alpha.1.hpack",
-  "size": 64538,
-  "sha256": "412f24738da356f2c5da62df00ac8c3f327425f5d447fea6ce9825877374b906",
-  "mods_total": 300,
-  "mods_ours": 173,
-  "mods_registry": 127,
+  "file": "horizon_skybound-0.5.0-alpha.2.hpack",
+  "path": "/home/dawn/Documents/Claude/atm10a-horizon-ports/dist/horizon_skybound-0.5.0-alpha.2.hpack",
+  "size": 64636,
+  "sha256": "63e9adce5b5ccd0811f6806ea820d125235aad0334d554feb3c01dfb35be41cc",
+  "mods_total": 302,
+  "mods_ours": 177,
+  "mods_registry": 125,
+  "excluded": [
+    "refined_storage_horizon"
+  ],
   "skipped": [
-    [
-      "create_redline",
-      "not_in_registry"
-    ],
-    [
-      "effectgrid",
-      "not_in_registry"
-    ],
-    [
-      "lumenlance",
-      "not_in_registry"
-    ],
     [
       "undergarden",
       "disabled"
+    ],
+    [
+      "refined_storage_horizon",
+      "excluded_incompatible"
     ]
   ]
 }
