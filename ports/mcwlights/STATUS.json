@@ -13,7 +13,7 @@
   "hmod_sha256": "76124f7dce3850e28f10c829ed381bb2b1c9a23f40419558fb8567c7cda86e4f",
   "gaps": [
     "Client ambient flame/smoke particles (Block.animateTick) on TikiTorch, TorchObject, and candles not yet wired to hook:block_animate_tick.",
-    "Exact per-part Java VoxelShape outlines (shapes) are not yet emitted; lanterns, slabs, and chains inherit vanilla templates, torches use empty collision, and custom lights use occludes=false.",
+    "Outlines are one box around each light's model (tools/block_shapes.py), not the exact Java VoxelShapes; lanterns, slabs, and chains inherit vanilla templates, torches use empty collision, and custom lights use occludes=false.",
     "Redstone-triggered toggle click sound (LightBaseShort.neighborChanged) is not played in TickBlockEvent because LevelWriteHost does not expose play_sound directly."
   ],
   "hmod_bytes": 365404,

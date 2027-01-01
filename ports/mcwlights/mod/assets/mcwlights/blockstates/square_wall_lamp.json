@@ -5,7 +5,8 @@
         "facing": "north"
       },
       "apply": {
-        "model": "mcwlights:block/square_wall_lamp"
+        "model": "mcwlights:block/square_wall_lamp",
+        "y": 180
       }
     },
     {
@@ -13,8 +14,7 @@
         "facing": "south"
       },
       "apply": {
-        "model": "mcwlights:block/square_wall_lamp",
-        "y": 180
+        "model": "mcwlights:block/square_wall_lamp"
       }
     },
     {
@@ -23,7 +23,7 @@
       },
       "apply": {
         "model": "mcwlights:block/square_wall_lamp",
-        "y": 90
+        "y": 270
       }
     },
     {
@@ -32,7 +32,7 @@
       },
       "apply": {
         "model": "mcwlights:block/square_wall_lamp",
-        "y": 270
+        "y": 90
       }
     }
   ]

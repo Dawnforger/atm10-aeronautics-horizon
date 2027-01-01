@@ -5,7 +5,20 @@
     "explosion_resistance": 0.0,
     "light": 15,
     "sounds": "minecraft:oak_planks",
-    "occludes": false
+    "occludes": false,
+    "requires_tool": false
+  },
+  "shapes": {
+    "default": [
+      [
+        0.375,
+        0.0625,
+        0.375,
+        0.625,
+        0.875,
+        0.625
+      ]
+    ]
   },
   "collision_shapes": {
     "default": []
