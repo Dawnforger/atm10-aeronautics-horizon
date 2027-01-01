@@ -392,6 +392,38 @@ pub fn compute_jump_delta_y(config: &JumpConfig, status: BoatStatus, boost_level
     }
 }
 
+/// The body of a `ClientboundSetEntityMotionPacket`: the entity's id and its velocity, as vanilla's
+/// `Vec3.LP_STREAM_CODEC` writes it (15 bits an axis, scaled by the longest one).
+pub fn motion_body(entity: u32, velocity: [f64; 3]) -> Vec<u8> {
+    fn varint(mut v: u32, out: &mut Vec<u8>) {
+        while v > 0x7F {
+            out.push(v as u8 | 0x80);
+            v >>= 7;
+        }
+        out.push(v as u8);
+    }
+    let mut out = Vec::new();
+    varint(entity, &mut out);
+    let longest = velocity.iter().fold(0.0_f64, |most, v| most.max(v.abs()));
+    if longest.is_nan() || longest < 3.051_944_088_384_301e-5 {
+        out.push(0);
+        return out;
+    }
+    let scale = longest.min(1.717_986_918_3e10).ceil() as u64;
+    let long = scale > 3;
+    let packed = |v: f64| (((v / scale as f64).clamp(-1.0, 1.0) * 0.5 + 0.5) * 32766.0).round() as u64;
+    let bits = scale & 3 | u64::from(long) << 2
+        | packed(velocity[0]) << 3
+        | packed(velocity[1]) << 18
+        | packed(velocity[2]) << 33;
+    out.extend([bits as u8, (bits >> 8) as u8]);
+    out.extend(((bits >> 16) as u32).to_be_bytes());
+    if long {
+        varint((scale >> 2) as u32, &mut out);
+    }
+    out
+}
+
 /// Result of triggering a jump on a boat.
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct JumpOutcome {

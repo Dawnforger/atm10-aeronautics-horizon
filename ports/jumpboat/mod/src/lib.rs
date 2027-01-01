@@ -19,10 +19,14 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Serverbound play payload sent when a rider releases jump inside a boat.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PayloadCodec)]
+#[derive(Clone, Copy, Debug, PartialEq, PayloadCodec)]
 pub struct BoatJumpRequest {
     /// Riding jump boost percentage (`0..=100`).
     pub boost_level: VarInt,
+    /// The boat's velocity on the client that steers it, which alone knows it.
+    pub motion_x: f64,
+    pub motion_y: f64,
+    pub motion_z: f64,
 }
 
 /// Shared state across hooks and payload handlers.
@@ -176,7 +180,7 @@ impl Jumpboat {
         let Some(player) = player else {
             return "jumpboat: must be run as a player steering a boat".into();
         };
-        match execute_boat_jump(host, &self.state, player, boost, tick, false) {
+        match execute_boat_jump(host, &self.state, player, boost, [0.0; 3], tick, false) {
             JumpAttempt::NotControllingBoat => {
                 "jumpboat: you must be steering a boat to jump".into()
             }
@@ -202,30 +206,22 @@ impl Jumpboat {
         }
     }
 
-    fn on_key_mapping(&self, mapping: &str, pressed: bool, riding_boat: bool) -> Option<i32> {
-        if mapping != "key.jump" {
-            return None;
-        }
-        if pressed {
-            if riding_boat {
-                // key_mapping_pre fires pressed=true on OS key repeat; do not reset charge ticks.
-                lock(&self.state.charge).begin_if_idle();
+    /// One client tick, as `LocalPlayer.aiStep` counts a riding jump: it charges while the jump
+    /// mapping is held and is sent when it is let go. Returns the boost to send.
+    fn on_client_tick(&self, riding_boat: bool, jump: bool) -> Option<i32> {
+        let mut charge = lock(&self.state.charge);
+        if !riding_boat {
+            charge.cancel();
+            None
+        } else if !jump {
+            charge.finish()
+        } else {
+            if charge.charging {
+                charge.tick();
             } else {
-                lock(&self.state.charge).cancel();
+                charge.begin();
             }
             None
-        } else {
-            let boost = lock(&self.state.charge).finish()?;
-            riding_boat.then_some(boost)
-        }
-    }
-
-    fn on_client_tick(&self, riding_boat: bool) {
-        let mut charge = lock(&self.state.charge);
-        if riding_boat {
-            charge.tick();
-        } else {
-            charge.cancel();
         }
     }
 
@@ -309,7 +305,7 @@ impl Hooks for Jumpboat {
         let state = self.state.clone();
         let token = r
             .payload_handlers()
-            .registrar("1")
+            .registrar("2")
             .optional()
             .play_to_server_typed::<BoatJumpRequest>(
                 PayloadId(JUMP_PAYLOAD_CHANNEL.into()),
@@ -317,7 +313,8 @@ impl Hooks for Jumpboat {
                     let player = ctx.player().map_err(|e| format!("{e:?}"))?;
                     let host = ctx.server_host().map_err(|e| format!("{e:?}"))?;
                     let tick = state.server_tick.load(Ordering::Relaxed);
-                    let _ = execute_boat_jump(host, &state, player, req.boost_level.0, tick, true);
+                    let motion = [req.motion_x, req.motion_y, req.motion_z];
+                    let _ = execute_boat_jump(host, &state, player, req.boost_level.0, motion, tick, true);
                     Ok(())
                 },
             );
@@ -438,41 +435,31 @@ impl Hooks for Jumpboat {
         Flow::Continue
     }
 
-    fn key_mapping_pre(
-        &self,
-        host: &mut dyn ClientHost,
-        event: &mut KeyMappingPreEvent<'_>,
-    ) -> Flow {
-        if !host.on(MOD_ID) {
-            return Flow::Continue;
-        }
-        let riding_boat = host
-            .local_player()
-            .and_then(|p| player_controlling_boat(host, p))
-            .is_some();
-
-        if let Some(boost) = self.on_key_mapping(event.mapping, event.pressed, riding_boat)
-            && let Some(token) = lock(&self.state.jump_token).clone()
-        {
-            let _ = token.send(
-                host,
-                &BoatJumpRequest {
-                    boost_level: VarInt(boost),
-                },
-            );
-        }
-        Flow::Continue
-    }
-
+    /// Reads the mapping itself: `key_mapping_pre` hears the keyboard and the mouse, and no
+    /// controller.
     fn client_tick_pre(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPreEvent) {
         if !host.on(MOD_ID) {
             return;
         }
-        let riding_boat = host
+        let boat = host
             .local_player()
-            .and_then(|p| player_controlling_boat(host, p))
-            .is_some();
-        self.on_client_tick(riding_boat);
+            .and_then(|p| player_controlling_boat(host, p));
+        let jump = host.mapping("key.jump").ok().flatten().is_some_and(|key| key.down);
+        if let Some(boost) = self.on_client_tick(boat.is_some(), jump)
+            && let Some(token) = lock(&self.state.jump_token).clone()
+        {
+            let [motion_x, motion_y, motion_z] =
+                boat.and_then(|boat| boat.velocity(&*host)).unwrap_or_default();
+            let _ = token.send(
+                host,
+                &BoatJumpRequest {
+                    boost_level: VarInt(boost),
+                    motion_x,
+                    motion_y,
+                    motion_z,
+                },
+            );
+        }
     }
 
     fn register_commands(
@@ -642,30 +629,28 @@ mod tests {
     }
 
     #[test]
-    fn key_charge_and_release_dispatches_vanilla_boost() {
+    fn holding_jump_charges_and_letting_go_sends_vanillas_boost() {
         let mod_impl = Jumpboat::default();
-        assert_eq!(mod_impl.on_key_mapping("key.forward", true, true), None);
+        // On foot nothing charges.
+        assert_eq!(mod_impl.on_client_tick(false, true), None);
         assert!(!lock(&mod_impl.state.charge).charging);
 
-        assert_eq!(mod_impl.on_key_mapping("key.jump", true, false), None);
-        assert!(!lock(&mod_impl.state.charge).charging);
-
-        // Key repeat (pressed=true while already charging) must NOT reset charge ticks.
-        assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
-        assert!(lock(&mod_impl.state.charge).charging);
-        for i in 0..10 {
-            if i == 3 || i == 7 {
-                assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
-            }
-            mod_impl.on_client_tick(true);
+        // The first tick held starts the count, ten more fill the bar.
+        for _ in 0..11 {
+            assert_eq!(mod_impl.on_client_tick(true, true), None);
         }
-        assert_eq!(mod_impl.on_key_mapping("key.jump", false, true), Some(100));
+        assert_eq!(mod_impl.on_client_tick(true, false), Some(100));
         assert!(!lock(&mod_impl.state.charge).charging);
+        assert_eq!(mod_impl.on_client_tick(true, false), None, "sent once");
 
-        // Dismounting cancels pending charge cleanly.
-        assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
-        mod_impl.on_client_tick(false);
-        assert_eq!(mod_impl.on_key_mapping("key.jump", false, true), None);
+        // A tap is a small hop.
+        assert_eq!(mod_impl.on_client_tick(true, true), None);
+        assert_eq!(mod_impl.on_client_tick(true, false), Some(10));
+
+        // Dismounting cancels a pending charge.
+        assert_eq!(mod_impl.on_client_tick(true, true), None);
+        assert_eq!(mod_impl.on_client_tick(false, true), None);
+        assert_eq!(mod_impl.on_client_tick(true, false), None);
     }
 
     #[test]

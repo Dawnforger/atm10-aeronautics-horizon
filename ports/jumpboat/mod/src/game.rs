@@ -3,7 +3,7 @@
 use crate::rules::{
     BoatJumpState, BoatStatus, CONFIG_FILE_NAME, DEFAULT_JUMP_COOLDOWN_TICKS, JumpConfig,
     JumpOutcome, MAX_TRACKED_BOATS, SPLASH_SOUND, fluid_covers_top, fluid_overlaps_body,
-    infer_boat_status_detailed, is_boat_entity_id, is_water_fluid_id,
+    infer_boat_status_detailed, is_boat_entity_id, is_water_fluid_id, motion_body,
     sample_above_points_for_boat, sample_points_for_boat,
 };
 use crate::JumpboatState;
@@ -112,11 +112,13 @@ pub enum JumpAttempt {
 }
 
 /// Authoritatively execute a boat jump for `player` using current server config and state.
+/// `motion` is the boat's velocity as the player's client has it: the server doesn't know it.
 pub fn execute_boat_jump(
     host: &mut dyn ServerHost,
     state: &JumpboatState,
     player: PlayerRef,
     boost_level: i32,
+    motion: [f64; 3],
     current_tick: u64,
     enforce_cooldown: bool,
 ) -> JumpAttempt {
@@ -143,7 +145,7 @@ pub fn execute_boat_jump(
     let Some(status) = infer_entity_boat_status(host, boat) else {
         return JumpAttempt::Unavailable;
     };
-    let velocity = boat.velocity(host).unwrap_or([0.0, 0.0, 0.0]);
+    let velocity = motion.map(|v| if v.is_finite() { v.clamp(-4.0, 4.0) } else { 0.0 });
 
     let outcome = {
         let mut boats = lock(&state.boats);
@@ -155,11 +157,15 @@ pub fn execute_boat_jump(
         out
     };
 
-    let velocity_applied = if outcome.delta_y > 0.0 {
-        boat.set_velocity(host, outcome.new_velocity)
-    } else {
-        false
-    };
+    // The player's client moves a boat they steer, and the server holds its own copy at rest: a
+    // velocity set there was gone with the next tick and the boat never left the ground. So their
+    // client is told the new velocity. (`add_entity_motion` would need no `motion` from the client,
+    // but Horizon leaves boats out of it.)
+    let velocity_applied = outcome.delta_y > 0.0
+        && Identifier::parse("minecraft:set_entity_motion").is_ok_and(|id| {
+            let body = motion_body(boat_id, outcome.new_velocity);
+            host.player_send_packet(player, ClientboundPlayPacket::new(id, body)).is_ok()
+        });
     let splash_played = if outcome.play_splash {
         boat.play_sound(host, SPLASH_SOUND, outcome.splash_volume, outcome.splash_pitch)
     } else {

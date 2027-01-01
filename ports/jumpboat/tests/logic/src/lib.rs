@@ -12,6 +12,40 @@ mod tests {
     }
 
     #[test]
+    fn a_velocity_is_written_as_vanilla_reads_it() {
+        // Vec3.LP_STREAM_CODEC's reader.
+        fn read(body: &[u8]) -> (u32, [f64; 3]) {
+            let (mut at, mut id, mut shift) = (0, 0u32, 0);
+            loop {
+                id |= u32::from(body[at] & 0x7F) << shift;
+                at += 1;
+                shift += 7;
+                if body[at - 1] & 0x80 == 0 {
+                    break;
+                }
+            }
+            if body[at] == 0 {
+                return (id, [0.0; 3]);
+            }
+            let high = u32::from_be_bytes(body[at + 2..at + 6].try_into().unwrap());
+            let bits = u64::from(high) << 16 | u64::from(body[at + 1]) << 8 | u64::from(body[at]);
+            let mut scale = bits & 3;
+            if bits & 4 == 4 {
+                scale |= u64::from(body[at + 6]) << 2;
+            }
+            let axis = |by: u32| ((bits >> by & 32767) as f64 * 2.0 / 32766.0 - 1.0) * scale as f64;
+            (id, [axis(3), axis(18), axis(33)])
+        }
+        let velocities = [[0.0, 0.4, 0.0], [-0.35, 0.3, 0.12], [1.0, -1.0, 0.0], [0.1, 2.5, -4.0], [0.0, 9.75, 1.0]];
+        for (id, wanted) in [7, 300, 2_000_000, 5, 1].into_iter().zip(velocities) {
+            let (got, velocity) = read(&motion_body(id, wanted));
+            assert_eq!(got, id);
+            assert!(velocity.iter().zip(wanted).all(|(a, b)| (a - b).abs() < 1e-3), "{wanted:?}: {velocity:?}");
+        }
+        assert_eq!(motion_body(7, [0.0; 3]), [7, 0]);
+    }
+
+    #[test]
     fn smoke_mod_id_and_channel_valid() {
         assert!(is_valid_id(MOD_ID));
         assert!(is_valid_id(JUMP_PAYLOAD_CHANNEL));
