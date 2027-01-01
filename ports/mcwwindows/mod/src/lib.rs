@@ -87,6 +87,19 @@ impl Hooks for Mcwwindows {
         }
     }
 
+    /// Ends the click on the client where a block takes it. A part's `use_item_on` runs on the
+    /// server alone: the client went on to the off hand, whose click closed the window again.
+    fn right_click_block(&self, host: HostSide, event: &mut RightClickBlockEvent<'_>) -> Flow {
+        let HostSide::Client(host) = host else {
+            return Flow::Continue;
+        };
+        if !game::block_takes_click(&*host, event.click) {
+            return Flow::Continue;
+        }
+        *event.cancellation_result = InteractionResult::Success;
+        Flow::Cancel
+    }
+
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         event.commands.push(Command::new(INFO_COMMAND));
     }
