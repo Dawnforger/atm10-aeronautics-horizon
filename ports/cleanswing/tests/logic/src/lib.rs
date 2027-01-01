@@ -17,7 +17,6 @@ mod tests {
             kind,
             uuid: Some(id as u128 + 1000),
             owner_uuid: None,
-            is_tamed_client_unknown_owner: false,
         }
     }
 
@@ -141,11 +140,6 @@ mod tests {
         other_wolf.owner_uuid = Some(0xBEEF);
         assert!(is_eligible_target(player_id, player_uuid, false, &other_wolf));
 
-        // Client conservative guard when owner UUID cannot be read
-        let mut client_tamed = target(28, "minecraft:cat");
-        client_tamed.is_tamed_client_unknown_owner = true;
-        assert!(!is_eligible_target(player_id, player_uuid, false, &client_tamed));
-
         // Villager excluded (with or without namespace), wandering trader eligible (instanceof Villager)
         assert!(!is_eligible_target(player_id, player_uuid, false, &target(29, "minecraft:villager")));
         assert!(!is_eligible_target(player_id, player_uuid, false, &target(30, "villager")));
@@ -225,15 +219,16 @@ mod tests {
     #[test]
     fn pending_queue_dedups_merges_and_expires_other_dimensions() {
         let mut q = PendingQueue::new();
-        q.enqueue(1, "minecraft:overworld".into(), [1, 64, 1], vec![10, 11, 10]);
-        q.enqueue(1, "minecraft:overworld".into(), [2, 64, 3], vec![11, 12]);
-        q.enqueue(2, "minecraft:the_nether".into(), [5, 70, 5], vec![20]);
+        q.enqueue(1, "minecraft:overworld".into(), [1, 64, 1], vec![10, 11, 10], Some(20));
+        q.enqueue(1, "minecraft:overworld".into(), [2, 64, 3], vec![11, 12], Some(0));
+        q.enqueue(2, "minecraft:the_nether".into(), [5, 70, 5], vec![20], None);
         assert_eq!(q.len(), 2);
 
         let ow = q.take_for_dimension("minecraft:overworld");
         assert_eq!(ow.len(), 1);
         assert_eq!(ow[0].target_ids, vec![10, 11, 12]);
         assert_eq!(ow[0].block_pos, [2, 64, 3]);
+        assert_eq!(ow[0].attack_ticks, Some(20), "the swing after the first click reset it");
         assert_eq!(q.len(), 1);
 
         // Drain unrelated dimension until TTL expires
@@ -247,12 +242,12 @@ mod tests {
     fn pending_queue_enforces_capacity_bound() {
         let mut q = PendingQueue::new();
         for i in 0..(MAX_PENDING_SWINGS as u128 + 10) {
-            q.enqueue(i, "minecraft:overworld".into(), [i as i32, 64, 0], vec![i as u32]);
+            q.enqueue(i, "minecraft:overworld".into(), [i as i32, 64, 0], vec![i as u32], None);
         }
         assert_eq!(q.len(), MAX_PENDING_SWINGS);
         let ready = q.take_for_dimension("minecraft:overworld");
         assert_eq!(ready[0].player_uuid, 10);
-        q.enqueue(99, "minecraft:overworld".into(), [0, 64, 0], vec![1]);
+        q.enqueue(99, "minecraft:overworld".into(), [0, 64, 0], vec![1], None);
         assert!(!q.is_empty());
         q.clear();
         assert!(q.is_empty());

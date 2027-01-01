@@ -180,9 +180,6 @@ pub struct CandidateTarget<'a> {
     pub kind: &'a str,
     pub uuid: Option<u128>,
     pub owner_uuid: Option<u128>,
-    /// True on the client when a tamable entity is tamed and the client cannot read its owner UUID.
-    /// Skipping it conservatively lets the authoritative server check `living_owner`.
-    pub is_tamed_client_unknown_owner: bool,
 }
 
 /// Whether `kind` names `minecraft:armor_stand` (with or without namespace).
@@ -221,9 +218,6 @@ pub fn is_eligible_target(
         return false;
     }
     if candidate.is_permanently_invulnerable && !attacker_is_creative {
-        return false;
-    }
-    if candidate.is_tamed_client_unknown_owner {
         return false;
     }
     if candidate.entity_id == player_entity_id {
@@ -294,6 +288,9 @@ pub struct PendingSwing {
     /// Clicked block coordinates used as a same-tick teleport guard before flushing attacks.
     pub block_pos: [i32; 3],
     pub target_ids: Vec<u32>,
+    /// The player's attack strength ticker at the click. The arm swing's packet follows the click
+    /// and resets it before the batch runs, which would leave a charged weapon a fifth of its damage.
+    pub attack_ticks: Option<i32>,
     /// Remaining ticks before a stuck entry (e.g. player disconnected/teleported) is dropped.
     pub ttl_ticks: u8,
 }
@@ -325,13 +322,14 @@ impl PendingQueue {
     /// Queue targets for `(player_uuid, dimension)`.
     ///
     /// Repeated clicks in the same tick merge into the existing batch with deduplicated target IDs
-    /// and refresh `block_pos` to the most recent click.
+    /// and refresh `block_pos` to the most recent click; the first click's `attack_ticks` stay.
     pub fn enqueue(
         &mut self,
         player_uuid: u128,
         dimension: String,
         block_pos: [i32; 3],
         target_ids: Vec<u32>,
+        attack_ticks: Option<i32>,
     ) {
         if target_ids.is_empty() {
             return;
@@ -366,6 +364,7 @@ impl PendingQueue {
             dimension,
             block_pos,
             target_ids: deduped,
+            attack_ticks,
             ttl_ticks: DEFAULT_SWING_TTL_TICKS,
         });
     }
