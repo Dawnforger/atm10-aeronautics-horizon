@@ -5,14 +5,24 @@ use crate::rules::{
 };
 use mod_api::*;
 use std::collections::BTreeSet;
-use std::time::{SystemTime, UNIX_EPOCH};
 
-/// Current wall-clock time in milliseconds since UNIX epoch.
-pub fn now_ms() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis() as u64)
+/// The world's age in milliseconds, which cooldowns, warmups, requests and mutes count: a wasm
+/// mod has no system clock. None of them runs on while the world is closed.
+pub fn now_ms(host: &dyn ServerHost) -> u64 {
+    u64::try_from(world_age(host)).unwrap_or(0) * 50
+}
+
+#[cfg(not(test))]
+fn world_age(host: &dyn ServerHost) -> i64 {
+    host.level("minecraft:overworld")
+        .and_then(|level| level.game_time(host))
         .unwrap_or(0)
+}
+
+/// `FakeHost` has no game time.
+#[cfg(test)]
+fn world_age(_: &dyn ServerHost) -> i64 {
+    20_000
 }
 
 /// Send a plain chat message to a player.
@@ -220,7 +230,9 @@ pub fn find_safe_rtp_spot(
     max_tries: u32,
     seed: u64,
 ) -> Option<TeleportPos> {
-    let (min_y, max_y) = level.height(host).unwrap_or((-64, 320));
+    // The lowest block and the number of blocks above it, not the highest block.
+    let (min_y, height) = level.height(host).unwrap_or((-64, 384));
+    let max_y = min_y + height;
     let mut rng = seed;
     for _ in 0..max_tries {
         let (x, z) = rules::pick_rtp_candidate(&mut rng, center_x, center_z, min_dist, max_dist);
@@ -250,6 +262,8 @@ pub fn find_safe_rtp_spot(
     None
 }
 
+/// The block to land on in a column: under the open sky the surface itself, so no cave below a
+/// lake, and under a ceiling the highest floor beneath it.
 fn find_surface_y(
     host: &dyn ServerHost,
     level: LevelRef,
@@ -258,23 +272,39 @@ fn find_surface_y(
     min_y: i32,
     max_y: i32,
 ) -> Option<i32> {
-    let top = (max_y - 3).max(min_y);
-    let mut air_above = 0u32;
-    for y in (min_y..=top).rev() {
-        let Some(state) = level.block_state(host, [x, y, z]) else {
+    let block = |y: i32| {
+        let raw = host.block_state_string(level.block_state(host, [x, y, z])?)?;
+        Some(raw.split('[').next().unwrap_or(&raw).to_owned())
+    };
+    let is_air = |id: &str| {
+        matches!(id, "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air")
+    };
+    if !level.dimension_shape(host)?.has_ceiling {
+        let chunk = level.chunk_ref(host, [x.div_euclid(16), z.div_euclid(16)])?;
+        let heights = chunk.heightmap(host, Heightmap::MotionBlockingNoLeaves)?;
+        let column = (z.rem_euclid(16) * 16 + x.rem_euclid(16)) as usize;
+        let y = i32::from(*heights.get(column)?) - 1;
+        if y < min_y || rules::is_rtp_unsafe_block(&block(y)?) {
             return None;
-        };
-        let raw = host.block_state_string(state).unwrap_or_default();
-        let block_id = raw.split('[').next().unwrap_or(raw.as_str()).to_owned();
-        if matches!(
-            block_id.as_str(),
-            "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air"
-        ) {
+        }
+        let free = |id: String| is_air(&id) || !rules::is_rtp_unsafe_block(&id);
+        return (free(block(y + 1)?) && free(block(y + 2)?)).then_some(y);
+    }
+    let mut air_above = 0u32;
+    for y in (min_y..max_y - 2).rev() {
+        let id = block(y)?;
+        if is_air(&id) {
             air_above += 1;
             continue;
         }
-        if air_above >= 2 && !rules::is_rtp_unsafe_block(&block_id) {
-            return Some(y);
+        if air_above >= 2 {
+            if !rules::is_rtp_unsafe_block(&id) {
+                return Some(y);
+            }
+            // Only the roof is passed: nothing below a lava lake is a floor to land on.
+            if id != "minecraft:bedrock" {
+                return None;
+            }
         }
         air_above = 0;
     }
@@ -361,48 +391,98 @@ const STATE_FILE: &str = "state.tsv";
 /// Runtime config file path inside `<world>/horizon-mod-data/ftbessentials/`.
 const CONFIG_FILE: &str = "config.toml";
 
-/// Load persisted world data from `world_data_files()`.
-pub fn load_world_data(host: &dyn ServerHost) -> WorldData {
-    let Ok(path) = ConfigPath::new(STATE_FILE) else {
-        return WorldData::default();
-    };
-    let Ok(bytes) = host.world_data_files().read(&path) else {
-        return WorldData::default();
-    };
-    let Ok(text) = std::str::from_utf8(&bytes) else {
-        return WorldData::default();
-    };
-    rules::decode_world_data(text)
+/// One of the mod's files in the open world, none when the world has no such file yet. An error
+/// means it is not known what the file holds: it must not be written over.
+fn read_file(host: &dyn ServerHost, name: &str) -> Result<Option<String>, ConfigFileError> {
+    match host.world_data_files().read(&ConfigPath::new(name)?) {
+        Ok(bytes) => Ok(Some(String::from_utf8_lossy(&bytes).into_owned())),
+        Err(ConfigFileError::NotFound) => Ok(None),
+        Err(error) => Err(error),
+    }
+}
+
+/// Load the open world's data, empty for a world that has none yet.
+pub fn load_world_data(host: &dyn ServerHost) -> Result<WorldData, ConfigFileError> {
+    Ok(read_file(host, STATE_FILE)?
+        .map(|text| rules::decode_world_data(&text))
+        .unwrap_or_default())
 }
 
 /// Persist world data into `world_data_files()`.
-pub fn save_world_data(host: &dyn ServerHost, data: &WorldData) {
-    let Ok(path) = ConfigPath::new(STATE_FILE) else {
-        return;
-    };
-    let encoded = rules::encode_world_data(data);
-    let _ = host.world_data_files().write(&path, encoded.as_bytes());
+pub fn save_world_data(host: &dyn ServerHost, data: &WorldData) -> Result<(), ConfigFileError> {
+    host.world_data_files().write(
+        &ConfigPath::new(STATE_FILE)?,
+        rules::encode_world_data(data).as_bytes(),
+    )
 }
 
-/// Load runtime configuration from `world_data_files()`, returning `(config, loaded_from_disk)`.
-pub fn load_config(host: &dyn ServerHost) -> (FtbeConfig, bool) {
-    let Ok(path) = ConfigPath::new(CONFIG_FILE) else {
-        return (FtbeConfig::default(), false);
-    };
-    let Ok(bytes) = host.world_data_files().read(&path) else {
-        return (FtbeConfig::default(), false);
-    };
-    let Ok(text) = std::str::from_utf8(&bytes) else {
-        return (FtbeConfig::default(), false);
-    };
-    (rules::decode_config(text), true)
+/// Load the runtime configuration, writing the defaults for a world that has none yet.
+/// The flag says whether the file was there.
+pub fn load_config(host: &dyn ServerHost) -> Result<(FtbeConfig, bool), ConfigFileError> {
+    if let Some(text) = read_file(host, CONFIG_FILE)? {
+        return Ok((rules::decode_config(&text), true));
+    }
+    let cfg = FtbeConfig::default();
+    host.world_data_files().write(
+        &ConfigPath::new(CONFIG_FILE)?,
+        rules::encode_config(&cfg).as_bytes(),
+    )?;
+    Ok((cfg, false))
 }
 
-/// Persist runtime configuration defaults into `world_data_files()`.
-pub fn save_config(host: &dyn ServerHost, cfg: &FtbeConfig) {
-    let Ok(path) = ConfigPath::new(CONFIG_FILE) else {
+/// Rows of the trash can's menu.
+pub const TRASH_ROWS: u8 = 4;
+/// Its own slots; the player's 36 follow them in the menu.
+const TRASH_SLOTS: usize = TRASH_ROWS as usize * 9;
+
+/// A click in an open trash can. Horizon moves nothing in a menu a mod opened, so the click is
+/// carried out here: a plain one between the slot and the cursor, a shift click between the can
+/// and the player's own slots.
+pub fn click_trash(host: &mut dyn ServerHost, menu: MenuRef, event: &MenuClickedEvent) {
+    let Ok(slot) = usize::try_from(event.slot) else {
         return;
     };
-    let encoded = rules::encode_config(cfg);
-    let _ = host.world_data_files().write(&path, encoded.as_bytes());
+    let one_only = event.button == 1;
+    match event.mode {
+        0 => {
+            let place = ItemPlace::MenuSlot { menu, slot };
+            if let Some(carried) = menu.carried(&*host).flatten() {
+                let count = if one_only { 1 } else { carried.count() };
+                move_items(host, &menu.cursor(), &place, count);
+            } else if let Some(held) = menu.slot(&*host, slot).flatten() {
+                let count = if one_only { held.count().div_ceil(2) } else { held.count() };
+                move_items(host, &place, &menu.cursor(), count);
+            }
+        }
+        1 => {
+            let to = if slot < TRASH_SLOTS {
+                TRASH_SLOTS..TRASH_SLOTS + 36
+            } else {
+                0..TRASH_SLOTS
+            };
+            for target in to {
+                let Some(held) = menu.slot(&*host, slot).flatten() else {
+                    break;
+                };
+                let from = ItemPlace::MenuSlot { menu, slot };
+                let target = ItemPlace::MenuSlot { menu, slot: target };
+                move_items(host, &from, &target, held.count());
+            }
+        }
+        _ => {}
+    }
+}
+
+/// Moves up to `count` items; what does not fit stays where it was.
+fn move_items(host: &mut dyn ServerHost, from: &ItemPlace, to: &ItemPlace, count: u32) {
+    let Some(resource) = from.resource(host) else {
+        return;
+    };
+    let _ = host.transaction(|host, tx| {
+        let taken = from.extract(host, tx, &resource, count);
+        let placed = to.insert(host, tx, &resource, taken);
+        let back = from.insert(host, tx, &resource, taken - placed);
+        // An incomplete move is rolled back, so no item is ever lost or made.
+        if placed + back == taken { Ok(()) } else { Err(()) }
+    });
 }

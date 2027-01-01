@@ -1122,7 +1122,7 @@ fn unescape_field(s: &str) -> String {
 /// Serialize `WorldData` into a deterministic, human-readable, zero-dependency TSV format.
 pub fn encode_world_data(data: &WorldData) -> String {
     let mut lines = Vec::new();
-    lines.push("FTBE\t1".to_owned());
+    lines.push("FTBE\t2".to_owned());
 
     for (name, pos) in &data.warps {
         lines.push(format!(
@@ -1220,9 +1220,11 @@ pub fn encode_world_data(data: &WorldData) -> String {
 /// Deserialize `WorldData` encoded by [`encode_world_data`].
 pub fn decode_world_data(input: &str) -> WorldData {
     let mut out = WorldData::default();
+    let mut unix_times = false;
     for line in input.lines() {
         let cols: Vec<&str> = line.split('\t').collect();
         match cols.as_slice() {
+            ["FTBE", "1"] => unix_times = true,
             ["WARP", name, dim, x, y, z, yaw, pitch] => {
                 if let (Ok(x), Ok(y), Ok(z), Ok(yaw), Ok(pitch)) = (
                     x.parse(),
@@ -1343,6 +1345,17 @@ pub fn decode_world_data(input: &str) -> WorldData {
                 }
             }
             _ => {}
+        }
+    }
+    if unix_times {
+        // Version 1 saved unix times, which the world's age never reaches: cooldowns and timed
+        // mutes end here, a claimed one-time kit stays claimed.
+        for p in out.players.values_mut() {
+            p.cooldowns.clear();
+            p.kit_claims.values_mut().for_each(|at| *at = 0);
+            if p.muted_until_ms.take().is_some() {
+                p.muted = false;
+            }
         }
     }
     out

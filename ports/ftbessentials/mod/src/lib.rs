@@ -21,35 +21,20 @@ struct RuntimeState {
     world: WorldData,
     warmups: WarmupQueue,
     tpa: TpaStore,
-    /// Suppress recording `/back` history for our own teleports/back pops.
-    suppress_back_once: BTreeMap<u128, u32>,
+    /// The window of each player's open trash can.
+    trash: BTreeMap<u128, i32>,
+    /// The open world's data was read. Until then nothing is saved, so a file that could not be
+    /// read is not replaced by an empty one.
+    loaded: bool,
     tick_counter: u64,
     dirty: bool,
     rtp_seed: u64,
 }
 
 impl RuntimeState {
-    fn next_seed(&mut self) -> u64 {
-        let now = game::now_ms();
+    fn next_seed(&mut self, now: u64) -> u64 {
         self.rtp_seed = self.rtp_seed.wrapping_add(now).wrapping_add(self.tick_counter).wrapping_add(0x9E37_79B9_7F4A_7C15);
         rules::next_u64(&mut self.rtp_seed)
-    }
-
-    fn suppress_back(&mut self, uuid: u128) {
-        *self.suppress_back_once.entry(uuid).or_insert(0) += 1;
-    }
-
-    fn consume_suppress_back(&mut self, uuid: u128) -> bool {
-        if let Some(count) = self.suppress_back_once.get_mut(&uuid) {
-            if *count > 0 {
-                *count -= 1;
-                if *count == 0 {
-                    self.suppress_back_once.remove(&uuid);
-                }
-                return true;
-            }
-        }
-        false
     }
 }
 
@@ -59,7 +44,23 @@ pub struct Ftbessentials {
     state: Arc<Mutex<RuntimeState>>,
 }
 
+impl Ftbessentials {
+    /// Saves the world's data when it changed; a failed write is tried again with the next save.
+    fn save(&self, host: &dyn ServerHost) {
+        let mut s = self.state.lock().unwrap();
+        if !s.loaded || !s.dirty {
+            return;
+        }
+        match game::save_world_data(host, &s.world) {
+            Ok(()) => s.dirty = false,
+            Err(e) => eprintln!("[ftbessentials] the world's data could not be saved: {e:?}"),
+        }
+    }
+}
+
 /// Register a list of command definitions cleanly.
+///
+/// A duration is a `text`: a `word` takes no `*`, which stands for one-time and for good.
 fn all_commands() -> Vec<Command> {
     vec![
         // Teleportation (player)
@@ -95,7 +96,7 @@ fn all_commands() -> Vec<Command> {
         Command::op("speed [boost_percent:integer]", 2),
         Command::op("speed <player:player> <boost_percent:integer>", 2),
         Command::op("invsee <player:player>", 2),
-        Command::op("mute <player:player> [duration:word]", 2),
+        Command::op("mute <player:player> [duration:text]", 2),
         Command::op("unmute <player:player>", 2),
         Command::op("nicknamefor <player:player> [nickname:text]", 2),
         // Kits
@@ -103,12 +104,12 @@ fn all_commands() -> Vec<Command> {
         Command::op("kit list", 2),
         Command::op("kit show <name:word>", 2),
         Command::op("kit delete <name:word>", 2),
-        Command::op("kit create_from_player_inv <name:word> [cooldown:word]", 2),
-        Command::op("kit create_from_player_hotbar <name:word> [cooldown:word]", 2),
-        Command::op("kit create_from_block_inv <name:word> [cooldown:word]", 2),
+        Command::op("kit create_from_player_inv <name:word> [cooldown:text]", 2),
+        Command::op("kit create_from_player_hotbar <name:word> [cooldown:text]", 2),
+        Command::op("kit create_from_block_inv <name:word> [cooldown:text]", 2),
         Command::op("kit put_in_block_inv <name:word>", 2),
         Command::op("kit give <players:players> <name:word>", 2),
-        Command::op("kit cooldown <name:word> [cooldown:word]", 2),
+        Command::op("kit cooldown <name:word> [cooldown:text]", 2),
         Command::op("kit reset_cooldown <name:word>", 2),
         Command::op("kit reset_cooldown <name:word> <player:player>", 2),
         Command::op("kit set_autogrant <name:word> <grant:boolean>", 2),
@@ -206,7 +207,7 @@ fn initiate_timed_teleport(
         return Err(format!("/{command_key} is disabled."));
     }
     let cur = game::player_pos(host, player).ok_or_else(|| "Player position unavailable.".to_owned())?;
-    let now = game::now_ms();
+    let now = game::now_ms(host);
 
     let (cd_secs, warmup_secs, max_back, back_on_death_only) = {
         let s = state.lock().unwrap();
@@ -251,10 +252,6 @@ fn initiate_timed_teleport(
     }
 
     // Immediate teleport: only mutate history/cooldowns if the teleport succeeds.
-    {
-        let mut s = state.lock().unwrap();
-        s.suppress_back(uuid);
-    }
     if game::teleport_player(host, player, &target) {
         let mut s = state.lock().unwrap();
         if pop_history {
@@ -271,7 +268,6 @@ fn initiate_timed_teleport(
         s.dirty = true;
         Ok(format!("Teleported to {}.", target.format_short()))
     } else {
-        let _ = state.lock().unwrap().consume_suppress_back(uuid);
         Err("Teleport failed.".to_owned())
     }
 }
@@ -293,10 +289,10 @@ fn dispatch_command(
     match root {
         "ftbessentials" => {
             if sub == Some("reload") {
-                let (cfg, loaded) = game::load_config(host);
-                if !loaded {
-                    game::save_config(host, &cfg);
-                }
+                let (cfg, loaded) = match game::load_config(host) {
+                    Ok(read) => read,
+                    Err(e) => return Some(Err(format!("config.toml could not be read: {e:?}"))),
+                };
                 state.lock().unwrap().config = cfg;
                 return Some(Ok(if loaded {
                     "Reloaded FTB Essentials config.toml.".to_owned()
@@ -545,7 +541,7 @@ fn dispatch_command(
             let target = arg_player(cmd, "target")?;
             let target_uuid = game::player_uuid(host, target)?;
             let here = root == "tpahere";
-            let now = game::now_ms();
+            let now = game::now_ms(host);
             let src_name = game::player_name(host, player);
             let dst_name = game::player_name(host, target);
             let res = {
@@ -572,7 +568,7 @@ fn dispatch_command(
             let player = sender_player?;
             let target_uuid = game::player_uuid(host, player)?;
             let id = arg_str(cmd, "id");
-            let now = game::now_ms();
+            let now = game::now_ms(host);
             let req = {
                 let mut s = state.lock().unwrap();
                 s.tpa.take_for_target_at(target_uuid, id, now, rules::TPA_TIMEOUT_MS)
@@ -621,7 +617,7 @@ fn dispatch_command(
             let player = sender_player?;
             let target_uuid = game::player_uuid(host, player)?;
             let id = arg_str(cmd, "id");
-            let now = game::now_ms();
+            let now = game::now_ms(host);
             let req = {
                 let mut s = state.lock().unwrap();
                 s.tpa.take_for_target_at(target_uuid, id, now, rules::TPA_TIMEOUT_MS)
@@ -641,6 +637,7 @@ fn dispatch_command(
                 .dimension(host)
                 .map(|d| d.to_string())
                 .unwrap_or_else(|| "minecraft:overworld".to_owned());
+            let now = game::now_ms(host);
             let (timed, min_d, max_d, max_tries, seed) = {
                 let mut s = state.lock().unwrap();
                 if !s.config.rtp.enabled {
@@ -673,7 +670,7 @@ fn dispatch_command(
                 if let Err(e) = s.config.validate_rtp_range(min_d, max_d) {
                     return Some(Err(e.to_owned()));
                 }
-                let seed = s.next_seed();
+                let seed = s.next_seed(now);
                 (s.config.rtp.clone(), min_d, max_d, s.config.rtp_max_tries, seed)
             };
             let Some(level) = player.level(host) else {
@@ -706,17 +703,14 @@ fn dispatch_command(
                 .id(host)
                 .unwrap_or_else(|| "minecraft:overworld".to_owned());
             let target = TeleportPos::new(dim_id, cur.x, cur.y, cur.z, cur.yaw, cur.pitch);
-            {
-                let mut s = state.lock().unwrap();
-                if !s.config.tpx {
-                    return Some(Err("/tpx is disabled.".to_owned()));
-                }
-                let max_back = s.config.max_back;
-                s.world.player_mut(uuid).push_history(cur, max_back);
-                s.suppress_back(uuid);
-                s.dirty = true;
+            if !state.lock().unwrap().config.tpx {
+                return Some(Err("/tpx is disabled.".to_owned()));
             }
             if game::teleport_player(host, player, &target) {
+                let mut s = state.lock().unwrap();
+                let max_back = s.config.max_back;
+                s.world.player_mut(uuid).push_history(cur, max_back);
+                s.dirty = true;
                 Some(Ok(format!("Teleported to {}.", target.format_short())))
             } else {
                 Some(Err("Dimension teleport failed.".to_owned()))
@@ -737,9 +731,6 @@ fn dispatch_command(
             let Some(target) = target else {
                 return Some(Err(format!("No saved location found for '{name}'.")));
             };
-            if let Some(uuid) = game::player_uuid(host, player) {
-                state.lock().unwrap().suppress_back(uuid);
-            }
             if game::teleport_player(host, player, &target) {
                 Some(Ok(format!(
                     "Teleported to {name}'s last location: {}.",
@@ -813,9 +804,6 @@ fn dispatch_command(
                 cur.yaw,
                 cur.pitch,
             );
-            if let Some(uuid) = game::player_uuid(host, player) {
-                state.lock().unwrap().suppress_back(uuid);
-            }
             if game::teleport_player(host, player, &dest) {
                 Some(Ok(format!("Jumped to {}.", dest.format_short())))
             } else {
@@ -964,7 +952,7 @@ fn dispatch_command(
                 },
                 None => DurationSpec::Indefinite,
             };
-            let now = game::now_ms();
+            let now = game::now_ms(host);
             let until = match spec {
                 DurationSpec::Indefinite => None,
                 DurationSpec::Seconds(secs) => Some(now.saturating_add(secs.saturating_mul(1_000))),
@@ -1026,7 +1014,7 @@ fn dispatch_command(
             let uuid = game::player_uuid(host, player)?;
             let name = arg_str(cmd, "name")?;
             let key = name.trim().to_ascii_lowercase();
-            let now = game::now_ms();
+            let now = game::now_ms(host);
             let kit = {
                 let s = state.lock().unwrap();
                 if !s.config.kit {
@@ -1445,12 +1433,18 @@ fn dispatch_command(
             let uuid = game::player_uuid(host, player)?;
             match host.open_menu(
                 uuid,
-                4,
+                game::TRASH_ROWS,
                 Text::literal("Trash Can"),
-                vec![None; 36],
+                Vec::new(),
                 MenuReplace::CloseFirst,
             ) {
-                Ok(_) => Some(Ok("Opened trash can (items placed inside are discarded on close).".to_owned())),
+                Ok(window) => {
+                    // The menu it replaced is closed by now, so this entry is the new one's.
+                    if let Some(window) = window {
+                        state.lock().unwrap().trash.insert(uuid, window);
+                    }
+                    Some(Ok("Opened trash can (items placed inside are discarded on close).".to_owned()))
+                }
                 Err(e) => Some(Err(format!("Failed to open trash can: {e:?}"))),
             }
         }
@@ -1603,38 +1597,53 @@ fn dispatch_command(
 impl Hooks for Ftbessentials {
     fn register(&self, _r: &mut dyn Registrar, _ctx: &RegistrationContext) {}
 
+    /// The game keeps one value of a mod for every world it opens: forget the world before.
+    fn server_about_to_start(
+        &self,
+        _host: &mut dyn ServerHost,
+        _event: &mut ServerAboutToStartEvent,
+    ) {
+        *self.state.lock().unwrap() = RuntimeState::default();
+    }
+
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
-        let (cfg, cfg_loaded) = game::load_config(host);
-        if !cfg_loaded {
-            game::save_config(host, &cfg);
-        }
-        let loaded = game::load_world_data(host);
+        let config = game::load_config(host);
+        let world = game::load_world_data(host);
         let mut s = self.state.lock().unwrap();
-        s.config = cfg;
-        s.world = loaded;
+        match config {
+            Ok((config, _)) => s.config = config,
+            Err(e) => eprintln!("[ftbessentials] config.toml could not be read, using the defaults: {e:?}"),
+        }
+        match world {
+            Ok(world) => {
+                s.world = world;
+                s.loaded = true;
+            }
+            Err(e) => eprintln!("[ftbessentials] the world's data could not be read and is left alone: {e:?}"),
+        }
         s.dirty = false;
     }
 
     fn world_save_start(&self, host: &mut dyn ServerHost, _event: &mut WorldSaveStartEvent) {
-        let snapshot = {
-            let mut s = self.state.lock().unwrap();
-            if !s.dirty {
-                return;
-            }
-            s.dirty = false;
-            s.world.clone()
-        };
-        game::save_world_data(host, &snapshot);
+        self.save(host);
     }
 
     fn server_stopping(&self, host: &mut dyn ServerHost, _event: &mut ServerStoppingEvent) {
-        let snapshot = {
-            let mut s = self.state.lock().unwrap();
-            s.tpa.clear();
-            s.dirty = false;
-            s.world.clone()
-        };
-        game::save_world_data(host, &snapshot);
+        self.save(host);
+    }
+
+    fn menu_clicked(&self, host: &mut dyn ServerHost, event: &mut MenuClickedEvent) {
+        let ours = self.state.lock().unwrap().trash.get(&event.uuid) == Some(&event.window);
+        if ours && let Some(menu) = host.menu(event.uuid, event.window) {
+            game::click_trash(host, menu, event);
+        }
+    }
+
+    fn menu_closed(&self, _host: &mut dyn ServerHost, event: &mut MenuClosedEvent) {
+        let mut s = self.state.lock().unwrap();
+        if s.trash.get(&event.uuid) == Some(&event.window) {
+            s.trash.remove(&event.uuid);
+        }
     }
 
     fn register_commands(
@@ -1668,7 +1677,7 @@ impl Hooks for Ftbessentials {
         host: &mut dyn ServerHost,
         event: &mut PlayerLoggedInEvent<'_>,
     ) {
-        let now = game::now_ms();
+        let now = game::now_ms(host);
         let login_pos = host
             .player(event.player)
             .and_then(|p| game::player_pos(host, p));
@@ -1764,7 +1773,7 @@ impl Hooks for Ftbessentials {
         event: &mut PlayerTeleportCauseEvent<'_>,
     ) {
         let mut s = self.state.lock().unwrap();
-        if s.consume_suppress_back(event.player) || s.config.back_on_death_only {
+        if s.config.back_on_death_only {
             return;
         }
         let max_back = s.config.max_back;
@@ -1781,7 +1790,7 @@ impl Hooks for Ftbessentials {
     }
 
     fn server_chat(&self, host: &mut dyn ServerHost, event: &mut ServerChatEvent<'_>) -> Flow {
-        let now = game::now_ms();
+        let now = game::now_ms(host);
         let muted = {
             let mut s = self.state.lock().unwrap();
             let was_muted = s.world.player(event.player).is_some_and(|p| p.muted);
@@ -1813,7 +1822,7 @@ impl Hooks for Ftbessentials {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { world_running: true }) {
             return;
         }
-        let now = game::now_ms();
+        let now = game::now_ms(host);
         let (has_warmups, do_prune) = {
             let mut s = self.state.lock().unwrap();
             s.tick_counter += 1;
@@ -1885,10 +1894,6 @@ impl Hooks for Ftbessentials {
             let Some(player) = host.player(entry.player) else {
                 continue;
             };
-            {
-                let mut s = self.state.lock().unwrap();
-                s.suppress_back(entry.player);
-            }
             if game::teleport_player(host, player, &entry.target) {
                 {
                     let mut s = self.state.lock().unwrap();
@@ -1908,8 +1913,6 @@ impl Hooks for Ftbessentials {
                     s.dirty = true;
                 }
                 game::tell(host, entry.player, format!("Teleported to {}.", entry.target.format_short()));
-            } else {
-                let _ = self.state.lock().unwrap().consume_suppress_back(entry.player);
             }
         }
     }
@@ -1933,8 +1936,8 @@ mod tests {
             assert!(cmds.iter().any(|c| c.usage == "home [name:word]"));
             assert!(cmds.iter().any(|c| c.usage == "sethome [name:word]"));
             assert!(cmds.iter().any(|c| c.usage == "rtp [first:integer] [second:integer]"));
-            assert!(cmds.iter().any(|c| c.usage == "kit create_from_player_inv <name:word> [cooldown:word]"));
-            assert!(cmds.iter().any(|c| c.usage == "kit create_from_block_inv <name:word> [cooldown:word]"));
+            assert!(cmds.iter().any(|c| c.usage == "kit create_from_player_inv <name:word> [cooldown:text]"));
+            assert!(cmds.iter().any(|c| c.usage == "kit create_from_block_inv <name:word> [cooldown:text]"));
             assert!(cmds.iter().any(|c| c.usage == "kit put_in_block_inv <name:word>"));
             assert!(cmds.iter().any(|c| c.usage == "open anvil"));
             assert!(cmds.iter().any(|c| c.usage == "open crafting"));

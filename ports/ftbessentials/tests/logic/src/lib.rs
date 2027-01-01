@@ -399,4 +399,33 @@ mod tests {
         assert_eq!(resolve_near_radius_with_max(32, false, 48), (32, false));
         assert_eq!(resolve_near_radius_with_max(500, true, 48), (500, false));
     }
+
+    #[test]
+    fn unix_times_of_version_1_hold_nobody_back() {
+        let mut wd = WorldData::default();
+        let p = wd.player_mut(7);
+        p.cooldowns.insert("home".to_owned(), 1_767_000_000_000);
+        p.mark_kit_claimed("once", 1_767_000_000_000);
+        p.mark_kit_claimed("daily", 1_767_000_000_000);
+        p.muted = true;
+        p.muted_until_ms = Some(1_767_000_060_000);
+        let kit = |name: &str, cooldown_secs| Kit {
+            name: name.to_owned(),
+            items: Vec::new(),
+            cooldown_secs,
+            autogrant: false,
+        };
+        let saved = encode_world_data(&wd);
+        // The world is two days old.
+        let now = 2 * 86_400_000;
+
+        let mut old = decode_world_data(&saved.replacen("FTBE\t2", "FTBE\t1", 1));
+        let p = old.player_mut(7);
+        assert!(p.cooldowns.is_empty());
+        assert_eq!(p.check_kit_claim(&kit("daily", 86_400), now), KitClaimCheck::Allowed);
+        assert_eq!(p.check_kit_claim(&kit("once", -1), now), KitClaimCheck::OneTimeAlreadyClaimed);
+        assert_eq!(p.check_muted(now), None);
+
+        assert_eq!(decode_world_data(&saved), wd, "version 2 is read as it is");
+    }
 }
