@@ -401,6 +401,17 @@ impl Condition {
         matches!(self, Self::Default)
     }
 
+    /// Whether it, or a condition in it, asks for one of the player's statistics.
+    pub fn reads_stats(&self) -> bool {
+        match self {
+            Self::Stat { .. } => true,
+            Self::Not(c) => c.reads_stats(),
+            Self::And(cs) | Self::Or(cs) => cs.iter().any(Self::reads_stats),
+            Self::Xor(a, b) => a.reads_stats() || b.reads_stats(),
+            _ => false,
+        }
+    }
+
     pub fn is_simple(&self) -> bool {
         matches!(
             self,
@@ -829,6 +840,11 @@ impl RankStore {
         let mut list: Vec<&Rank> = self.ranks.values().collect();
         list.sort_by(|a, b| b.power.cmp(&a.power).then_with(|| a.id.cmp(&b.id)));
         list
+    }
+
+    /// Whether a rank's condition asks for a player's statistics, which are a large file to read.
+    pub fn reads_stats(&self) -> bool {
+        self.ranks.values().any(|rank| rank.condition.reads_stats())
     }
 
     pub fn rank_count(&self) -> usize {
@@ -1830,15 +1846,18 @@ impl<'a> JsonParser<'a> {
                     _ => return Err(format!("unknown escape '\\{}'", esc as char)),
                 }
             } else {
-                // Decode UTF-8 sequence starting at self.pos.
-                let rest = std::str::from_utf8(&self.bytes[self.pos..])
-                    .map_err(|_| "invalid UTF-8 in JSON string".to_owned())?;
-                let ch = rest
-                    .chars()
-                    .next()
-                    .ok_or_else(|| "unterminated JSON string".to_owned())?;
-                out.push(ch);
-                self.pos += ch.len_utf8();
+                // The run up to the next quote or escape, both ASCII, at once: checking the
+                // whole rest for each character makes a large file quadratic.
+                let rest = &self.bytes[self.pos..];
+                let len = rest
+                    .iter()
+                    .position(|b| matches!(b, b'"' | b'\\'))
+                    .unwrap_or(rest.len());
+                out.push_str(
+                    std::str::from_utf8(&rest[..len])
+                        .map_err(|_| "invalid UTF-8 in JSON string".to_owned())?,
+                );
+                self.pos += len;
             }
         }
         Err("unterminated JSON string".to_owned())

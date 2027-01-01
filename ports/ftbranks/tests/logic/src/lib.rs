@@ -6,6 +6,7 @@ mod rules;
 #[cfg(test)]
 mod tests {
     use super::rules::{
+        parse_json, parse_condition,
         self, Condition, NODE_CHAT_BOLD, NODE_CHAT_COLOR, NODE_NAME_FORMAT, PermValue,
         PlayerSnapshot, RankStore, TimeUnit, ValueCheck,
     };
@@ -592,5 +593,27 @@ mod tests {
         assert_eq!(style.italic, Some(true));
         assert_eq!(style.underlined, Some(true));
         assert_eq!(style.strikethrough, Some(false));
+    }
+
+    #[test]
+    fn large_statistics_are_read_in_linear_time() {
+        let entries: Vec<String> = (0..20_000).map(|n| format!("\"somemod:block_{n}\": {n}")).collect();
+        let json = format!("{{\"stats\": {{\"minecraft:mined\": {{{}}}}}}}", entries.join(","));
+        let start = std::time::Instant::now();
+        let root = parse_json(&json).unwrap();
+        // The whole rest per character was 400 KB x 500 KB.
+        assert!(start.elapsed().as_secs() < 5, "{} bytes took {:?}", json.len(), start.elapsed());
+        let mined = root.as_object().unwrap()["stats"].as_object().unwrap()["minecraft:mined"].as_object().unwrap();
+        assert_eq!((mined.len(), mined["somemod:block_19999"].as_i64()), (20_000, Some(19_999)));
+        assert_eq!(parse_json("\"ü \\\" \\u00e4 x\"").unwrap().as_str(), Some("ü \" ä x"));
+    }
+
+    #[test]
+    fn only_a_stat_condition_reads_the_statistics() {
+        let mut store = RankStore::default();
+        assert!(!store.reads_stats());
+        let stat = r#"{"type":"not","condition":{"type":"stat","stat":"minecraft:jump","value":5,"value_check":">="}}"#;
+        store.set_rank_condition("vip", parse_condition(stat).unwrap()).unwrap();
+        assert!(store.reads_stats());
     }
 }
