@@ -8,6 +8,9 @@ use crate::rules::{self, Config, COLOR_GRAY, COLOR_GREEN, COLOR_WHITE};
 use mod_api::*;
 use std::sync::Mutex;
 
+/// The id of every mod's own screen; whose it is says `ClientHost::mod_screen`.
+const MOD_SCREEN: &str = "mod";
+
 const SLOT_SIZE: f32 = 24.0;
 const SLOT_GAP: f32 = 6.0;
 const BG_DIM: u32 = 0xAA0A_0C14;
@@ -76,7 +79,7 @@ impl Picker {
     }
 
     pub fn closed(&self, screen: &ScreenView<'_>) {
-        if screen.id == rules::MOD_ID {
+        if screen.id == MOD_SCREEN {
             let mut st = lock(&self.state);
             st.open = false;
             st.entries.clear();
@@ -90,7 +93,7 @@ impl Picker {
     }
 
     pub fn draw(&self, host: &dyn ClientHost, draw: &mut dyn DrawContext, screen: &ScreenView<'_>) {
-        if screen.id != rules::MOD_ID {
+        if screen.id != MOD_SCREEN {
             return;
         }
         let mut st = lock(&self.state);
@@ -179,7 +182,7 @@ impl Picker {
     }
 
     pub fn press(&self, screen: &ScreenView<'_>, button: i32) -> Flow {
-        if screen.id != rules::MOD_ID || button != 0 {
+        if screen.id != MOD_SCREEN || button != 0 {
             return Flow::Continue;
         }
         let mut st = lock(&self.state);
@@ -204,7 +207,7 @@ impl Picker {
     }
 
     pub fn key(&self, screen: &ScreenView<'_>, key: &str) -> Flow {
-        if screen.id != rules::MOD_ID {
+        if screen.id != MOD_SCREEN {
             return Flow::Continue;
         }
         let mut st = lock(&self.state);
