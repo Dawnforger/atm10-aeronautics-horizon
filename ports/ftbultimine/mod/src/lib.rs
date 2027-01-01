@@ -8,7 +8,7 @@ pub mod rules;
 
 use game::{
     ActiveBreak, block_id_at, find_mature_crops, find_matching_blocks, harvest_single_crop,
-    main_hand_stack, off_hand_stack, resolve_hit_face, swing_hand, tell,
+    main_hand_stack, off_hand_stack, resolve_hit_face, swing_hand,
 };
 use mod_api::*;
 use rules::{ClientConfig, Face, PlayerUltimineState, Pos3, ServerConfig, ShapeKind};
@@ -17,8 +17,6 @@ use std::sync::{Mutex, OnceLock};
 
 /// Key mapping ID registered on Options > Controls.
 pub const KEY_MAPPING_ID: &str = "ultimine";
-/// Canonical mapping name reported to `key_mapping_pre`.
-pub const KEY_MAPPING_NAME: &str = "ftbultimine.ultimine";
 
 /// Client -> server payload sent when the player presses or releases the Ultimine key.
 #[derive(Clone, Debug, Default, PartialEq, Eq, PayloadCodec)]
@@ -273,12 +271,180 @@ impl Ftbultimine {
     }
 }
 
+impl Ftbultimine {
+    /// The server's half of a right click: harvest, strip, flatten or till.
+    fn right_click(&self, server: &mut dyn ServerHost, event: &mut RightClickBlockEvent<'_>) -> Flow {
+        let Some(player) = server.player(event.click.player) else {
+            return Flow::Continue;
+        };
+        let Some(level) = player.level(server) else {
+            return Flow::Continue;
+        };
+        let origin = event.click.pos;
+        let Some(origin_id) = block_id_at(server, level, origin) else {
+            return Flow::Continue;
+        };
+        let uuid = player.uuid();
+        let (pressed, shape, last_used_tick) =
+            self.update_player_state(uuid, |s| (s.pressed, s.shape, s.last_used_tick));
+        let cfg = self.current_config();
+        let is_creative = player.is_creative(server).unwrap_or(false);
+        let now_tick = level.game_time(server).unwrap_or(0).max(0) as u64;
+        let face = Face::from_step(event.click.hit.face);
+        let hand = event.click.hand;
+
+        // 1. Single-crop harvesting works without the Ultimine key held (and without hunger gate).
+        if rules::crop_max_age(&origin_id).is_some() && !pressed {
+            if cfg.single_crop_harvesting
+                && !game::block_in_tag(
+                    server,
+                    &origin_id,
+                    "ftbultimine:single_crop_harvesting_blacklist",
+                )
+                && harvest_single_crop(server, level, player, origin, &origin_id, origin)
+            {
+                swing_hand(server, player, hand);
+                *event.cancellation_result = InteractionResult::SuccessServer;
+                return Flow::Cancel;
+            }
+            return Flow::Continue;
+        }
+
+        // Only multi-block right-click actions below require the Ultimine key held.
+        if !pressed {
+            return Flow::Continue;
+        }
+        if !is_creative && rules::is_on_cooldown(now_tick, last_used_tick, cfg.ultimine_cooldown) {
+            return Flow::Continue;
+        }
+        if !is_creative
+            && let Some(food) = player.food(server)
+            && !rules::can_start_with_food(false, food.level, food.saturation, food.exhaustion)
+        {
+            return Flow::Continue;
+        }
+
+        let main_hand = main_hand_stack(server, player);
+        let off_hand = off_hand_stack(server, player);
+        if !is_creative && !game::is_allowed_tool(server, main_hand.as_ref(), off_hand.as_ref(), &cfg)
+        {
+            return Flow::Continue;
+        }
+
+        let mut changed = 0usize;
+
+        // 2. Multi-crop harvesting (drop at origin adjacent to hit face, matching CropHarvesting).
+        if rules::crop_max_age(&origin_id).is_some() {
+            if cfg.right_click_harvesting {
+                let drop_at = rules::offset(origin, face.step());
+                let crops = find_mature_crops(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                for pos in crops {
+                    if harvest_single_crop(server, level, player, pos, &origin_id, drop_at) {
+                        changed += 1;
+                    }
+                }
+            }
+        } else if let Some(stack) = event.click.stack.as_ref() {
+            let item_id = stack.item().id(server);
+
+            // 3. Axe stripping / copper scraping & unwaxing.
+            if cfg.right_click_axe
+                && rules::is_axe_item(&item_id)
+                && rules::axe_transform_target(&origin_id).is_some()
+            {
+                let positions = find_matching_blocks(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                changed = game::apply_right_click_transform(
+                    server,
+                    level,
+                    player,
+                    hand,
+                    &positions,
+                    false,
+                    &cfg,
+                    rules::axe_transform_target,
+                );
+            }
+            // 4. Shovel flattening to dirt path.
+            else if cfg.right_click_shovel
+                && rules::is_shovel_item(&item_id)
+                && (rules::shovel_flatten_target(&origin_id).is_some()
+                    || game::block_in_tag(server, &origin_id, "ftbultimine:shovel_flattenable"))
+            {
+                let positions = find_matching_blocks(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                changed = game::apply_right_click_transform(
+                    server,
+                    level,
+                    player,
+                    hand,
+                    &positions,
+                    true,
+                    &cfg,
+                    rules::shovel_flatten_target,
+                );
+            }
+            // 5. Hoe tilling to farmland.
+            else if cfg.right_click_hoe
+                && rules::is_hoe_item(&item_id)
+                && (rules::hoe_till_target(&origin_id).is_some()
+                    || game::block_in_tag(server, &origin_id, "ftbultimine:farmland_tillable"))
+            {
+                let positions = find_matching_blocks(
+                    server, level, player, origin, &origin_id, face, shape, &cfg,
+                );
+                changed = game::apply_right_click_transform(
+                    server,
+                    level,
+                    player,
+                    hand,
+                    &positions,
+                    true,
+                    &cfg,
+                    rules::hoe_till_target,
+                );
+            }
+        }
+
+        if changed > 0 {
+            swing_hand(server, player, hand);
+            if !is_creative {
+                let extra = changed.saturating_sub(1);
+                let xp_cost = self.update_player_state(uuid, |s| {
+                    s.last_used_tick = Some(now_tick);
+                    s.cached_positions.clear();
+                    rules::consume_pending_xp_cost(
+                        extra,
+                        cfg.experience_per_block,
+                        &mut s.xp_remainder,
+                    )
+                });
+                game::charge_experience(server, player, xp_cost);
+                if cfg.ultimine_cooldown > 0 {
+                    self.send_cooldown_sync(server, player, cfg.ultimine_cooldown, now_tick);
+                }
+            } else {
+                self.update_player_state(uuid, |s| s.cached_positions.clear());
+            }
+            *event.cancellation_result = InteractionResult::SuccessServer;
+            return Flow::Cancel;
+        }
+
+        Flow::Continue
+    }
+}
+
 #[mod_api::horizon_mod]
 impl Hooks for Ftbultimine {
     fn register(&self, r: &mut dyn Registrar, _ctx: &RegistrationContext) {
         // Key binding (default: grave accent / `~`, matching FTB Ultimine)
         r.register_key_mapping(
-            KeyRegistration::new(KEY_MAPPING_ID, "key.keyboard.grave_accent")
+            KeyRegistration::new(KEY_MAPPING_ID, "key.keyboard.grave.accent")
+                .label("key.ftbultimine.ultimine")
                 .context(KeyConflictContext::InGame),
         );
 
@@ -385,22 +551,6 @@ impl Hooks for Ftbultimine {
         }
     }
 
-    fn setting_changed(&self, host: &mut dyn ClientHost, event: &mut SettingChangedEvent<'_>) {
-        if event.mod_id != rules::MOD_ID {
-            return;
-        }
-        let Some(raw) = host.setting(event.mod_id, event.key) else {
-            return;
-        };
-        let v = raw == "true";
-        let mut cc = self.client_config.lock().unwrap();
-        match event.key {
-            "render_outline" => cc.render_outline = v,
-            "overlay_enabled" => cc.overlay_enabled = v,
-            _ => {}
-        }
-    }
-
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         event.commands.push(Command::new("ftbultimine"));
         event.commands.push(Command::new("ftbultimine status"));
@@ -413,7 +563,9 @@ impl Hooks for Ftbultimine {
         event.commands.push(Command::new("ftbultimine config"));
         event.commands.push(Command::new("ftbultimine serverconfig"));
         event.commands.push(Command::new("ftbultimine clientconfig"));
-        event.commands.push(Command::new("ftbultimine set_max_blocks <count:integer>"));
+        event
+            .commands
+            .push(Command::op("ftbultimine set_max_blocks <count:integer>", 2));
     }
 
     fn run_mod_command(&self, host: &mut dyn ServerHost, event: &mut RunModCommandEvent<'_>) -> Flow {
@@ -436,69 +588,7 @@ impl Hooks for Ftbultimine {
             _ => (None, true),
         };
         if let Some(reply) = self.handle_command_line(host, sender, &line, is_op) {
-            match sender {
-                Some(uuid) => tell(host, uuid, reply),
-                None => {
-                    let _ = host.messages().broadcast(Text::literal(reply));
-                }
-            }
-            return Flow::Cancel;
-        }
-        Flow::Continue
-    }
-
-    fn player_command(&self, host: &mut dyn ServerHost, event: &mut PlayerCommandEvent<'_>) -> Flow {
-        let is_op = host
-            .player(event.player)
-            .and_then(|p| p.permission_level(host))
-            .map(|lvl| lvl >= 2)
-            .unwrap_or(false);
-        if let Some(reply) = self.handle_command_line(host, Some(event.player), event.command, is_op)
-        {
-            tell(host, event.player, reply);
-            return Flow::Cancel;
-        }
-        Flow::Continue
-    }
-
-    fn console_command(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut ConsoleCommandEvent<'_>,
-    ) -> Flow {
-        if let Some(reply) = self.handle_command_line(host, None, event.line, true) {
-            let _ = host.messages().broadcast(Text::literal(reply));
-            return Flow::Cancel;
-        }
-        Flow::Continue
-    }
-
-    fn key_mapping_pre(
-        &self,
-        host: &mut dyn ClientHost,
-        event: &mut KeyMappingPreEvent<'_>,
-    ) -> Flow {
-        if event.mapping == KEY_MAPPING_NAME || event.mapping == KEY_MAPPING_ID {
-            let changed = {
-                let mut cs = client_state().lock().unwrap();
-                let diff = cs.key_held != event.pressed;
-                cs.key_held = event.pressed;
-                if !event.pressed {
-                    cs.preview_positions.clear();
-                    cs.preview_origin = None;
-                }
-                diff
-            };
-            if changed
-                && let Some(tx) = KEY_PRESSED_TX.get()
-            {
-                let _ = tx.send(
-                    host,
-                    &KeyPressedPayload {
-                        pressed: event.pressed,
-                    },
-                );
-            }
+            let _ = host.commands().feedback(Text::literal(reply));
             return Flow::Cancel;
         }
         Flow::Continue
@@ -511,8 +601,14 @@ impl Hooks for Ftbultimine {
     ) -> Flow {
         let shift_held = (event.modifiers & 1) != 0;
         let held = client_state().lock().unwrap().key_held;
-        if held && shift_held && event.scroll[1].abs() > 0.0 {
-            let next = event.scroll[1] < 0.0;
+        // macOS turns the wheel sideways while Shift is held.
+        let scroll = if event.scroll[1] != 0.0 {
+            event.scroll[1]
+        } else {
+            event.scroll[0]
+        };
+        if held && shift_held && scroll != 0.0 {
+            let next = scroll < 0.0;
             {
                 let mut cs = client_state().lock().unwrap();
                 cs.shape = cs.shape.cycle(if next { 1 } else { -1 });
@@ -590,7 +686,9 @@ impl Hooks for Ftbultimine {
         // Check XP affordability before breaking if configured.
         if !is_creative && cfg.experience_per_block > 0.0 {
             let need = ((positions.len() as f64) * cfg.experience_per_block).floor() as i32;
-            let have = player.experience(host).map(|x| x.total).unwrap_or(0);
+            let have = player
+                .experience(host)
+                .map_or(0, |xp| rules::xp_points(xp.level, xp.progress));
             if have < need {
                 return Flow::Continue;
             }
@@ -677,12 +775,7 @@ impl Hooks for Ftbultimine {
                 s.cached_positions.clear();
                 rules::consume_pending_xp_cost(extra, cfg.experience_per_block, &mut s.xp_remainder)
             });
-            if xp_cost > 0
-                && let Some(cur_xp) = player.experience(host)
-            {
-                let next_total = (cur_xp.total - xp_cost).max(0);
-                player.set_experience_points(host, next_total);
-            }
+            game::charge_experience(host, player, xp_cost);
             if cfg.ultimine_cooldown > 0 {
                 self.send_cooldown_sync(host, player, cfg.ultimine_cooldown, now_tick);
             }
@@ -721,171 +814,38 @@ impl Hooks for Ftbultimine {
         let HostSide::Server(server) = host else {
             return Flow::Continue;
         };
-        let Some(player) = server.player(event.click.player) else {
-            return Flow::Continue;
-        };
-        let Some(level) = player.level(server) else {
-            return Flow::Continue;
-        };
-        let origin = event.click.pos;
-        let Some(origin_id) = block_id_at(server, level, origin) else {
-            return Flow::Continue;
-        };
-        let uuid = player.uuid();
-        let (pressed, shape, last_used_tick) =
-            self.update_player_state(uuid, |s| (s.pressed, s.shape, s.last_used_tick));
-        let cfg = self.current_config();
-        let is_creative = player.is_creative(server).unwrap_or(false);
-        let now_tick = level.game_time(server).unwrap_or(0).max(0) as u64;
-        let face = Face::from_step(event.click.hit.face);
-        let hand = event.click.hand;
+        // Whether the player may change a block asks every mod's `break_block`, this one's too,
+        // which must not start a break of its own.
+        self.active_break.lock().unwrap().busy = true;
+        let flow = self.right_click(server, event);
+        self.active_break.lock().unwrap().busy = false;
+        flow
+    }
 
-        // 1. Single-crop harvesting works without the Ultimine key held (and without hunger gate).
-        if rules::crop_max_age(&origin_id).is_some() && !pressed {
-            if cfg.single_crop_harvesting
-                && !game::block_in_tag(
-                    server,
-                    &origin_id,
-                    "ftbultimine:single_crop_harvesting_blacklist",
-                )
-                && harvest_single_crop(server, level, origin, &origin_id, origin)
-            {
-                swing_hand(server, player, hand);
-                *event.cancellation_result = InteractionResult::SuccessServer;
-                return Flow::Cancel;
-            }
-            return Flow::Continue;
-        }
-
-        // Only multi-block right-click actions below require the Ultimine key held.
-        if !pressed {
-            return Flow::Continue;
-        }
-        if !is_creative && rules::is_on_cooldown(now_tick, last_used_tick, cfg.ultimine_cooldown) {
-            return Flow::Continue;
-        }
-        if !is_creative
-            && let Some(food) = player.food(server)
-            && !rules::can_start_with_food(false, food.level, food.saturation, food.exhaustion)
-        {
-            return Flow::Continue;
-        }
-
-        let main_hand = main_hand_stack(server, player);
-        let off_hand = off_hand_stack(server, player);
-        if !is_creative && !game::is_allowed_tool(server, main_hand.as_ref(), off_hand.as_ref(), &cfg)
-        {
-            return Flow::Continue;
-        }
-
-        let mut changed = 0usize;
-
-        // 2. Multi-crop harvesting (drop at origin adjacent to hit face, matching CropHarvesting).
-        if rules::crop_max_age(&origin_id).is_some() {
-            if cfg.right_click_harvesting {
-                let drop_at = rules::offset(origin, face.step());
-                let crops = find_mature_crops(
-                    server, level, player, origin, &origin_id, face, shape, &cfg,
-                );
-                for pos in crops {
-                    if harvest_single_crop(server, level, pos, &origin_id, drop_at) {
-                        changed += 1;
-                    }
-                }
-            }
-        } else if let Some(stack) = event.click.stack.as_ref() {
-            let item_id = stack.item().id(server);
-
-            // 3. Axe stripping / copper scraping & unwaxing.
-            if cfg.right_click_axe
-                && rules::is_axe_item(&item_id)
-                && rules::axe_transform_target(&origin_id).is_some()
-            {
-                let positions = find_matching_blocks(
-                    server, level, player, origin, &origin_id, face, shape, &cfg,
-                );
-                changed = game::apply_right_click_transform(
-                    server,
-                    level,
-                    player,
-                    &positions,
-                    false,
-                    &cfg,
-                    rules::axe_transform_target,
-                );
-            }
-            // 4. Shovel flattening to dirt path.
-            else if cfg.right_click_shovel
-                && rules::is_shovel_item(&item_id)
-                && (rules::shovel_flatten_target(&origin_id).is_some()
-                    || game::block_in_tag(server, &origin_id, "ftbultimine:shovel_flattenable"))
-            {
-                let positions = find_matching_blocks(
-                    server, level, player, origin, &origin_id, face, shape, &cfg,
-                );
-                changed = game::apply_right_click_transform(
-                    server,
-                    level,
-                    player,
-                    &positions,
-                    true,
-                    &cfg,
-                    rules::shovel_flatten_target,
-                );
-            }
-            // 5. Hoe tilling to farmland.
-            else if cfg.right_click_hoe
-                && rules::is_hoe_item(&item_id)
-                && (rules::hoe_till_target(&origin_id).is_some()
-                    || game::block_in_tag(server, &origin_id, "ftbultimine:farmland_tillable"))
-            {
-                let positions = find_matching_blocks(
-                    server, level, player, origin, &origin_id, face, shape, &cfg,
-                );
-                changed = game::apply_right_click_transform(
-                    server,
-                    level,
-                    player,
-                    &positions,
-                    true,
-                    &cfg,
-                    rules::hoe_till_target,
-                );
-            }
-        }
-
-        if changed > 0 {
-            swing_hand(server, player, hand);
-            if !is_creative {
-                let extra = changed.saturating_sub(1);
-                let xp_cost = self.update_player_state(uuid, |s| {
-                    s.last_used_tick = Some(now_tick);
-                    s.cached_positions.clear();
-                    rules::consume_pending_xp_cost(
-                        extra,
-                        cfg.experience_per_block,
-                        &mut s.xp_remainder,
-                    )
-                });
-                if xp_cost > 0
-                    && let Some(cur_xp) = player.experience(server)
-                {
-                    player.set_experience_points(server, (cur_xp.total - xp_cost).max(0));
-                }
-                if cfg.ultimine_cooldown > 0 {
-                    self.send_cooldown_sync(server, player, cfg.ultimine_cooldown, now_tick);
-                }
-            } else {
-                self.update_player_state(uuid, |s| s.cached_positions.clear());
-            }
-            *event.cancellation_result = InteractionResult::SuccessServer;
-            return Flow::Cancel;
-        }
-
-        Flow::Continue
+    /// Another world starts without this one's shape, cooldown and preview.
+    fn client_player_logging_out(
+        &self,
+        _host: &mut dyn ClientHost,
+        _event: &mut ClientPlayerLoggingOutEvent,
+    ) {
+        *client_state().lock().unwrap() = ClientState::default();
     }
 
     fn client_tick_pre(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPreEvent) {
+        // `key_mapping_pre` names only the game's own mappings, so the key is read each tick. It
+        // reads as up behind a screen, so it can't stay held there.
+        let held = host.local_player().is_some() && host.is_down(rules::MOD_ID, KEY_MAPPING_ID);
+        let changed = {
+            let mut cs = client_state().lock().unwrap();
+            if !held {
+                cs.preview_positions.clear();
+                cs.preview_origin = None;
+            }
+            std::mem::replace(&mut cs.key_held, held) != held
+        };
+        if changed && let Some(tx) = KEY_PRESSED_TX.get() {
+            let _ = tx.send(host, &KeyPressedPayload { pressed: held });
+        }
         let mut cs = client_state().lock().unwrap();
         cs.current_tick = cs.current_tick.saturating_add(1);
         if !cs.key_held {
@@ -916,12 +876,12 @@ impl Hooks for Ftbultimine {
         }
     }
 
-    fn render_level_stage(&self, _host: &dyn ClientHost, event: &mut RenderLevelStageEvent<'_>) {
+    fn render_level_stage(&self, host: &dyn ClientHost, event: &mut RenderLevelStageEvent<'_>) {
         if event.stage != RenderLevelStage::AfterTranslucentBlocks {
             return;
         }
         let cc = self.client_config.lock().unwrap().clone();
-        if !cc.render_outline {
+        if !host.setting_bool("render_outline").unwrap_or(cc.render_outline) {
             return;
         }
         let positions = {
@@ -937,9 +897,9 @@ impl Hooks for Ftbultimine {
         }
     }
 
-    fn render_gui_post(&self, _host: &dyn ClientHost, event: &mut RenderGuiPostEvent<'_>) {
+    fn render_gui_post(&self, host: &dyn ClientHost, event: &mut RenderGuiPostEvent<'_>) {
         let cc = self.client_config.lock().unwrap().clone();
-        if !cc.overlay_enabled {
+        if !host.setting_bool("overlay_enabled").unwrap_or(cc.overlay_enabled) {
             return;
         }
         let (active, shape, count, cooldown_frac) = {
@@ -1170,6 +1130,18 @@ mod tests {
             false,
             &cfg
         ));
+    }
+
+    #[test]
+    fn merging_drops_keeps_their_number() {
+        let mut host = FakeHost::new();
+        let id = Identifier::parse("minecraft:raw_iron").unwrap();
+        host.registries.resolve_items([id.clone()]).unwrap();
+        let key = (&host as &dyn Host).item_key(&id).unwrap();
+        let one = ItemStack::new(key, 1).unwrap();
+        let merged = game::merge_stacks(&host, vec![one; 100]);
+        let counts: Vec<u32> = merged.iter().map(ItemStack::count).collect();
+        assert_eq!(counts, [64, 36]);
     }
 
     #[test]

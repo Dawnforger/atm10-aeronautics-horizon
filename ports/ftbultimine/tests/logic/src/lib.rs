@@ -376,6 +376,8 @@ mod tests {
 
         // Tag glob matcher
         assert!(tag_pattern_matches("*", "minecraft:stone"));
+        assert!(tag_pattern_matches("c:*_ores", "c:iron_ores"));
+        assert!(!tag_pattern_matches("c:*_ores", "c:ores/iron"));
         assert!(tag_pattern_matches("c:ores/*", "c:ores/iron"));
         assert!(!tag_pattern_matches("c:ores/*", "minecraft:stone"));
         assert!(tag_pattern_matches(
@@ -442,5 +444,25 @@ mod tests {
             |p| crops.contains(&p),
         );
         assert_eq!(got.len(), 3);
+    }
+
+    #[test]
+    fn a_list_may_span_lines() {
+        let cfg = ServerConfig::from_toml(
+            "[misc]\nmerge_tags = [\n  \"c:ores/*\", # ores\n  \"a:logs\"\n]\nmax_blocks = 7\n",
+        );
+        assert_eq!(cfg.merge_tags_shapeless, ["c:ores/*", "a:logs"]);
+        assert_eq!(cfg.max_blocks, 7);
+    }
+
+    #[test]
+    fn experience_points_go_over_levels() {
+        assert_eq!(xp_points(0, 0.0), 0);
+        assert_eq!(xp_points(30, 0.0), 1395);
+        for points in [0, 6, 7, 300, 1395, 2000] {
+            let (level, rest) = xp_split(points);
+            assert_eq!(xp_points(level, 0.0) + rest, points);
+        }
+        assert_eq!(xp_split(1394).0, 29);
     }
 }

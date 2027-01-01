@@ -672,8 +672,16 @@ impl ServerConfig {
     /// Parse a simple TOML config string, preserving defaults for missing or invalid fields.
     pub fn from_toml(text: &str) -> Self {
         let mut cfg = Self::default();
-        for raw in text.lines() {
-            let line = raw.split('#').next().unwrap_or("").trim();
+        let mut lines = text
+            .lines()
+            .map(|raw| raw.split('#').next().unwrap_or("").trim());
+        while let Some(first) = lines.next() {
+            // A list may go on over several lines.
+            let mut line = first.to_owned();
+            while line.contains("= [") && !line.ends_with(']') {
+                let Some(next) = lines.next() else { break };
+                line.push_str(next);
+            }
             if line.is_empty() || line.starts_with('[') {
                 continue;
             }
@@ -888,15 +896,24 @@ pub fn should_stop_on_tool_change(
 /// Match a tag identifier (e.g. `"c:ores/iron"`) against a `merge_tags` pattern
 /// (exact match, `"*"`, or wildcard suffix like `"c:ores/*"`).
 pub fn tag_pattern_matches(pattern: &str, tag_id: &str) -> bool {
-    let p = pattern.trim();
-    if p == "*" {
-        return true;
+    let mut parts = pattern.trim().split('*');
+    let Some(mut rest) = tag_id.strip_prefix(parts.next().unwrap_or_default()) else {
+        return false;
+    };
+    let mut parts = parts.peekable();
+    if parts.peek().is_none() {
+        return rest.is_empty();
     }
-    if let Some(prefix) = p.strip_suffix('*') {
-        tag_id.starts_with(prefix)
-    } else {
-        tag_id == p
+    while let Some(part) = parts.next() {
+        if parts.peek().is_none() {
+            return rest.ends_with(part);
+        }
+        let Some(at) = rest.find(part) else {
+            return false;
+        };
+        rest = &rest[at + part.len()..];
     }
+    true
 }
 
 /// Whether a player is currently on cooldown using game tick counter (1 tick = 50ms).
@@ -1140,26 +1157,37 @@ pub fn crop_max_age(block_id: &str) -> Option<i32> {
     }
 }
 
-/// Default block-item drop for right-click crop harvesting (in addition to replant reset).
-pub fn crop_harvest_drop(block_id: &str) -> Option<(&'static str, u32)> {
-    match block_id {
-        "minecraft:wheat" => Some(("minecraft:wheat", 1)),
-        "minecraft:carrots" => Some(("minecraft:carrot", 2)),
-        "minecraft:potatoes" => Some(("minecraft:potato", 2)),
-        "minecraft:beetroots" => Some(("minecraft:beetroot", 1)),
-        "minecraft:nether_wart" => Some(("minecraft:nether_wart", 2)),
-        "minecraft:cocoa" => Some(("minecraft:cocoa_beans", 2)),
-        "minecraft:sweet_berry_bush" => Some(("minecraft:sweet_berries", 2)),
-        _ => None,
-    }
-}
-
 /// Replant age property value after right-click crop harvesting.
 pub fn crop_replant_age(block_id: &str) -> i32 {
     if block_id == "minecraft:sweet_berry_bush" {
         1
     } else {
         0
+    }
+}
+
+/// Experience points from level 0 to `level`, and the share `progress` of the next one
+/// (`Player.getXpNeededForNextLevel`).
+pub fn xp_points(level: i32, progress: f32) -> i32 {
+    let full: i32 = (0..level.max(0)).map(xp_needed).sum();
+    full + (progress * xp_needed(level) as f32).round() as i32
+}
+
+/// The level and the points into the next one that `points` make.
+pub fn xp_split(mut points: i32) -> (i32, i32) {
+    let mut level = 0;
+    while points >= xp_needed(level) {
+        points -= xp_needed(level);
+        level += 1;
+    }
+    (level, points.max(0))
+}
+
+fn xp_needed(level: i32) -> i32 {
+    match level {
+        30.. => 112 + (level - 30) * 9,
+        15.. => 37 + (level - 15) * 5,
+        _ => 7 + level * 2,
     }
 }
 
