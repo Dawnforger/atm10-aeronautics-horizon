@@ -10,14 +10,7 @@
 
 use crate::rules::{self, Face, Pos3, ServerConfig, ShapeKind};
 use mod_api::*;
-use std::collections::BTreeSet;
-
-/// Send a plain chat message to a player.
-pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
-    if let Some(p) = host.player(player) {
-        let _ = p.tell(host, Text::literal(text.into()));
-    }
-}
+use std::collections::{BTreeMap, BTreeSet};
 
 /// Set a block state by id at `pos`.
 #[allow(dead_code)]
@@ -249,21 +242,23 @@ pub fn blocks_match_live(
 pub fn merge_stacks(host: &dyn Host, stacks: Vec<ItemStack>) -> Vec<ItemStack> {
     let mut merged: Vec<ItemStack> = Vec::new();
     for mut incoming in stacks {
-        if incoming.count() == 0 {
-            continue;
-        }
+        // A stack can't be counted down to zero (`set_count(0)` is refused), so what is left is
+        // counted here.
+        let mut left = incoming.count();
         let max_size = host.max_stack_size(incoming.item()).unwrap_or(64).max(1);
         for existing in &mut merged {
-            if existing.count() < max_size && existing.is_stackable_with(&incoming) {
-                let take = (max_size - existing.count()).min(incoming.count());
-                let _ = existing.set_count(existing.count() + take);
-                let _ = incoming.set_count(incoming.count() - take);
-                if incoming.count() == 0 {
-                    break;
+            if left == 0 {
+                break;
+            }
+            let have = existing.count();
+            if have < max_size && existing.is_stackable_with(&incoming) {
+                let take = (max_size - have).min(left);
+                if existing.set_count(have + take).is_ok() {
+                    left -= take;
                 }
             }
         }
-        if incoming.count() > 0 {
+        if left > 0 && incoming.set_count(left).is_ok() {
             merged.push(incoming);
         }
     }
@@ -286,6 +281,8 @@ pub fn find_matching_blocks(
     let max_blocks = cfg.max_blocks.clamp(1, rules::MAX_BLOCKS_HARD_LIMIT);
     let is_creative = player.is_creative(host).unwrap_or(false);
     let origin_hardness = block_hardness(host, level, origin);
+    // One vein or wall is mostly the same few blocks, and a tag comparison asks for every tag of both.
+    let mut matches: BTreeMap<String, bool> = BTreeMap::new();
 
     rules::compute_shape(
         shape,
@@ -301,10 +298,16 @@ pub fn find_matching_blocks(
             if id == "minecraft:air" || id == "minecraft:cave_air" || id == "minecraft:void_air" {
                 return false;
             }
-            if !is_block_allowed(host, &id) {
-                return false;
-            }
-            if !blocks_match_live(host, origin_id, &id, shape, is_crop, cfg) {
+            let fits = match matches.get(&id) {
+                Some(&known) => known,
+                None => {
+                    let fits = is_block_allowed(host, &id)
+                        && blocks_match_live(host, origin_id, &id, shape, is_crop, cfg);
+                    matches.insert(id, fits);
+                    fits
+                }
+            };
+            if !fits {
                 return false;
             }
             if pos != origin
@@ -368,6 +371,7 @@ pub fn find_mature_crops(
 pub fn harvest_single_crop(
     host: &mut dyn ServerHost,
     level: LevelRef,
+    player: PlayerRef,
     pos: Pos3,
     crop_id: &str,
     drop_at: Pos3,
@@ -379,7 +383,7 @@ pub fn harvest_single_crop(
         .block_property(host, pos, "age")
         .and_then(|s| s.parse::<i32>().ok())
         .unwrap_or(-1);
-    if age < max_age {
+    if age < max_age || !may_change(host, player, pos) {
         return false;
     }
     let Some(current_state) = level.block_state(host, pos) else {
@@ -390,6 +394,16 @@ pub fn harvest_single_crop(
     let Ok(new_state) = current_state.with(&states, "age", &replant) else {
         return false;
     };
+    // The ripe crop's own loot, with the held tool (Fortune) and the player as the breaker.
+    let tool = main_hand_stack(host, player);
+    let Ok(Some(mut drops)) =
+        level.block_drops(host, pos, tool.as_ref(), Some(player.entity()))
+    else {
+        return false;
+    };
+    if rules::crop_replant_age(crop_id) == 0 {
+        take_seed(host, &mut drops, crop_id);
+    }
     let changed = level
         .set_block(
             host,
@@ -398,15 +412,46 @@ pub fn harvest_single_crop(
             BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS,
         )
         .unwrap_or(false);
-    if changed
-        && let Some((drop_id, count)) = rules::crop_harvest_drop(crop_id)
-        && let Ok(id) = Identifier::parse(drop_id)
-        && let Some(item_key) = host.item_key(&id)
-        && let Some(stack) = ItemStack::new(item_key, count)
-    {
-        let _ = level.pop_resource(host, drop_at, stack);
+    if changed {
+        for stack in drops {
+            let _ = level.pop_resource(host, drop_at, stack);
+        }
     }
     changed
+}
+
+/// Takes the one seed that replants `crop_id` out of its drops.
+fn take_seed(host: &dyn Host, drops: &mut Vec<ItemStack>, crop_id: &str) {
+    let seed = drops.iter().position(|stack| {
+        host.item_block(stack.item())
+            .is_some_and(|block| block.id(host) == crop_id)
+    });
+    if let Some(index) = seed {
+        let rest = drops.remove(index).shrink(1);
+        drops.extend(rest);
+    }
+}
+
+/// Whether `player` may change the block at `pos`: the game's own break checks (spectators and
+/// adventure players, spawn protection) and every other mod's `break_block` listener, such as a
+/// claim's.
+fn may_change(host: &mut dyn ServerHost, player: PlayerRef, pos: Pos3) -> bool {
+    player.may_build(host) == Some(true)
+        && player.may_interact(host, pos) == Some(true)
+        && player.break_canceled(host, pos) == Some(false)
+}
+
+/// Takes `cost` experience points from `player`, out of their levels too.
+pub fn charge_experience(host: &mut dyn ServerHost, player: PlayerRef, cost: i32) {
+    if cost <= 0 {
+        return;
+    }
+    let Some(xp) = player.experience(host) else {
+        return;
+    };
+    let (level, points) = rules::xp_split(rules::xp_points(xp.level, xp.progress) - cost);
+    player.set_experience_levels(host, level);
+    player.set_experience_points(host, points);
 }
 
 /// Check if block above `pos` is air (needed for till/flatten actions).
@@ -417,11 +462,32 @@ fn is_air_above(host: &dyn Host, level: LevelRef, pos: Pos3) -> bool {
     )
 }
 
-/// Execute right-click batch transformation for axe/shovel/hoe.
+/// Whether the tool in `slot` is gone, or so worn that `prevent_tool_break` keeps it.
+fn tool_is_spent(
+    host: &dyn Host,
+    player: PlayerRef,
+    slot: EquipmentSlot,
+    cfg: &ServerConfig,
+) -> bool {
+    let tool = host
+        .living(player.entity())
+        .and_then(|living| living.equipment(host, slot));
+    tool.is_none_or(|tool| {
+        ItemResource::of(&tool).damageable(host)
+            && rules::should_prevent_tool_break(
+                cfg.prevent_tool_break,
+                tool.damage() as i32,
+                host.max_damage(tool.item()).unwrap_or(0) as i32,
+            )
+    })
+}
+
+/// Execute right-click batch transformation for axe/shovel/hoe, one wear of the tool per block.
 pub fn apply_right_click_transform<F>(
     host: &mut dyn ServerHost,
     level: LevelRef,
     player: PlayerRef,
+    hand: Hand,
     positions: &[Pos3],
     require_air_above: bool,
     cfg: &ServerConfig,
@@ -433,8 +499,15 @@ where
     let is_creative = player.is_creative(host).unwrap_or(false);
     let exhaustion = rules::exhaustion_cost_per_block(cfg.exhaustion_per_block);
     let mut changed = 0usize;
+    let slot = match hand {
+        Hand::Main => EquipmentSlot::MainHand,
+        Hand::Off => EquipmentSlot::OffHand,
+    };
 
     for &pos in positions {
+        if !is_creative && tool_is_spent(host, player, slot, cfg) {
+            break;
+        }
         if require_air_above && !is_air_above(host, level, pos) {
             continue;
         }
@@ -444,6 +517,9 @@ where
         let Some(target) = transform(&id) else {
             continue;
         };
+        if !may_change(host, player, pos) {
+            continue;
+        }
         let Some(mut target_state) = host.block_state_id(target) else {
             continue;
         };
@@ -468,6 +544,9 @@ where
         }
         changed += 1;
         if !is_creative {
+            if let Some(living) = host.living(player.entity()) {
+                let _ = living.hurt_and_break(host, slot, 1);
+            }
             player.add_exhaustion(host, exhaustion);
             if let Some(food) = player.food(host)
                 && rules::is_too_exhausted(false, food.level, food.saturation, food.exhaustion)
