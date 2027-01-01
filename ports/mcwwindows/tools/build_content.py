@@ -570,6 +570,14 @@ def convert_advancement_26(obj: dict) -> dict:
     return out
 
 
+def own_tag(obj: dict) -> dict | None:
+    """The mod's own entries of one of the jar's tags. Without the two `mineable` ones the stone
+    and iron blocks drop nothing: no tool is the correct one for them."""
+    names = {v if isinstance(v, str) else v["id"] for v in obj["values"]}
+    own = sorted(n for n in names if n.lstrip("#").startswith("mcwwindows:"))
+    return {"values": own} if own else None
+
+
 def class_to_kind_variant(cls: str) -> str:
     return {
         "WindowBarred": "WindowBarred",
@@ -666,6 +674,8 @@ def main() -> None:
         "data/mcwwindows/recipe",
         "data/mcwwindows/loot_table",
         "data/mcwwindows/advancement",
+        "data/mcwwindows/tags",
+        "data/minecraft/tags",
         "assets/mcwwindows/items",
     ):
         target = MOD_DIR / rel
@@ -706,11 +716,12 @@ def main() -> None:
         },
     )
 
-    # 4. Convert all recipes, loot tables, and advancements to Horizon 26.4.1 schema
+    # 4. Convert all recipes, loot tables, tags, and advancements to Horizon 26.4.1 schema
     recipe_count = 0
     loot_count = 0
     silk_loot_count = 0
     adv_count = 0
+    tag_count = 0
     with zipfile.ZipFile(JAR_PATH) as z:
         for name in sorted(z.namelist()):
             if name.startswith("data/mcwwindows/recipe/") and name.endswith(".json"):
@@ -730,6 +741,10 @@ def main() -> None:
                 conv = convert_advancement_26(obj)
                 cc.write_json(MOD_DIR / name, conv)
                 adv_count += 1
+            elif name.startswith(("data/mcwwindows/tags/", "data/minecraft/tags/")) and name.endswith(".json"):
+                if tag := own_tag(json.loads(z.read(name).decode("utf-8"))):
+                    cc.write_json(MOD_DIR / name, tag)
+                    tag_count += 1
 
     # 5. Generate pure-Rust catalog
     write_rust_catalog(catalog_blocks, standalone_items)
@@ -740,7 +755,7 @@ def main() -> None:
     print(
         f"DONE: {len(catalog_blocks)} blocks, {len(standalone_items)} items, "
         f"{recipe_count} recipes, {loot_count} loot_tables ({silk_loot_count} silk_touch), "
-        f"{adv_count} advancements (all 26.4.1), {len(catalog_blocks) + len(standalone_items)} item defs"
+        f"{tag_count} tags, {adv_count} advancements (all 26.4.1), {len(catalog_blocks) + len(standalone_items)} item defs"
     )
 
 

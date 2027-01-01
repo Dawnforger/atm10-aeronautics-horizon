@@ -17,6 +17,26 @@ mod tests {
     };
 
     #[test]
+    fn a_block_takes_its_own_clicks_and_leaves_the_rest_to_the_item() {
+        fn takes(block: &str, held: Option<&str>, locked: bool) -> bool {
+            rules::block_takes_click(catalog::block_kind(block).unwrap(), block, held, locked)
+        }
+        for block in ["oak_four_window", "oak_pane_window", "oak_shutter", "oak_blinds", "white_curtain", "stone_brick_gothic"] {
+            let block = format!("mcwwindows:{block}");
+            assert!(takes(&block, None, false), "{block} by hand");
+            assert!(takes(&block, Some("minecraft:bread"), false), "{block} with bread in hand");
+            assert!(!takes(&block, Some(&block), false), "{block} on {block} is placed");
+        }
+        // A locked window opens for the key only.
+        assert!(!takes("mcwwindows:oak_four_window", None, true));
+        assert!(takes("mcwwindows:oak_four_window", Some(rules::KEY_ITEM), true));
+        // The connected one is switched by tools, and one can eat in front of it.
+        assert!(takes("mcwwindows:oak_window", Some(rules::HAMMER_ITEM), false));
+        assert!(!takes("mcwwindows:oak_window", Some("minecraft:bread"), false));
+        assert!(!takes("mcwwindows:oak_plank_parapet", None, false));
+    }
+
+    #[test]
     fn mod_id_and_sounds_valid() {
         assert!(rules::is_valid_id(rules::MOD_ID));
         assert!(!rules::is_valid_id(""));

@@ -7,6 +7,7 @@ use std::collections::{HashSet, VecDeque};
 
 use mod_api::*;
 
+use crate::catalog;
 use crate::rules::{
     self, BlindsState, ConnectionStatus, ExtendablePart, Facing, GaragePart, ParapetFlower,
     ShutterHinge, TiedEnum, WindowPart, WindowState,
@@ -20,6 +21,28 @@ const fn arr(pos: BlockPos) -> [i32; 3] {
 /// Read the namespaced item ID of a held stack, if any.
 fn held_item_id(host: &dyn ServerHost, stack: Option<&ItemStack>) -> Option<String> {
     Some(stack?.item().id(host))
+}
+
+/// Whether the block under this click takes it ([`rules::block_takes_click`]), as the clicking
+/// client sees it. A spectator's click and one that uses the item while sneaking are not ours.
+pub fn block_takes_click(host: &dyn Host, click: &BlockClick<'_>) -> bool {
+    let asked = || {
+        let level = host.level(click.dimension.key().id())?;
+        let states = host.block_states();
+        let block = states.name(level.block_state(host, click.pos)?.block()).ok()?;
+        let kind = block.starts_with("mcwwindows:").then(|| catalog::block_kind(block))??;
+        let player = host.player(click.player)?;
+        let full = |hand| host.living(player.entity()).and_then(|living| living.hand_item(host, hand)).is_some();
+        if player.is_spectator(host) == Some(true)
+            || player.entity().is_shift_key_down(host) == Some(true) && (full(Hand::Main) || full(Hand::Off))
+        {
+            return None;
+        }
+        let held = click.stack.map(|stack| stack.item().id(host));
+        let locked = level.block_property(host, click.pos, "windowstate").as_deref() == Some("locked");
+        Some(rules::block_takes_click(kind, block, held.as_deref(), locked))
+    };
+    asked().unwrap_or(false)
 }
 
 /// Play one of Macaw's Windows interaction sounds at the block center.

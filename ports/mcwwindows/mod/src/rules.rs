@@ -4,6 +4,8 @@
 //! rules, hinge math, flood-fill neighbor sets, and constants are unit-tested
 //! directly in `tests/logic/`.
 
+use super::catalog::BlockKind;
+
 /// Mod identifier used in Horizon namespaces.
 pub const MOD_ID: &str = "mcwwindows";
 
@@ -50,6 +52,18 @@ pub fn is_valid_id(id: &str) -> bool {
         && id.bytes().all(|b| {
             b.is_ascii_lowercase() || b.is_ascii_digit() || matches!(b, b'_' | b'-' | b'.' | b':')
         })
+}
+
+/// Whether a click with `held` on a block of `kind` is the block's own, as its `use_item_on`
+/// answers it, and not the held item's.
+pub fn block_takes_click(kind: BlockKind, block: &str, held: Option<&str>, locked: bool) -> bool {
+    let same = held == Some(block);
+    match kind {
+        BlockKind::WindowBarred | BlockKind::WindowPane => held == Some(KEY_ITEM) || !(locked || same),
+        BlockKind::ConnectedWindow => matches!(held, Some(HAMMER_ITEM | VANILLA_SHEARS)),
+        BlockKind::Blinds | BlockKind::Shutter | BlockKind::Curtain | BlockKind::GothicWindow => !same,
+        _ => false,
+    }
 }
 
 /// Computes the pitched sound value matching `random * 0.1 + 0.8`.
