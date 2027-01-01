@@ -68,8 +68,9 @@ impl Hooks for Cleanswing {
         else {
             return Flow::Continue;
         };
+        let attack_ticks = player.attack_strength_ticker(host);
         self.lock_pending()
-            .enqueue(player.uuid(), dimension, event.pos, targets);
+            .enqueue(player.uuid(), dimension, event.pos, targets, attack_ticks);
         Flow::Cancel
     }
 
@@ -91,33 +92,6 @@ impl Hooks for Cleanswing {
 
     fn server_stopping(&self, _host: &mut dyn ServerHost, _event: &mut ServerStoppingEvent) {
         self.lock_pending().clear();
-    }
-
-    fn client_attack_target(
-        &self,
-        host: &mut dyn ClientHost,
-        event: &mut ClientAttackTargetEvent<'_>,
-    ) -> Flow {
-        if !event.targets.is_empty() {
-            return Flow::Continue;
-        }
-        if !host.on(rules::MOD_ID) {
-            return Flow::Continue;
-        }
-        if host
-            .local_player()
-            .is_some_and(|p| p.is_spectator(host) == Some(true))
-        {
-            return Flow::Continue;
-        }
-        let Some(CrosshairTarget::Block { pos, state, .. }) = host.crosshair_target() else {
-            return Flow::Continue;
-        };
-        let targets = game::collect_client_targets(host, [pos.x, pos.y, pos.z], state);
-        if !targets.is_empty() {
-            event.targets.extend(targets);
-        }
-        Flow::Continue
     }
 }
 
@@ -156,6 +130,7 @@ mod tests {
                 "minecraft:overworld".into(),
                 [0, 64, 0],
                 vec![42],
+                Some(20),
             );
             assert_eq!(mod_inst.lock_pending().len(), 1);
             let ready = mod_inst
@@ -172,6 +147,7 @@ mod tests {
                 "minecraft:the_nether".into(),
                 [10, 70, -4],
                 vec![7],
+                Some(20),
             );
             assert_eq!(mod_inst.lock_pending().len(), 1);
             let mut stop_ev = ServerStoppingEvent { dedicated: false };
@@ -208,25 +184,6 @@ mod tests {
     }
 
     #[test]
-    fn fake_host_left_click_and_client_attack_guards_short_circuit() {
-        let entries = vec![ModEntry::new("cleanswing", Box::new(Cleanswing::default()))];
-        testing::with_mods(entries.into(), || {
-            let mut host = FakeHost::new();
-            let mod_inst = Cleanswing::default();
-
-            let mut existing = vec![EntityRef::new(WorldEpoch::new(1), 77)];
-            let mut ev = ClientAttackTargetEvent {
-                targets: &mut existing,
-                cancelled: false,
-            };
-            let flow = mod_inst.client_attack_target(&mut host, &mut ev);
-            assert!(matches!(flow, Flow::Continue));
-            assert_eq!(ev.targets.len(), 1);
-            assert_eq!(ev.targets[0].id(), 77);
-        });
-    }
-
-    #[test]
     fn fake_host_pending_queue_multi_player_merge_and_stop_clear() {
         let entries = vec![ModEntry::new("cleanswing", Box::new(Cleanswing::default()))];
         testing::with_mods(entries.into(), || {
@@ -237,18 +194,21 @@ mod tests {
                 "minecraft:overworld".into(),
                 [1, 64, 2],
                 vec![10, 11],
+                Some(20),
             );
             mod_inst.lock_pending().enqueue(
                 0x1111,
                 "minecraft:overworld".into(),
                 [3, 64, 4],
                 vec![11, 12],
+                Some(20),
             );
             mod_inst.lock_pending().enqueue(
                 0x2222,
                 "minecraft:the_nether".into(),
                 [9, 70, 9],
                 vec![20],
+                Some(20),
             );
             assert_eq!(mod_inst.lock_pending().len(), 2);
             let ow = mod_inst
@@ -270,7 +230,7 @@ mod tests {
             assert!(mod_api::__private::listened(HookId::LeftClickBlock));
             assert!(mod_api::__private::listened(HookId::LevelTickPost));
             assert!(mod_api::__private::listened(HookId::ServerStopping));
-            assert!(mod_api::__private::listened(HookId::ClientAttackTarget));
+            assert!(!mod_api::__private::listened(HookId::ClientAttackTarget));
         });
     }
 }

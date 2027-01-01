@@ -113,7 +113,6 @@ pub fn collect_server_targets(
             kind: &kind,
             uuid,
             owner_uuid,
-            is_tamed_client_unknown_owner: false,
         };
         if rules::is_eligible_target(
             player_entity_id,
@@ -170,6 +169,10 @@ pub fn flush_pending_attacks(
         let player_uuid = Some(player.uuid());
         let attacker_is_creative = player.is_creative(host).unwrap_or(false);
         let mut attacked_any = false;
+        let ticks_now = player.attack_strength_ticker(host);
+        if let Some(ticks) = entry.attack_ticks {
+            player.set_attack_strength_ticker(host, ticks);
+        }
 
         for target_id in entry.target_ids {
             let Some(target) = host.entity(target_id) else {
@@ -194,7 +197,6 @@ pub fn flush_pending_attacks(
                 kind: &kind,
                 uuid: target.known_uuid(host),
                 owner_uuid: target_living.owner(host),
-                is_tamed_client_unknown_owner: false,
             };
             if !rules::is_eligible_target(
                 player_entity_id,
@@ -209,82 +211,12 @@ pub fn flush_pending_attacks(
             }
         }
 
-        if attacked_any && let Some(player_living) = host.living(player_entity) {
-            let _ = player_living.swing(host, Hand::Main, true);
-        }
-    }
-}
-
-/// Collect eligible client-side target entities inside the clicked block's outline AABB.
-///
-/// Mirrors Clean Swing's filter conservatively: because `living_owner`, `entity_spectator`,
-/// and `entity_permanently_invulnerable` are server-only in Horizon 0342a42, tamed entities
-/// (`snapshot.tamed == Some(true)`) are skipped on the client so the authoritative server
-/// `left_click_block` path can check `living_owner`.
-pub fn collect_client_targets(
-    host: &dyn ClientHost,
-    pos: [i32; 3],
-    state: BlockState,
-) -> Vec<EntityRef> {
-    let Some(aabb) = eligible_block_world_aabb(host, pos, state) else {
-        return Vec::new();
-    };
-    let dim = host.dimension();
-    let Some(level) = host.level(dim) else {
-        return Vec::new();
-    };
-    let Some(entities) = level.entities_in(host, aabb.min, aabb.max) else {
-        return Vec::new();
-    };
-    if entities.is_empty() {
-        return Vec::new();
-    }
-
-    let local_player = host.local_player();
-    let local_id = local_player
-        .map(|p| p.entity().id())
-        .or_else(|| host.camera_entity().map(|e| e.id()))
-        .unwrap_or(u32::MAX);
-    let local_uuid = local_player.map(|p| p.uuid());
-    let attacker_is_creative = local_player
-        .and_then(|p| p.is_creative(host))
-        .unwrap_or(false);
-    let held = host.local_held_stack(Hand::Main);
-    let can_sweep = is_sword_stack(host, held.as_ref());
-    let mut selected = Vec::new();
-
-    for entity in entities {
-        let Some(snap) = host.client_living_snapshot(entity) else {
-            continue;
-        };
-        let kind = snap
-            .kind
-            .or_else(|| entity.kind(host))
-            .map(|k| k.id(host))
-            .unwrap_or_default();
-        let is_marker_armor_stand = rules::is_armor_stand_id(&kind)
-            && entity.armor_stand_flags(host).is_some_and(|f| f.marker);
-        let candidate = rules::CandidateTarget {
-            entity_id: entity.id(),
-            is_living: true,
-            is_alive: snap.alive.unwrap_or(false),
-            is_spectator: false,
-            is_permanently_invulnerable: false,
-            is_marker_armor_stand,
-            kind: &kind,
-            uuid: entity.known_uuid(host),
-            owner_uuid: None,
-            is_tamed_client_unknown_owner: snap.tamed == Some(true),
-        };
-        if rules::is_eligible_target(local_id, local_uuid, attacker_is_creative, &candidate)
-            && !selected.iter().any(|e: &EntityRef| e.id() == entity.id())
-        {
-            selected.push(entity);
-            if !can_sweep || selected.len() >= rules::MAX_TARGETS_PER_SWING {
-                break;
+        if attacked_any {
+            if let Some(player_living) = host.living(player_entity) {
+                let _ = player_living.swing(host, Hand::Main, true);
             }
+        } else if let Some(ticks) = ticks_now {
+            player.set_attack_strength_ticker(host, ticks);
         }
     }
-
-    selected
 }
