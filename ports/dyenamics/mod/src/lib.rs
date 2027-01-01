@@ -46,6 +46,22 @@ impl Dyenamics {
     fn tables(&self) -> Option<&RegistryTables> {
         self.tables.get()
     }
+
+    /// The whole cake a player puts one of our candles on. Not while sneaking, which uses the item,
+    /// and not for a spectator.
+    fn cake_for_candle(
+        &self,
+        host: &dyn Host,
+        click: &BlockClick<'_>,
+    ) -> Option<(LevelRef, &'static DyenamicColorSpec)> {
+        let color = *self.tables()?.candles.get(&click.stack?.item())?;
+        let level = host.level(click.dimension.key().id())?;
+        let state = host.block_state_string(level.block_state(host, click.pos)?)?;
+        let player = host.player(click.player)?;
+        let free = player.is_spectator(host) != Some(true)
+            && player.entity().is_shift_key_down(host) != Some(true);
+        (free && matches!(&*state, "minecraft:cake" | "minecraft:cake[bites=0]")).then_some((level, color))
+    }
 }
 
 /// Trivial unit value for custom marker crafting recipes (no extra JSON fields).
@@ -252,7 +268,9 @@ impl CraftingRecipeKindV2 for ShulkerBoxColoringKind {
 }
 
 /// BlockPart attached to every `dyenamics:<color>_concrete_powder` so it solidifies into the
-/// matching `dyenamics:<color>_concrete` (instead of vanilla white concrete) when touching water.
+/// matching `dyenamics:<color>_concrete` when touching water. Their template is sand: a block made
+/// from vanilla's white powder sets to white concrete before any part is asked, and when it lands
+/// the game writes the white over what the part set.
 #[derive(Clone, Copy)]
 struct ConcretePowderPart;
 
@@ -260,7 +278,8 @@ struct ConcretePowderPart;
 impl BlockPart for ConcretePowderPart {
     fn on_place(&self, level: &mut dyn LevelWriteHost, event: &mut OnPlaceEvent) -> Flow {
         let pos = [event.pos.x, event.pos.y, event.pos.z];
-        if game::try_solidify_concrete_powder_in_level(level, pos, event.state) {
+        let in_water = game::holds_water(level, event.old);
+        if game::try_solidify_concrete_powder_in_level(level, pos, event.state, in_water) {
             Flow::Cancel
         } else {
             Flow::Continue
@@ -273,7 +292,32 @@ impl BlockPart for ConcretePowderPart {
         event: &mut NeighborChangedV2Event,
     ) {
         let pos = [event.pos.x, event.pos.y, event.pos.z];
-        let _ = game::try_solidify_concrete_powder_in_level(level, pos, event.state);
+        let _ = game::try_solidify_concrete_powder_in_level(level, pos, event.state, false);
+    }
+
+    /// Falling powder sets in the first water it comes to, as vanilla's does
+    /// (`FallingBlockEntity.tick`), and doesn't sink to the ground like sand.
+    fn falling_tick(&self, host: &mut dyn ServerHost, event: &mut FallingTickEvent) {
+        let Some(level) = event.entity.level(&*host) else {
+            return;
+        };
+        let BlockPos { x, y, z, .. } = event.pos;
+        let fallen = event.entity.velocity(&*host).map_or(0, |v| v[1].abs().min(16.0) as i32);
+        let water = (0..=fallen).rev().map(|up| [x, y + up, z]).find(|&pos| {
+            let state = level.block_state(&*host, pos).and_then(|state| host.block_state_string(state));
+            state.is_some_and(|text| {
+                rules::holds_water(text.split('[').next().unwrap_or(""), text.contains("waterlogged=true"))
+            })
+        });
+        let Some(pos) = water else {
+            return;
+        };
+        let target = host
+            .block_state_string(event.state)
+            .and_then(|powder| rules::concrete_solidify_target(powder.split('[').next()?));
+        if target.is_some_and(|concrete| game::set_block(host, level, pos, &concrete)) {
+            event.entity.discard(host);
+        }
     }
 }
 
@@ -494,9 +538,6 @@ impl Hooks for Dyenamics {
         host: HostSide,
         event: &mut EntityInteractEvent<'_>,
     ) -> Option<InteractionResult> {
-        let HostSide::Server(host) = host else {
-            return None;
-        };
         let tables = self.tables()?;
         let stack = event.stack?;
         let dye = tables.dyenamic_dyes.get(&stack.item())?;
@@ -505,6 +546,10 @@ impl Hooks for Dyenamics {
             "minecraft:sheep" | "minecraft:wolf" | "minecraft:cat" => {}
             _ => return None,
         }
+        // Without an answer the client goes on to the off hand, and shears there shear the sheep.
+        let HostSide::Server(host) = host else {
+            return Some(InteractionResult::Consume);
+        };
 
         let entity_id = u32::try_from(event.entity).ok()?;
         let entity = host.entity(entity_id)?;
@@ -559,40 +604,28 @@ impl Hooks for Dyenamics {
         host: HostSide,
         event: &mut RightClickBlockEvent<'_>,
     ) -> Flow {
+        // Both sides ask: a click the client doesn't end goes on to the off hand.
+        let click = event.click;
+        let cake = match &host {
+            HostSide::Server(host) => self.cake_for_candle(&**host, click),
+            HostSide::Client(host) => self.cake_for_candle(&**host, click),
+        };
+        let Some((level, color)) = cake else {
+            return Flow::Continue;
+        };
+        *event.cancellation_result = InteractionResult::Success;
         let HostSide::Server(host) = host else {
-            return Flow::Continue;
-        };
-        let tables = match self.tables() {
-            Some(t) => t,
-            None => return Flow::Continue,
-        };
-        let Some(stack) = event.click.stack else {
-            return Flow::Continue;
-        };
-        let Some(color) = tables.candles.get(&stack.item()) else {
-            return Flow::Continue;
-        };
-        let candle_cake_state = format!("dyenamics:{}_candle_cake[lit=false]", color.name);
-        let Some(level) = host.level(event.click.dimension.key().id()) else {
-            return Flow::Continue;
-        };
-        let Some(state) = level.block_state(&*host, event.click.pos) else {
-            return Flow::Continue;
-        };
-        let Some(state_str) = host.block_state_string(state) else {
-            return Flow::Continue;
-        };
-        if state_str != "minecraft:cake[bites=0]" && state_str != "minecraft:cake" {
-            return Flow::Continue;
-        }
-        if game::set_block(host, level, event.click.pos, &candle_cake_state) {
-            if let Some(player) = host.player(event.click.player) {
-                game::consume_one(host, player, event.click.hand);
-            }
-            *event.cancellation_result = InteractionResult::SuccessServer;
             return Flow::Cancel;
+        };
+        if !game::set_block(host, level, click.pos, &format!("dyenamics:{}_candle_cake[lit=false]", color.name)) {
+            return Flow::Continue;
         }
-        Flow::Continue
+        let at = click.pos.map(|v| f64::from(v) + 0.5);
+        let _ = level.play_sound(host, "minecraft:block.cake.add_candle", at, SoundSource::Blocks, 1.0, 1.0);
+        if let Some(player) = host.player(click.player) {
+            game::consume_one(host, player, click.hand);
+        }
+        Flow::Cancel
     }
 
     fn register_commands(

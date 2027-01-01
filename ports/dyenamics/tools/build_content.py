@@ -57,7 +57,8 @@ BLOCK_SPECS = [
     ("candle_cake", "minecraft:white_candle_cake", False),
     ("carpet", "minecraft:white_carpet", True),
     ("concrete", "minecraft:white_concrete", True),
-    ("concrete_powder", "minecraft:white_concrete_powder", True),
+    # Not white_concrete_powder, whose blocks set to white concrete whatever their own colour.
+    ("concrete_powder", "minecraft:sand", True),
     ("glazed_terracotta", "minecraft:white_glazed_terracotta", True),
     ("rockwool", "minecraft:white_wool", True),
     ("shulker_box", "minecraft:white_shulker_box", True),

@@ -7,6 +7,17 @@ mod tests {
     use super::rules::*;
 
     #[test]
+    fn water_its_plants_and_waterlogged_blocks_set_the_powder() {
+        for block in ["minecraft:water", "minecraft:kelp", "minecraft:seagrass", "minecraft:bubble_column"] {
+            assert!(holds_water(block, false), "{block}");
+        }
+        assert!(holds_water("minecraft:oak_stairs", true));
+        for block in ["minecraft:oak_stairs", "minecraft:lava", "minecraft:water_cauldron", "minecraft:air"] {
+            assert!(!holds_water(block, false), "{block}");
+        }
+    }
+
+    #[test]
     fn mod_id_and_color_table_counts() {
         assert!(is_valid_id(MOD_ID));
         assert!(!is_valid_id(""));
