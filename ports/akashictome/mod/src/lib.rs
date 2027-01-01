@@ -288,6 +288,9 @@ const COMPONENT_IDS: [&str; 5] = [
     COMP_CUSTOM_TOME_NAME,
 ];
 
+/// The command that makes a book out of nothing, for operators.
+const ATTACH: &str = "akashictome attach <item:id>";
+
 /// Server commands exposed by this port.
 const COMMANDS: [&str; 6] = [
     "akashictome info",
@@ -295,7 +298,7 @@ const COMMANDS: [&str; 6] = [
     "akashictome morph <mod_id:word>",
     "akashictome unmorph",
     "akashictome extract",
-    "akashictome attach <item:id>",
+    ATTACH,
 ];
 
 fn run_command(
@@ -393,7 +396,8 @@ fn run_command(
             };
             let extracted_id = game::item_id(&*host, &clean_book);
             let _ = living.set_hand_item(host, hand, Some(remaining_tome));
-            let _ = game::give(host, uuid, clean_book);
+            // What doesn't fit drops in front of the player.
+            let _ = player.give_stack(host, clean_book);
             format!("Extracted {extracted_id} from Akashic Tome.")
         }
         ["akashictome", "attach"] => {
@@ -455,7 +459,11 @@ impl Hooks for Akashictome {
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         for usage in COMMANDS {
-            event.commands.push(Command::new(usage));
+            event.commands.push(if usage == ATTACH {
+                Command::op(usage, 2)
+            } else {
+                Command::new(usage)
+            });
         }
     }
 
@@ -580,6 +588,7 @@ impl Hooks for Akashictome {
         if let Some(target_mod) = self.s.picker.take_pending_morph() {
             let bytes = rules::encode_morph_payload(&target_mod);
             let _ = host.send_payload_to_server(&morph_channel(), PayloadBytes(bytes));
+            host.mod_screen_close(MOD_ID);
         }
     }
 
@@ -619,7 +628,7 @@ impl Hooks for Akashictome {
             host.summon(dim, "minecraft:item", at, nbt)
         });
         if spawned.is_none() {
-            let _ = game::give(host, event.player, remaining_tome);
+            let _ = player.give_stack(host, remaining_tome);
         }
         Flow::Continue
     }
@@ -646,17 +655,17 @@ impl Hooks for Akashictome {
     }
 
     fn screen_render_post(&self, host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
-        if self.s.picker.is_open() {
+        if host.mod_screen() == Some(MOD_ID) {
             self.s.picker.draw(host, &mut *event.draw, event.screen);
         }
     }
 
     fn screen_mouse_button_pressed_pre(
         &self,
-        _host: &dyn ClientHost,
+        host: &dyn ClientHost,
         event: &mut ScreenMouseButtonPressedPreEvent<'_>,
     ) -> Flow {
-        if self.s.picker.is_open() {
+        if host.mod_screen() == Some(MOD_ID) {
             return self.s.picker.press(event.screen, event.button);
         }
         Flow::Continue
@@ -664,10 +673,10 @@ impl Hooks for Akashictome {
 
     fn screen_key_pressed_pre(
         &self,
-        _host: &dyn ClientHost,
+        host: &dyn ClientHost,
         event: &mut ScreenKeyPressedPreEvent<'_>,
     ) -> Flow {
-        if self.s.picker.is_open() {
+        if host.mod_screen() == Some(MOD_ID) {
             return self.s.picker.key(event.screen, event.key);
         }
         Flow::Continue
@@ -823,6 +832,7 @@ mod tests {
             };
             mod_impl.register_commands(&mut host, &mut cmd_ev);
             assert_eq!(commands.len(), 6);
+            assert!(commands.iter().all(|c| (c.level == 2) == (c.usage == ATTACH)));
 
             assert_eq!(COMMANDS.len(), 6);
             assert_eq!(COMPONENT_IDS.len(), 5);

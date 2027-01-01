@@ -406,22 +406,6 @@ pub fn unmorph_player_hand(host: &mut dyn ServerHost, cfg: &Config, player_uuid:
     false
 }
 
-/// Gives `stack` to `player`, returning any leftover items that did not fit.
-pub fn give(host: &mut dyn ServerHost, player: u128, stack: ItemStack) -> Option<ItemStack> {
-    let Some(entity) = host.player(player).map(PlayerRef::entity) else {
-        return Some(stack);
-    };
-    let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
-        return Some(stack);
-    };
-    let resource = ItemResource::of(&stack);
-    let count = stack.count();
-    let went = host
-        .transaction(|host, tx| Ok::<u32, ()>(items.insert_any(host, tx, &resource, count)))
-        .unwrap_or(0);
-    resource.to_stack(count - went.min(count))
-}
-
 /// Sends a plain chat message to `player`.
 #[allow(dead_code)]
 pub fn tell(host: &mut dyn ServerHost, player: u128, text: impl Into<String>) {
