@@ -382,4 +382,19 @@ mod tests {
         let first = loaded.server_id();
         assert_eq!(loaded.server_id(), first);
     }
+
+    #[test]
+    fn a_large_save_is_read_in_linear_time() {
+        let mut mgr = TeamManager::new();
+        mgr.player_logged_in(1, "Alice");
+        for n in 0..1000 {
+            mgr.send_message(1, 1, &format!("{n}: {}", "a \"quoted\" ümläut \\ ".repeat(40)), 0).unwrap();
+        }
+        let json = mgr.to_json();
+        let start = std::time::Instant::now();
+        let read = TeamManager::from_json(&json).unwrap();
+        // The whole rest per character was 800 KB x 800 KB.
+        assert!(start.elapsed().as_secs() < 5, "{} bytes took {:?}", json.len(), start.elapsed());
+        assert_eq!(read.teams, mgr.teams);
+    }
 }
