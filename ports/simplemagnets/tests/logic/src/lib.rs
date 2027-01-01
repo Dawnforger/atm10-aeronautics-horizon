@@ -166,12 +166,6 @@ mod tests {
         assert!(should_pull_item(&PullQuery { thrown_by_player: true, has_pickup_delay: false, ..base.clone() }));
         // Other player's thrown item with delay IS pulled by magnet (matches upstream).
         assert!(should_pull_item(&PullQuery { thrown_by_player: false, has_pickup_delay: true, ..base }));
-
-        assert!(should_collect_xp(false, true, true, 5));
-        assert!(!should_collect_xp(true, true, true, 5));
-        assert!(!should_collect_xp(false, false, true, 5));
-        assert!(!should_collect_xp(false, true, false, 5));
-        assert!(!should_collect_xp(false, true, true, 0));
     }
 
     #[test]

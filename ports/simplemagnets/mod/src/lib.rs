@@ -178,17 +178,9 @@ impl ItemPart for MagnetPart {
                         continue;
                     }
 
-                    // Pull item into player's inventory (discard entity when fully absorbed).
+                    // Only bring it here: the game's own pickup takes it, with its delay, hooks,
+                    // sound and statistics. Giving it as well would count it twice.
                     let _ = entity.teleport_to(host, player_pos, None);
-                    match game::give_stack(host, player, item_stack.clone()) {
-                        None => {
-                            let _ = entity.discard(host);
-                        }
-                        Some(leftover) if leftover.count() < item_stack.count() => {
-                            let _ = item_ref.set_stack(host, leftover);
-                        }
-                        Some(_) => {}
-                    }
                 }
             }
         }
@@ -202,14 +194,9 @@ impl ItemPart for MagnetPart {
                     let is_orb = entity
                         .kind(&*host)
                         .is_some_and(|k| k.id(&*host) == "minecraft:experience_orb");
-                    if !is_orb {
-                        continue;
-                    }
-                    let value = game::xp_orb_value(host, entity);
-                    if rules::should_collect_xp(false, true, true, value)
-                        && player_ref.give_experience_points(host, value as u32)
-                    {
-                        let _ = entity.discard(host);
+                    if is_orb {
+                        // As with items. A merged orb holds several of its value (`Count`).
+                        let _ = entity.teleport_to(host, player_pos, None);
                     }
                 }
             }
@@ -337,7 +324,12 @@ impl BlockEntityPart for CoilBlockEntityPart {
             guard.insert(dim.clone(), pos, loaded.clone());
             loaded
         };
+        let saved = event.entity.nbt.clone();
         game::write_coil_settings(&settings, &mut event.entity.nbt);
+        if event.entity.nbt == saved {
+            // Otherwise every coil marks its chunk as changed every tick.
+            *event.reply = BlockEntityTickReply::Unchanged;
+        }
 
         let area = settings.area(pos);
         let Some(level) = host.level(raw_dim).or_else(|| host.level(&dim)) else {
@@ -807,6 +799,16 @@ impl Hooks for Simplemagnets {
                 tier: CoilTier::Advanced,
             },
         );
+    }
+
+    /// The game keeps one value of a mod for every world it opens: the coils of the world before
+    /// have no place in the next one. Its own register as their block entities load.
+    fn server_about_to_start(
+        &self,
+        _host: &mut dyn ServerHost,
+        _event: &mut ServerAboutToStartEvent,
+    ) {
+        *self.state.lock_coils() = CoilRegistry::new();
     }
 
     fn client_tick_post(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPostEvent) {
