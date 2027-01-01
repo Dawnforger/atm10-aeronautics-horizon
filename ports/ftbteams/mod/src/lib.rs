@@ -119,7 +119,7 @@ fn is_admin_source(source: &CommandSource) -> bool {
 }
 
 fn persist_if_dirty(host: &dyn ServerHost, mgr: &mut TeamManager) {
-    if mgr.dirty {
+    if mgr.dirty && !mgr.unread {
         if let Err(err) = game::save_state(host, mgr) {
             game::log_warn(host, &format!("failed to save state: {err}"));
         }
@@ -893,7 +893,7 @@ fn dispatch_command(
             let Some(team_id) = mgr.get_player_team_id(actor) else {
                 return Some(fail(host, "No team found for player."));
             };
-            match mgr.send_message(actor, team_id, &text, game::now_ms()) {
+            match mgr.send_message(actor, team_id, &text, game::now_ms(host)) {
                 Ok(_) => {
                     game::broadcast_to_team(host, &mgr, team_id, actor, &text);
                     persist_if_dirty(host, &mut mgr);
@@ -1206,17 +1206,27 @@ fn dispatch_command(
 impl Hooks for Ftbteams {
     fn register(&self, _r: &mut dyn Registrar, _ctx: &RegistrationContext) {}
 
+    /// The game keeps one value of a mod for every world it opens: forget the world before.
+    fn server_about_to_start(
+        &self,
+        _host: &mut dyn ServerHost,
+        _event: &mut ServerAboutToStartEvent,
+    ) {
+        *self.manager.lock().unwrap_or_else(|e| e.into_inner()) = TeamManager::new();
+    }
+
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
-        if let Some(loaded) = game::load_state(host) {
-            match loaded {
-                Ok(mgr) => {
-                    let count = mgr.teams.len();
-                    *self.manager.lock().unwrap_or_else(|e| e.into_inner()) = mgr;
-                    game::log_info(host, &format!("loaded {count} team(s) from world data"));
-                }
-                Err(err) => {
-                    game::log_warn(host, &format!("failed to load team state: {err}"));
-                }
+        let loaded = game::load_state(host);
+        let mut mgr = self.manager.lock().unwrap_or_else(|e| e.into_inner());
+        match loaded {
+            Ok(Some(saved)) => {
+                *mgr = saved;
+                game::log_info(host, &format!("loaded {} team(s) from world data", mgr.teams.len()));
+            }
+            Ok(None) => {}
+            Err(err) => {
+                mgr.unread = true;
+                game::log_warn(host, &format!("the team state could not be read and is left alone: {err}"));
             }
         }
     }
@@ -1292,7 +1302,7 @@ impl Hooks for Ftbteams {
             return Flow::Continue;
         };
         if mgr
-            .send_message(event.player, team_id, event.raw_text, game::now_ms())
+            .send_message(event.player, team_id, event.raw_text, game::now_ms(host))
             .is_ok()
         {
             game::broadcast_to_team(host, &mgr, team_id, event.player, event.raw_text);
@@ -1445,15 +1455,8 @@ mod tests {
     #[test]
     fn server_team_and_list_commands_and_persistence_roundtrip() {
         with_mod(|m| {
-            let tmp = std::env::temp_dir().join(format!(
-                "ftbteams_fake_world_{}",
-                std::process::id()
-            ));
-            let _ = std::fs::remove_dir_all(&tmp);
-            std::fs::create_dir_all(&tmp).unwrap();
-
+            game::test_world::open(Some(Default::default()));
             let mut host = FakeHost::new();
-            host.world_dir = Some(tmp.clone());
 
             let create = console_cmd(
                 &["ftbteams", "server", "create"],
@@ -1531,7 +1534,7 @@ mod tests {
             let srv_uuid = rules::parse_uuid(srv_uuid_str).expect("expected valid UUID");
             assert_ne!(srv_uuid, rules::UUID_NIL, "server_id must be a persistent non-nil UUID");
 
-            // Load into a brand-new instance from the saved world_dir
+            // Load into a brand-new instance from the saved world
             let m2 = Ftbteams::default();
             let mut started = ServerStartedEvent { dedicated: false };
             m2.server_started(&mut host, &mut started);
@@ -1543,8 +1546,6 @@ mod tests {
                 mgr2.list_teams(Some(TeamType::Server))[0].display_name(),
                 "ServerHub"
             );
-
-            let _ = std::fs::remove_dir_all(&tmp);
         });
     }
 
@@ -1663,7 +1664,7 @@ mod tests {
                     .last()
                     .unwrap()
                     .plain()
-                    .contains("transfer ownership")
+                    .contains("Hand over team leadership")
             );
 
             // Demote Bob -> Member
@@ -1816,6 +1817,60 @@ mod tests {
                 mgr.get_team_for_player(alice).unwrap().team_type,
                 TeamType::Party
             );
+        });
+    }
+
+    fn open_world(m: &Ftbteams, host: &mut FakeHost, files: game::test_world::Saved) -> Option<game::test_world::Saved> {
+        m.server_about_to_start(host, &mut ServerAboutToStartEvent { dedicated: false });
+        let before = game::test_world::open(Some(files));
+        m.server_started(host, &mut ServerStartedEvent { dedicated: false });
+        before
+    }
+
+    fn server_teams(m: &Ftbteams) -> Vec<String> {
+        let mgr = m.manager().lock().unwrap();
+        mgr.list_teams(Some(TeamType::Server)).iter().map(|t| t.display_name().to_owned()).collect()
+    }
+
+    fn create_server_team(m: &Ftbteams, host: &mut FakeHost, name: &str) {
+        let create = console_cmd(
+            &["ftbteams", "server", "create"],
+            vec![CommandArgument::new("name".into(), CommandArgumentValue::String(name.into()))],
+        );
+        let mut run = RunModCommandEvent {
+            source: &op_console_source(),
+            command: &create,
+            cancelled: false,
+        };
+        assert_eq!(m.run_mod_command(host, &mut run), Flow::Cancel);
+    }
+
+    #[test]
+    fn each_world_keeps_its_own_teams() {
+        with_mod(|m| {
+            let mut host = FakeHost::new();
+            open_world(&m, &mut host, Default::default());
+            create_server_team(&m, &mut host, "InA");
+
+            // The same value of the mod goes on to world B.
+            let a = open_world(&m, &mut host, Default::default()).unwrap();
+            assert!(server_teams(&m).is_empty(), "world B shows {:?}", server_teams(&m));
+            create_server_team(&m, &mut host, "InB");
+
+            open_world(&m, &mut host, a);
+            assert_eq!(server_teams(&m), ["InA"]);
+        });
+    }
+
+    #[test]
+    fn a_state_that_was_not_read_is_not_saved_over() {
+        with_mod(|m| {
+            let mut host = FakeHost::new();
+            let broken = game::test_world::Saved::from([(game::STATE_FILE.to_owned(), b"{\"teams\": [".to_vec())]);
+            open_world(&m, &mut host, broken.clone());
+            create_server_team(&m, &mut host, "New");
+            m.server_stopping(&mut host, &mut ServerStoppingEvent { dedicated: false });
+            assert_eq!(game::test_world::open(None), Some(broken));
         });
     }
 }

@@ -786,6 +786,8 @@ pub struct TeamManager {
     pub config: ServerConfig,
     pub next_seed: u64,
     pub dirty: bool,
+    /// The world's file could not be read, so it must not be written over.
+    pub unread: bool,
 }
 
 impl Default for TeamManager {
@@ -805,6 +807,7 @@ impl TeamManager {
             config: ServerConfig::default(),
             next_seed: 0x4654_4254_4541_4D53, // "FTBTEAMS"
             dirty: false,
+            unread: false,
         };
         mgr.server_id = mgr.next_uuid();
         mgr
@@ -2312,12 +2315,15 @@ impl<'a> JsonParser<'a> {
                     }
                 }
                 _ => {
-                    // Decode UTF-8 sequence starting at self.pos - 1
-                    let rest = std::str::from_utf8(&self.bytes[self.pos - 1..])
-                        .map_err(|e| e.to_string())?;
-                    let ch = rest.chars().next().ok_or("bad utf8")?;
-                    out.push(ch);
-                    self.pos += ch.len_utf8() - 1;
+                    // The run up to the next quote or escape, both ASCII, at once: checking the
+                    // whole rest for each character makes a large save quadratic.
+                    let rest = &self.bytes[self.pos - 1..];
+                    let len = rest
+                        .iter()
+                        .position(|b| matches!(b, b'"' | b'\\'))
+                        .unwrap_or(rest.len());
+                    out.push_str(std::str::from_utf8(&rest[..len]).map_err(|e| e.to_string())?);
+                    self.pos += len - 1;
                 }
             }
         }

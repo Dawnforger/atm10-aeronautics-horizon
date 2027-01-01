@@ -2,20 +2,24 @@
 
 use crate::rules::{self, TeamManager};
 use mod_api::*;
-use std::fs;
-use std::path::PathBuf;
-use std::time::{SystemTime, UNIX_EPOCH};
 
-/// Relative file path inside `<world_dir>/` for FTB Teams persistence.
-pub const STATE_SUBDIR: &str = "ftbteams";
+/// The teams' file in the world's `horizon-mod-data/ftbteams/`, the same on native and wasm builds.
 pub const STATE_FILE: &str = "state.json";
 
-/// Current wall-clock time in milliseconds since UNIX epoch (for message timestamps).
-pub fn now_ms() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis() as u64)
+/// The world's age in milliseconds (for message timestamps): a wasm mod has no system clock.
+#[cfg(not(test))]
+pub fn now_ms(host: &dyn ServerHost) -> u64 {
+    host.level("minecraft:overworld")
+        .and_then(|level| level.game_time(host))
+        .and_then(|ticks| u64::try_from(ticks).ok())
         .unwrap_or(0)
+        * 50
+}
+
+/// `FakeHost` has no game time.
+#[cfg(test)]
+pub fn now_ms(_: &dyn ServerHost) -> u64 {
+    0
 }
 
 /// Build a colored literal `Text` component using a named Minecraft color or `#RRGGBB`.
@@ -107,38 +111,52 @@ pub fn resolve_online_name(host: &dyn ServerHost, uuid: u128) -> String {
     rules::format_uuid(uuid)
 }
 
-/// Path to `<world_dir>/ftbteams/state.json`, if a world is open.
-pub fn state_path(host: &dyn ServerHost) -> Option<PathBuf> {
-    host.world_dir().map(|dir| dir.join(STATE_SUBDIR).join(STATE_FILE))
+/// This mod's files in the open world.
+#[cfg(not(test))]
+fn world_files(host: &dyn ServerHost) -> &dyn ConfigFiles {
+    host.world_data_files()
 }
 
-/// Load `TeamManager` from `<world_dir>/ftbteams/state.json` if it exists.
-pub fn load_state(host: &dyn ServerHost) -> Option<Result<TeamManager, String>> {
-    let path = state_path(host)?;
-    if !path.exists() {
-        return None;
-    }
-    let data = match fs::read_to_string(&path) {
-        Ok(d) => d,
-        Err(e) => return Some(Err(format!("read {}: {e}", path.display()))),
-    };
-    Some(TeamManager::from_json(&data))
+/// `FakeHost` has no files, so the tests' world is in memory.
+#[cfg(test)]
+fn world_files(_: &dyn ServerHost) -> &dyn ConfigFiles {
+    &test_world::Files
 }
 
-/// Persist `TeamManager` atomically (write `.tmp`, then rename) into `<world_dir>/ftbteams/state.json`.
-pub fn save_state(host: &dyn ServerHost, mgr: &mut TeamManager) -> Result<bool, String> {
-    let Some(path) = state_path(host) else {
-        return Ok(false);
+/// The open world's teams, none when it has no file yet.
+pub fn load_state(host: &dyn ServerHost) -> Result<Option<TeamManager>, String> {
+    let path = ConfigPath::new(STATE_FILE).map_err(|e| format!("{e:?}"))?;
+    let bytes = match world_files(host).read(&path) {
+        Ok(bytes) => bytes,
+        Err(ConfigFileError::NotFound) => match earlier_state(host) {
+            Some(bytes) => bytes,
+            None => return Ok(None),
+        },
+        Err(e) => return Err(format!("{e:?}")),
     };
-    if let Some(parent) = path.parent() {
-        fs::create_dir_all(parent).map_err(|e| format!("mkdir {}: {e}", parent.display()))?;
-    }
-    let tmp = path.with_extension("json.tmp");
-    let json = mgr.to_json();
-    fs::write(&tmp, json.as_bytes()).map_err(|e| format!("write {}: {e}", tmp.display()))?;
-    fs::rename(&tmp, &path).map_err(|e| format!("rename {}: {e}", path.display()))?;
+    TeamManager::from_json(&String::from_utf8_lossy(&bytes)).map(Some)
+}
+
+/// What 0.1.0-alpha.1 saved in `<world>/ftbteams/`; the next save writes it to the new place.
+#[cfg(not(target_arch = "wasm32"))]
+fn earlier_state(host: &dyn ServerHost) -> Option<Vec<u8>> {
+    std::fs::read(host.world_dir()?.join("ftbteams").join(STATE_FILE)).ok()
+}
+
+/// A wasm mod has no path in the game's file system, and no wasm build saved there.
+#[cfg(target_arch = "wasm32")]
+fn earlier_state(_: &dyn ServerHost) -> Option<Vec<u8>> {
+    None
+}
+
+/// Persist the teams with the world; the host replaces the file at once.
+pub fn save_state(host: &dyn ServerHost, mgr: &mut TeamManager) -> Result<(), String> {
+    let path = ConfigPath::new(STATE_FILE).map_err(|e| format!("{e:?}"))?;
+    world_files(host)
+        .write(&path, mgr.to_json().as_bytes())
+        .map_err(|e| format!("{e:?}"))?;
     mgr.dirty = false;
-    Ok(true)
+    Ok(())
 }
 
 /// Emit a warning log line via Horizon's messages service.
@@ -159,4 +177,54 @@ pub fn log_info(host: &dyn ServerHost, msg: &str) {
         .console_log(rules::MOD_ID, ConsoleLevel::Info, msg);
     #[cfg(test)]
     let _ = (host, msg);
+}
+
+/// The open world of a test: its files by path, nothing while no world is open.
+#[cfg(test)]
+pub mod test_world {
+    use super::*;
+    use std::cell::RefCell;
+    use std::collections::BTreeMap;
+
+    pub type Saved = BTreeMap<String, Vec<u8>>;
+
+    thread_local! {
+        static OPEN: RefCell<Option<Saved>> = const { RefCell::new(None) };
+    }
+
+    /// Opens `next` (none: no world) and hands back the files of the world before.
+    pub fn open(next: Option<Saved>) -> Option<Saved> {
+        OPEN.with(|world| world.replace(next))
+    }
+
+    pub struct Files;
+
+    impl ConfigFiles for Files {
+        fn read(&self, file: &ConfigPath) -> Result<Vec<u8>, ConfigFileError> {
+            OPEN.with_borrow(|world| {
+                let files = world.as_ref().ok_or(ConfigFileError::NoWorld)?;
+                files.get(file.as_str()).cloned().ok_or(ConfigFileError::NotFound)
+            })
+        }
+
+        fn write(&self, file: &ConfigPath, bytes: &[u8]) -> Result<(), ConfigFileError> {
+            OPEN.with_borrow_mut(|world| {
+                let files = world.as_mut().ok_or(ConfigFileError::NoWorld)?;
+                files.insert(file.as_str().to_string(), bytes.to_vec());
+                Ok(())
+            })
+        }
+
+        fn list(&self, _: &ConfigPath, _: Option<&str>, _: u32) -> Result<Vec<ConfigEntry>, ConfigFileError> {
+            unimplemented!("the mod lists no folder")
+        }
+
+        fn stat(&self, _: &ConfigPath) -> Result<Option<ConfigStat>, ConfigFileError> {
+            unimplemented!("the mod asks for no file's state")
+        }
+
+        fn delete(&self, _: &ConfigPath) -> Result<(), ConfigFileError> {
+            unimplemented!("the mod deletes no file")
+        }
+    }
 }
