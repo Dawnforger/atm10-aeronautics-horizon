@@ -278,28 +278,18 @@ pub fn has_prevent_remote_movement(host: &mut dyn ServerHost, entity: EntityRef)
 
 /// Mark an item entity as demagnetized so magnets skip pulling it.
 pub fn mark_demagnetized(host: &mut dyn ServerHost, entity: EntityRef) {
+    if entity
+        .tags(&*host)
+        .is_some_and(|tags| tags.iter().any(|tag| tag == PREVENT_REMOTE_MOVEMENT))
+    {
+        return;
+    }
     let _ = entity.add_tag(host, PREVENT_REMOTE_MOVEMENT);
     let _ = entity.add_tag(host, ALLOW_MACHINE_REMOTE_MOVEMENT);
     let mut patch = Compound::new();
     patch.insert(PREVENT_REMOTE_MOVEMENT.into(), Tag::Byte(1));
     patch.insert(ALLOW_MACHINE_REMOTE_MOVEMENT.into(), Tag::Byte(1));
     let _ = entity.merge_nbt(host, patch);
-}
-
-/// Insert `stack` into `player`'s inventory via `ENTITY_ITEMS` capability. Returns leftover.
-pub fn give_stack(host: &mut dyn ServerHost, player: u128, stack: ItemStack) -> Option<ItemStack> {
-    let Some(entity) = host.player(player).map(PlayerRef::entity) else {
-        return Some(stack);
-    };
-    let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
-        return Some(stack);
-    };
-    let resource = ItemResource::of(&stack);
-    let count = stack.count();
-    let went = host
-        .transaction(|host, tx| Ok::<u32, ()>(items.insert_any(host, tx, &resource, count)))
-        .unwrap_or(0);
-    resource.to_stack(count - went.min(count))
 }
 
 /// Find a magnet in `player`'s inventory: main hand -> offhand -> hotbar/inventory.
@@ -373,12 +363,4 @@ pub fn toggle_magnet(
     }
     play_toggle_sound(host, player, now_active, cfg);
     now_active
-}
-
-/// Extract an XP orb's point value from its entity NBT (`Value` short/int tag).
-pub fn xp_orb_value(host: &mut dyn ServerHost, entity: EntityRef) -> i32 {
-    let Some(nbt) = entity.nbt(host) else {
-        return 0;
-    };
-    nbt_int(&nbt, "Value").unwrap_or(0)
 }

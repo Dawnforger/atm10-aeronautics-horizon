@@ -568,11 +568,6 @@ pub fn should_pull_item(q: &PullQuery<'_>) -> bool {
     }
 }
 
-/// Returns `true` if a magnet should pull/collect an XP orb for a player.
-pub fn should_collect_xp(is_spectator: bool, magnet_active: bool, collect_xp: bool, orb_value: i32) -> bool {
-    !is_spectator && magnet_active && collect_xp && orb_value > 0
-}
-
 /// Pitch for `minecraft:block.note_block.bell` when toggling a magnet.
 pub fn toggle_pitch(now_active: bool) -> f32 {
     if now_active {
