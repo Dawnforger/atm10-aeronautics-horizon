@@ -26,15 +26,38 @@ struct State {
     stat_cache: BTreeMap<u128, BTreeMap<String, i64>>,
     tick_counter: u64,
     initialized: bool,
+    /// Why the open world's files could not be read. Until `/ftbranks reload` reads them,
+    /// nothing is saved over them.
+    unread: Option<String>,
 }
 
 impl State {
     fn ensure_initialized(&mut self, host: &dyn ServerHost) {
         if !self.initialized {
-            self.spawn_protection_radius = game::read_spawn_protection_radius(host);
-            game::load_store(host, &mut self.store);
-            self.initialized = true;
+            self.load(host);
         }
+    }
+
+    /// Loads the open world's ranks; the default ones apply while its files can't be read.
+    fn load(&mut self, host: &dyn ServerHost) {
+        self.spawn_protection_radius = game::read_spawn_protection_radius(host);
+        self.store = RankStore::default();
+        self.unread = game::reload_store(host, &mut self.store).err();
+        if let Some(error) = &self.unread {
+            eprintln!("[ftbranks] {error}; the default ranks apply and nothing is saved");
+        }
+        self.initialized = true;
+    }
+
+    /// Saves what changed, or says why it is not saved.
+    fn save(&mut self, host: &dyn ServerHost) -> Option<String> {
+        if let Some(error) = &self.unread {
+            return Some(format!("Not saved: {error}. Repair it, then run /ftbranks reload."));
+        }
+        if self.initialized {
+            game::save_store(host, &mut self.store);
+        }
+        None
     }
 
     fn update_name_cache_for(&mut self, snap: &PlayerSnapshot) {
@@ -61,7 +84,13 @@ impl State {
         self.name_cache_by_uuid.clear();
         for p in host.players().server_players() {
             let cached = self.stat_cache.get(&p.uuid());
-            let snap = game::snapshot_online_player(host, p, cached, self.spawn_protection_radius);
+            let snap = game::snapshot_online_player(
+                host,
+                p,
+                cached,
+                self.spawn_protection_radius,
+                self.store.reads_stats(),
+            );
             self.stat_cache.insert(p.uuid(), snap.stats.clone());
             self.update_name_cache_for(&snap);
         }
@@ -70,7 +99,13 @@ impl State {
     fn snapshot_uuid(&self, host: &dyn ServerHost, uuid: u128) -> PlayerSnapshot {
         if let Some(p) = host.player(uuid) {
             let cached = self.stat_cache.get(&uuid);
-            return game::snapshot_online_player(host, p, cached, self.spawn_protection_radius);
+            return game::snapshot_online_player(
+                host,
+                p,
+                cached,
+                self.spawn_protection_radius,
+                self.store.reads_stats(),
+            );
         }
         let known_name = self
             .store
@@ -148,6 +183,7 @@ impl Ftbranks {
                 ["ftbranks", "reload"] => {
                     match game::reload_store(host, &mut st.store) {
                         Ok((_ranks, _players)) => {
+                            st.unread = None;
                             st.spawn_protection_radius = game::read_spawn_protection_radius(host);
                             feedback_lines.push("Rank definitions refreshed from storage.".to_owned());
                             needs_refresh = true;
@@ -216,7 +252,7 @@ impl Ftbranks {
                         return;
                     };
                     let norm_id = rules::normalize_rank_name(&rank_id);
-                    let ts = game::now_unix_secs();
+                    let ts = game::now_secs(host);
                     match st
                         .store
                         .add_player_to_rank(uuid, &resolved_name, &rank_id, ts)
@@ -234,7 +270,7 @@ impl Ftbranks {
                         Err(e) => error_msg = Some(e),
                     }
                     if needs_refresh {
-                        game::save_store(host, &mut st.store, false);
+                        feedback_lines.extend(st.save(host));
                         st.refresh_all_name_caches(host);
                     }
                     drop(st);
@@ -279,7 +315,7 @@ impl Ftbranks {
                         Err(e) => error_msg = Some(e),
                     }
                     if needs_refresh {
-                        game::save_store(host, &mut st.store, false);
+                        feedback_lines.extend(st.save(host));
                         st.refresh_all_name_caches(host);
                     }
                     drop(st);
@@ -469,7 +505,7 @@ impl Ftbranks {
             }
 
             if needs_refresh {
-                game::save_store(host, &mut st.store, false);
+                feedback_lines.extend(st.save(host));
                 st.refresh_all_name_caches(host);
             }
         }
@@ -532,29 +568,34 @@ impl Hooks for Ftbranks {
         Some(game::evaluate_default(event.default, snap.op_level))
     }
 
+    /// The game keeps one value of a mod for every world it opens: forget the world before.
+    fn server_about_to_start(
+        &self,
+        _host: &mut dyn ServerHost,
+        _event: &mut ServerAboutToStartEvent,
+    ) {
+        if let Ok(mut st) = self.state.lock() {
+            *st = State::default();
+        }
+    }
+
     fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
         if let Ok(mut st) = self.state.lock() {
-            st.spawn_protection_radius = game::read_spawn_protection_radius(host);
-            game::load_store(host, &mut st.store);
-            st.initialized = true;
+            st.load(host);
             st.refresh_all_name_caches(host);
         }
         let _ = game::write_readme(host);
     }
 
     fn world_saved(&self, host: &mut dyn ServerHost, _event: &mut WorldSavedEvent) {
-        if let Ok(mut st) = self.state.lock()
-            && st.initialized
-        {
-            game::save_store(host, &mut st.store, false);
+        if let Ok(mut st) = self.state.lock() {
+            st.save(host);
         }
     }
 
     fn server_stopping(&self, host: &mut dyn ServerHost, _event: &mut ServerStoppingEvent) {
-        if let Ok(mut st) = self.state.lock()
-            && st.initialized
-        {
-            game::save_store(host, &mut st.store, false);
+        if let Ok(mut st) = self.state.lock() {
+            st.save(host);
         }
     }
 
@@ -590,9 +631,7 @@ impl Hooks for Ftbranks {
         st.name_cache_by_name.remove(&event.name.to_ascii_lowercase());
         st.name_cache_by_uuid.remove(&event.player);
         st.stat_cache.remove(&event.player);
-        if st.initialized {
-            game::save_store(host, &mut st.store, false);
-        }
+        st.save(host);
     }
 
     fn player_stat_award(

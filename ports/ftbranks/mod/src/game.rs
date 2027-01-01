@@ -98,6 +98,7 @@ pub fn snapshot_online_player(
     player: PlayerRef,
     cached_stats: Option<&BTreeMap<String, i64>>,
     spawn_protection_radius: i32,
+    read_stats: bool,
 ) -> PlayerSnapshot {
     let uuid = player.uuid();
     let name = player.name(host).unwrap_or_default();
@@ -129,7 +130,7 @@ pub fn snapshot_online_player(
         .unwrap_or(0);
 
     let mut stats = cached_stats.cloned().unwrap_or_default();
-    if let Some(json_str) = player.statistics(host) {
+    if read_stats && let Some(json_str) = player.statistics(host) {
         ingest_vanilla_stats_json(&json_str, &mut stats);
     }
     stats
@@ -207,59 +208,9 @@ fn ingest_vanilla_stats_json(json_str: &str, out: &mut BTreeMap<String, i64>) {
     }
 }
 
-/// Load `ranks.json` and `players.json` from the world's `ftbranks` data directory.
-/// Creates default ranks and writes initial files when none exist yet.
-pub fn load_store(host: &dyn ServerHost, store: &mut RankStore) {
-    let files = host.world_data_files();
-
-    if let Ok(path) = ConfigPath::new(RANKS_FILE) {
-        match files.read(&path) {
-            Ok(bytes) => match std::str::from_utf8(&bytes) {
-                Ok(text) => {
-                    if let Err(err) = store.load_ranks_json(text) {
-                        eprintln!("[ftbranks] Failed to parse {RANKS_FILE}: {err}");
-                        store.create_default_ranks();
-                    }
-                }
-                Err(err) => {
-                    eprintln!("[ftbranks] Invalid UTF-8 in {RANKS_FILE}: {err}");
-                    store.create_default_ranks();
-                }
-            },
-            Err(_) => {
-                store.create_default_ranks();
-                let json = store.ranks_to_json();
-                if files.write(&path, json.as_bytes()).is_ok() {
-                    store.clear_ranks_dirty();
-                }
-            }
-        }
-    }
-
-    if let Ok(path) = ConfigPath::new(PLAYERS_FILE) {
-        match files.read(&path) {
-            Ok(bytes) => match std::str::from_utf8(&bytes) {
-                Ok(text) => {
-                    if let Err(err) = store.load_players_json(text) {
-                        eprintln!("[ftbranks] Failed to parse {PLAYERS_FILE}: {err}");
-                    }
-                }
-                Err(err) => {
-                    eprintln!("[ftbranks] Invalid UTF-8 in {PLAYERS_FILE}: {err}");
-                }
-            },
-            Err(_) => {
-                let json = store.players_to_json();
-                if files.write(&path, json.as_bytes()).is_ok() {
-                    store.clear_players_dirty();
-                }
-            }
-        }
-    }
-}
-
-/// Transactionally reload `ranks.json` and `players.json` from disk into `store`.
-/// On parse or UTF-8 failure, leaves `store` untouched and returns the error message.
+/// Transactionally load `ranks.json` and `players.json` of the open world into `store`, writing
+/// the defaults for a world that has none yet. When a file can't be read or parsed, `store` and
+/// the files stay as they are and the error message is returned.
 pub fn reload_store(host: &dyn ServerHost, store: &mut RankStore) -> Result<(usize, usize), String> {
     let files = host.world_data_files();
     let mut candidate = RankStore::new_empty();
@@ -275,11 +226,12 @@ pub fn reload_store(host: &dyn ServerHost, store: &mut RankStore) -> Result<(usi
                 .load_ranks_json(text)
                 .map_err(|e| format!("Failed to parse {RANKS_FILE}: {e}"))?
         }
-        Err(_) => {
+        Err(ConfigFileError::NotFound) => {
             candidate.create_default_ranks();
             create_ranks = true;
             candidate.rank_count()
         }
+        Err(e) => return Err(format!("Failed to read {RANKS_FILE}: {e:?}")),
     };
 
     let players_path = ConfigPath::new(PLAYERS_FILE).map_err(|e| format!("{e:?}"))?;
@@ -291,10 +243,11 @@ pub fn reload_store(host: &dyn ServerHost, store: &mut RankStore) -> Result<(usi
                 .load_players_json(text)
                 .map_err(|e| format!("Failed to parse {PLAYERS_FILE}: {e}"))?
         }
-        Err(_) => {
+        Err(ConfigFileError::NotFound) => {
             create_players = true;
             0
         }
+        Err(e) => return Err(format!("Failed to read {PLAYERS_FILE}: {e:?}")),
     };
 
     if create_ranks {
@@ -314,11 +267,11 @@ pub fn reload_store(host: &dyn ServerHost, store: &mut RankStore) -> Result<(usi
     Ok((rank_count, player_count))
 }
 
-/// Persist `ranks.json` and/or `players.json` when dirty (or always when `force` is true).
-pub fn save_store(host: &dyn ServerHost, store: &mut RankStore, force: bool) {
+/// Persist `ranks.json` and/or `players.json` when dirty.
+pub fn save_store(host: &dyn ServerHost, store: &mut RankStore) {
     let files = host.world_data_files();
 
-    if (force || store.is_ranks_dirty())
+    if store.is_ranks_dirty()
         && let Ok(path) = ConfigPath::new(RANKS_FILE)
     {
         let json = store.ranks_to_json();
@@ -327,7 +280,7 @@ pub fn save_store(host: &dyn ServerHost, store: &mut RankStore, force: bool) {
         }
     }
 
-    if (force || store.is_players_dirty())
+    if store.is_players_dirty()
         && let Ok(path) = ConfigPath::new(PLAYERS_FILE)
     {
         let json = store.players_to_json();
@@ -358,7 +311,14 @@ pub fn refresh_all_command_trees(host: &mut dyn ServerHost) {
     }
 }
 
+/// A wasm mod has no path in the game's file system: the radius is vanilla's default.
+#[cfg(target_arch = "wasm32")]
+pub fn read_spawn_protection_radius(_: &dyn ServerHost) -> i32 {
+    16
+}
+
 /// Read the server's `spawn-protection` radius from `server.properties` (defaults to 16).
+#[cfg(not(target_arch = "wasm32"))]
 pub fn read_spawn_protection_radius(host: &dyn ServerHost) -> i32 {
     let path = host.instance_dir().join("server.properties");
     let Ok(text) = std::fs::read_to_string(path) else {
@@ -375,12 +335,12 @@ pub fn read_spawn_protection_radius(host: &dyn ServerHost) -> i32 {
     16
 }
 
-/// Current unix timestamp in seconds (used for `added_ranks` timestamps).
-pub fn now_unix_secs() -> i64 {
-    std::time::SystemTime::now()
-        .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs() as i64)
+/// The world's age in seconds (used for `added_ranks` timestamps): a wasm mod has no system clock.
+pub fn now_secs(host: &dyn ServerHost) -> i64 {
+    host.level("minecraft:overworld")
+        .and_then(|level| level.game_time(host))
         .unwrap_or(0)
+        / 20
 }
 
 /// Send a plain feedback line from a command invocation.
