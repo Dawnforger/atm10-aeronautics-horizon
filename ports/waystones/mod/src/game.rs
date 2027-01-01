@@ -6,10 +6,20 @@ use mod_api::*;
 /// The world's age in seconds, which cooldowns count: a wasm mod has no system clock, and a
 /// cooldown doesn't run out while the world is closed.
 pub fn now_secs(host: &dyn ServerHost) -> i64 {
+    world_age(host) / 20
+}
+
+#[cfg(not(test))]
+fn world_age(host: &dyn ServerHost) -> i64 {
     host.level("minecraft:overworld")
         .and_then(|level| level.game_time(host))
         .unwrap_or(0)
-        / 20
+}
+
+/// `FakeHost` has no game time.
+#[cfg(test)]
+fn world_age(_: &dyn ServerHost) -> i64 {
+    0
 }
 
 /// Send a plain chat message to a player.
@@ -276,9 +286,21 @@ pub fn give_item(host: &mut dyn ServerHost, player: u128, item_id: &str, count: 
 /// The registry's file in the world's `horizon-mod-data/waystones/`, the same on native and wasm builds.
 const SAVE_FILE: &str = "registry.tsv";
 
+/// This mod's files in the open world.
+#[cfg(not(test))]
+fn world_files(host: &dyn ServerHost) -> &dyn ConfigFiles {
+    host.world_data_files()
+}
+
+/// `FakeHost` has no files, so the tests' world is in memory.
+#[cfg(test)]
+fn world_files(_: &dyn ServerHost) -> &dyn ConfigFiles {
+    &test_world::Files
+}
+
 /// Persist the registry with the world; the host replaces the file at once.
 pub fn save_registry(host: &dyn ServerHost, reg: &WaystoneRegistry) -> Result<(), ConfigFileError> {
-    host.world_data_files()
+    world_files(host)
         .write(&ConfigPath::new(SAVE_FILE)?, reg.to_save_string().as_bytes())
 }
 
@@ -287,7 +309,7 @@ pub fn save_registry(host: &dyn ServerHost, reg: &WaystoneRegistry) -> Result<()
 /// don't save over it.
 pub fn load_registry(host: &dyn ServerHost) -> Result<WaystoneRegistry, ConfigFileError> {
     let parse = |bytes: Vec<u8>| WaystoneRegistry::from_save_string(&String::from_utf8_lossy(&bytes));
-    match host.world_data_files().read(&ConfigPath::new(SAVE_FILE)?) {
+    match world_files(host).read(&ConfigPath::new(SAVE_FILE)?) {
         Err(ConfigFileError::NotFound) => {
             let mut reg = parse(legacy_save(host).unwrap_or_default());
             // Its cooldowns end at a unix time, not at an age of the world.
@@ -344,4 +366,54 @@ pub fn format_waystone_list(
         ));
     }
     lines
+}
+
+/// The open world of a test: its files by path, nothing while no world is open.
+#[cfg(test)]
+pub mod test_world {
+    use super::*;
+    use std::cell::RefCell;
+    use std::collections::BTreeMap;
+
+    pub type Saved = BTreeMap<String, Vec<u8>>;
+
+    thread_local! {
+        static OPEN: RefCell<Option<Saved>> = const { RefCell::new(None) };
+    }
+
+    /// Opens `next` (none: no world) and hands back the files of the world before.
+    pub fn open(next: Option<Saved>) -> Option<Saved> {
+        OPEN.with(|world| world.replace(next))
+    }
+
+    pub struct Files;
+
+    impl ConfigFiles for Files {
+        fn read(&self, file: &ConfigPath) -> Result<Vec<u8>, ConfigFileError> {
+            OPEN.with_borrow(|world| {
+                let files = world.as_ref().ok_or(ConfigFileError::NoWorld)?;
+                files.get(file.as_str()).cloned().ok_or(ConfigFileError::NotFound)
+            })
+        }
+
+        fn write(&self, file: &ConfigPath, bytes: &[u8]) -> Result<(), ConfigFileError> {
+            OPEN.with_borrow_mut(|world| {
+                let files = world.as_mut().ok_or(ConfigFileError::NoWorld)?;
+                files.insert(file.as_str().to_string(), bytes.to_vec());
+                Ok(())
+            })
+        }
+
+        fn list(&self, _: &ConfigPath, _: Option<&str>, _: u32) -> Result<Vec<ConfigEntry>, ConfigFileError> {
+            unimplemented!("the registry lists no folder")
+        }
+
+        fn stat(&self, _: &ConfigPath) -> Result<Option<ConfigStat>, ConfigFileError> {
+            unimplemented!("the registry asks for no file's state")
+        }
+
+        fn delete(&self, _: &ConfigPath) -> Result<(), ConfigFileError> {
+            unimplemented!("the registry deletes no file")
+        }
+    }
 }

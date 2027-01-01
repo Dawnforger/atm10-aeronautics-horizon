@@ -1258,6 +1258,7 @@ mod tests {
         let mod_inst = Waystones::default();
         let s = mod_inst.s.clone();
         let entries = vec![ModEntry::new("waystones", Box::new(mod_inst))];
+        game::test_world::open(Some(Default::default()));
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
             let mut cmds = Vec::new();
@@ -1282,6 +1283,7 @@ mod tests {
                 );
             }
 
+            s.ensure_loaded(&host);
             // Seed a waystone and verify console `count` / `list all` / `status`
             s.registry.lock().unwrap().register_waystone(
                 "waystones:waystone",
@@ -1411,5 +1413,55 @@ mod tests {
             );
             assert!(run_command(&s, &mut host, &console, &other).is_none());
         });
+    }
+
+    fn place(s: &State, name: &str) {
+        s.registry.lock().unwrap().register_waystone(
+            "waystones:waystone",
+            GlobalPos::new("minecraft:overworld", [10, 64, 20]),
+            Some(name.into()),
+            None,
+            WaystoneOrigin::Player,
+            WaystoneVisibility::Global,
+        );
+    }
+
+    fn names(s: &State) -> Vec<String> {
+        s.registry.lock().unwrap().waystones.values().map(|w| w.name.clone()).collect()
+    }
+
+    #[test]
+    fn each_world_keeps_its_own_waystones() {
+        let host = FakeHost::new();
+        let s = State::default();
+        game::test_world::open(Some(Default::default()));
+        s.ensure_loaded(&host);
+        place(&s, "InA");
+        s.save(&host);
+
+        // The same value of the mod goes on to world B.
+        s.leave_world();
+        let a = game::test_world::open(Some(Default::default()));
+        s.ensure_loaded(&host);
+        assert!(names(&s).is_empty(), "world B shows {:?}", names(&s));
+        place(&s, "InB");
+        s.save(&host);
+
+        s.leave_world();
+        game::test_world::open(a);
+        s.ensure_loaded(&host);
+        assert_eq!(names(&s), ["InA"]);
+    }
+
+    #[test]
+    fn a_registry_that_was_not_read_is_not_saved() {
+        let host = FakeHost::new();
+        let s = State::default();
+        game::test_world::open(None);
+        s.ensure_loaded(&host);
+        // The world opens after that first try.
+        game::test_world::open(Some(Default::default()));
+        s.save(&host);
+        assert!(game::test_world::open(None).unwrap().is_empty(), "saved an unread registry");
     }
 }
