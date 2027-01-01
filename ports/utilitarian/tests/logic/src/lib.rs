@@ -169,11 +169,10 @@ mod tests {
         assert_eq!(meter.tick(10.0), Some(7));
         assert_eq!(meter.power, 7);
 
-        let mut tracker = TpsTracker::default();
-        assert!((tracker.tps() - 20.0).abs() < 1e-6);
-        tracker.record_tick(0.0);
-        tracker.record_tick(100.0); // 100ms per tick = 10 TPS
-        assert!((tracker.tps() - 10.0).abs() < 0.01);
+        assert_eq!(tps(20.0, 0.0), 20.0);
+        assert_eq!(tps(20.0, 12.5), 20.0);
+        assert_eq!(tps(20.0, 100.0), 10.0);
+        assert_eq!(tps(5.0, 100.0), 5.0);
     }
 
     #[test]
@@ -378,5 +377,37 @@ mod tests {
             idx.nearest_soliciting_carpet("minecraft:overworld", [13, 100, 0], 6),
             Some(([12, 100, 0], true))
         );
+    }
+
+    #[test]
+    fn the_index_is_saved_and_read_back() {
+        let mut idx = WorldIndex::default();
+        for (n, id) in [
+            "sound_muffler",
+            "no_soliciting_wall_banner",
+            "red_soliciting_carpet",
+            "blue_trapped_soliciting_carpet",
+            "no_raider_block",
+            "redstone_clock",
+            "tps_meter",
+        ]
+        .into_iter()
+        .enumerate()
+        {
+            let kind = tracked_kind(&format!("utilitarian:{id}")).expect(id);
+            idx.insert("minecraft:overworld", [n as i32, -5, 7], kind);
+        }
+        assert_eq!(tracked_kind("utilitarian:snad"), None);
+        assert_eq!(tracked_kind("minecraft:stone"), None);
+        for _ in 0..7 {
+            idx.redstone_clocks.values_mut().next().unwrap().cycle_rate(false, 5);
+        }
+
+        let saved = idx.to_tsv();
+        let back = WorldIndex::from_tsv(&format!("{saved}\nnonsense\nclock\tminecraft:the_end\t1\n"));
+        assert_eq!(back.to_tsv(), saved);
+        assert_eq!(back.muffler_count(), 1);
+        assert_eq!(back.soliciting_carpets.values().copied().collect::<Vec<_>>(), [false, true]);
+        assert_eq!(back.redstone_clocks.values().next().unwrap().rate, 17);
     }
 }

@@ -407,6 +407,10 @@ def build_tags() -> None:
 
     # Vanilla tags (NOTE: foreign compat namespaces like actuallyadditions/curios intentionally omitted)
     cc.write_json(
+        DATA_MC / "tags" / "block" / "supports_nether_wart.json",
+        {"replace": False, "values": ["utilitarian:soul_snad"]},
+    )
+    cc.write_json(
         DATA_MC / "tags" / "block" / "sand.json",
         {"replace": False, "values": ["utilitarian:snad", "utilitarian:red_snad"]},
     )

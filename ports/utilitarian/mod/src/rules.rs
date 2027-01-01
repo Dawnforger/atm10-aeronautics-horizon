@@ -508,49 +508,10 @@ impl TpsMeterState {
     }
 }
 
-/// Rolling TPS estimator driven by server tick timestamps (milliseconds).
-#[derive(Debug, Clone)]
-pub struct TpsTracker {
-    samples_ms: [f64; 20],
-    idx: usize,
-    count: usize,
-    last_ms: Option<f64>,
-}
-
-impl Default for TpsTracker {
-    fn default() -> Self {
-        Self {
-            samples_ms: [50.0; 20],
-            idx: 0,
-            count: 0,
-            last_ms: None,
-        }
-    }
-}
-
-impl TpsTracker {
-    /// Record a tick occurring at monotonic timestamp `now_ms`.
-    pub fn record_tick(&mut self, now_ms: f64) {
-        if let Some(prev) = self.last_ms {
-            let dt = (now_ms - prev).clamp(1.0, 10_000.0);
-            self.samples_ms[self.idx] = dt;
-            self.idx = (self.idx + 1) % self.samples_ms.len();
-            if self.count < self.samples_ms.len() {
-                self.count += 1;
-            }
-        }
-        self.last_ms = Some(now_ms);
-    }
-
-    /// Estimate current TPS, clamped to `[0.0, 20.0]`.
-    pub fn tps(&self) -> f64 {
-        if self.count == 0 {
-            return 20.0;
-        }
-        let sum: f64 = self.samples_ms[..self.count].iter().sum();
-        let avg_ms = sum / (self.count as f64);
-        (1000.0 / avg_ms).clamp(0.0, 20.0)
-    }
+/// The ticks a second a server with this tick rate keeps up when a tick takes `tick_ms`.
+pub fn tps(rate: f32, tick_ms: f64) -> f64 {
+    let rate = f64::from(rate);
+    if tick_ms > 0.0 { rate.min(1000.0 / tick_ms) } else { rate }
 }
 
 /// Well Behaved Dropper state machine matching `WellBehavedDropperBlockEntity.java`.
@@ -736,6 +697,32 @@ pub fn dist_center_sq(block: [i32; 3], pos: [f64; 3]) -> f64 {
     dx * dx + dy * dy + dz * dz
 }
 
+/// What [`WorldIndex`] keeps the place of.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Tracked {
+    Muffler,
+    Banner,
+    Carpet { trapped: bool },
+    NoRaider,
+    Clock,
+    TpsMeter,
+}
+
+/// Whether, and as what, the index keeps a block.
+pub fn tracked_kind(block_id: &str) -> Option<Tracked> {
+    Some(match block_id.strip_prefix("utilitarian:")? {
+        "sound_muffler" => Tracked::Muffler,
+        "no_soliciting_banner" | "no_soliciting_wall_banner" => Tracked::Banner,
+        "no_raider_block" => Tracked::NoRaider,
+        "redstone_clock" => Tracked::Clock,
+        "tps_meter" => Tracked::TpsMeter,
+        _ if is_soliciting_carpet(block_id) => Tracked::Carpet {
+            trapped: is_trapped_soliciting_carpet(block_id),
+        },
+        _ => return None,
+    })
+}
+
 /// Pure spatial index for placed Sound Mufflers, No Soliciting banners/carpets, and No Raider blocks.
 #[derive(Debug, Default, Clone)]
 pub struct WorldIndex {
@@ -751,6 +738,83 @@ pub struct WorldIndex {
 }
 
 impl WorldIndex {
+    /// Keep the place of a block that was set at `(dim, pos)`.
+    pub fn insert(&mut self, dim: &str, pos: [i32; 3], kind: Tracked) {
+        let key = (dim.to_owned(), pos);
+        match kind {
+            Tracked::Muffler => {
+                self.mufflers.insert(key);
+            }
+            Tracked::Banner => {
+                self.no_soliciting_banners.insert(key);
+            }
+            Tracked::Carpet { trapped } => {
+                self.soliciting_carpets.insert(key, trapped);
+            }
+            Tracked::NoRaider => {
+                self.no_raider_blocks.insert(key);
+            }
+            Tracked::Clock => {
+                self.redstone_clocks.entry(key).or_default();
+            }
+            Tracked::TpsMeter => {
+                self.tps_meters.entry(key).or_default();
+            }
+        }
+    }
+
+    /// One line per block: what it is, its dimension and position, and a clock's rate.
+    pub fn to_tsv(&self) -> String {
+        let mut lines = vec!["UTILITARIAN\t1".to_owned()];
+        let mut line = |kind: &str, (dim, [x, y, z]): &(String, [i32; 3]), more: &str| {
+            lines.push(format!("{kind}\t{dim}\t{x}\t{y}\t{z}{more}"));
+        };
+        self.mufflers.iter().for_each(|at| line("muffler", at, ""));
+        self.no_soliciting_banners.iter().for_each(|at| line("banner", at, ""));
+        for (at, trapped) in &self.soliciting_carpets {
+            line(if *trapped { "trapped_carpet" } else { "carpet" }, at, "");
+        }
+        self.no_raider_blocks.iter().for_each(|at| line("no_raider", at, ""));
+        for (at, clock) in &self.redstone_clocks {
+            line("clock", at, &format!("\t{}", clock.rate));
+        }
+        self.tps_meters.keys().for_each(|at| line("tps_meter", at, ""));
+        lines.join("\n")
+    }
+
+    /// Reads [`Self::to_tsv`] back; a line that makes no sense is left out.
+    pub fn from_tsv(text: &str) -> Self {
+        let mut index = Self::default();
+        for line in text.lines() {
+            let mut cells = line.split('\t');
+            let (Some(kind), Some(dim)) = (cells.next(), cells.next()) else {
+                continue;
+            };
+            let mut numbers = cells.map_while(|cell| cell.parse::<i32>().ok());
+            let (Some(x), Some(y), Some(z)) = (numbers.next(), numbers.next(), numbers.next()) else {
+                continue;
+            };
+            let kind = match kind {
+                "muffler" => Tracked::Muffler,
+                "banner" => Tracked::Banner,
+                "carpet" => Tracked::Carpet { trapped: false },
+                "trapped_carpet" => Tracked::Carpet { trapped: true },
+                "no_raider" => Tracked::NoRaider,
+                "clock" => Tracked::Clock,
+                "tps_meter" => Tracked::TpsMeter,
+                _ => continue,
+            };
+            index.insert(dim, [x, y, z], kind);
+            if kind == Tracked::Clock
+                && let Some(rate) = numbers.next()
+                && let Some(clock) = index.redstone_clocks.get_mut(&(dim.to_owned(), [x, y, z]))
+            {
+                clock.rate = rate.clamp(1, REDSTONE_CLOCK_MAX_RATE as i32) as u32;
+            }
+        }
+        index
+    }
+
     /// Remove all tracked state at `(dim, pos)` when a block is broken or replaced.
     pub fn remove_at(&mut self, dim: &str, pos: [i32; 3]) {
         let key = (dim.to_owned(), pos);

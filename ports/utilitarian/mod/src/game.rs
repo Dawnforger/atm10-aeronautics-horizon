@@ -1,5 +1,6 @@
 //! Thin helpers bridging pure Utilitarian rules and Horizon host traits.
 
+use crate::rules::WorldIndex;
 use mod_api::*;
 use std::sync::{Mutex, MutexGuard};
 
@@ -64,36 +65,30 @@ pub fn item_key(host: &dyn Host, id: &str) -> Option<ItemKey> {
     host.item_key(&ident)
 }
 
-/// Give `count` of `item_id_str` to `player` via `ENTITY_ITEMS` transaction.
-pub fn give_item(host: &mut dyn ServerHost, player: u128, item_id_str: &str, count: u32) -> bool {
-    let Some(key) = item_key(host, item_id_str) else {
-        return false;
-    };
-    let Some(stack) = ItemStack::new(key, count) else {
-        return false;
-    };
-    let Some(entity) = host.player(player).map(PlayerRef::entity) else {
-        return false;
-    };
-    let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
-        return false;
-    };
-    let resource = ItemResource::of(&stack);
-    let went = host
-        .transaction(|host, tx| {
-            let slots = items.size(host);
-            let mut left = count;
-            for slot in 0..slots {
-                if left == 0 {
-                    break;
-                }
-                let took = items.insert(host, tx, slot, &resource, left);
-                left = left.saturating_sub(took);
-            }
-            Ok::<u32, ()>(count - left)
-        })
-        .unwrap_or(0);
-    went > 0
+/// Give one `item_id_str` to `player`; what doesn't fit drops in front of them.
+pub fn give_item(host: &mut dyn ServerHost, player: PlayerRef, item_id_str: &str) -> bool {
+    item_key(host, item_id_str)
+        .and_then(|key| ItemStack::new(key, 1))
+        .is_some_and(|stack| player.give_stack(host, stack).is_ok())
+}
+
+/// This mod's file in the open world, which says where its blocks stand.
+const INDEX_FILE: &str = "blocks.tsv";
+
+/// The open world's blocks, none for a world that has no file yet. An error means it is not
+/// known what the file holds: it must not be written over.
+pub fn load_index(host: &dyn ServerHost) -> Result<WorldIndex, ConfigFileError> {
+    match host.world_data_files().read(&ConfigPath::new(INDEX_FILE)?) {
+        Ok(bytes) => Ok(WorldIndex::from_tsv(&String::from_utf8_lossy(&bytes))),
+        Err(ConfigFileError::NotFound) => Ok(WorldIndex::default()),
+        Err(error) => Err(error),
+    }
+}
+
+/// Save where the open world's blocks stand.
+pub fn save_index(host: &dyn ServerHost, index: &WorldIndex) -> Result<(), ConfigFileError> {
+    host.world_data_files()
+        .write(&ConfigPath::new(INDEX_FILE)?, index.to_tsv().as_bytes())
 }
 
 /// Read a boolean custom component from an `ItemStack`.
@@ -165,24 +160,23 @@ pub fn drop_item_at(
 }
 
 /// Return true if `player` is currently sneaking (shift key held).
-pub fn is_sneaking(host: &dyn ServerHost, player: u128) -> bool {
-    host.player(player)
-        .map(PlayerRef::entity)
-        .is_some_and(|e| e.is_shift_key_down(host).unwrap_or(false))
+pub fn is_sneaking(host: &dyn Host, player: PlayerRef) -> bool {
+    player.entity().is_shift_key_down(host).unwrap_or(false)
 }
 
-/// Shrink the item in `player`'s `hand` by 1 (clears hand when count reaches 0).
-pub fn shrink_hand_item(host: &mut dyn ServerHost, player: u128, hand: Hand, stack: &ItemStack) {
-    let Some(living) = host.player(player).and_then(|p| host.living(p.entity())) else {
+/// Whether the player pays with items at all.
+fn is_creative(host: &dyn ServerHost, player: PlayerRef) -> bool {
+    player.game_mode(host) == Some(GameMode::Creative)
+}
+
+/// Take one item out of `player`'s `hand`, which a creative player keeps.
+pub fn shrink_hand_item(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand, stack: &ItemStack) {
+    if is_creative(host, player) {
         return;
-    };
-    let left = stack.count().saturating_sub(1);
-    let next = if left == 0 {
-        None
-    } else {
-        ItemStack::new(stack.item(), left)
-    };
-    let _ = living.set_hand_item(host, hand, next);
+    }
+    if let Some(living) = host.living(player.entity()) {
+        let _ = living.set_hand_item(host, hand, stack.clone().shrink(1));
+    }
 }
 
 /// Read an integer tag from an entity's NBT compound.
@@ -201,11 +195,13 @@ pub fn entity_nbt_int(host: &mut dyn ServerHost, entity: EntityRef, key: &str) -
     }
 }
 
-/// Consume 1 item from `slot` in `player`'s `ENTITY_ITEMS` capability inside a transaction.
-pub fn consume_one_from_slot(host: &mut dyn ServerHost, player: u128, slot: usize) -> bool {
-    let Some(entity) = host.player(player).map(PlayerRef::entity) else {
-        return false;
-    };
+/// Consume 1 item from `slot` in `player`'s `ENTITY_ITEMS` capability inside a transaction;
+/// a creative player keeps it.
+pub fn consume_one_from_slot(host: &mut dyn ServerHost, player: PlayerRef, slot: usize) -> bool {
+    if is_creative(host, player) {
+        return true;
+    }
+    let entity = player.entity();
     let Some(items) = entity.capability(host, &ENTITY_ITEMS, ()) else {
         return false;
     };

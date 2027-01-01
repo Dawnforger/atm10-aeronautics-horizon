@@ -9,11 +9,9 @@ mod game;
 use game::lock;
 use mod_api::*;
 use rules::{
-    COMPONENT_ACTIVE, COMPONENT_EXTENDED, COMPONENT_SLIMED, DYE_COLORS, UtilitarianConfig,
-    WorldIndex,
+    COMPONENT_ACTIVE, COMPONENT_EXTENDED, COMPONENT_SLIMED, UtilitarianConfig, WorldIndex,
 };
 use std::sync::{Arc, Mutex};
-use std::time::Instant;
 
 /// Commands registered on the server command tree.
 const COMMANDS: [&str; 8] = [
@@ -31,10 +29,58 @@ const COMMANDS: [&str; 8] = [
 pub struct State {
     pub config: Mutex<UtilitarianConfig>,
     pub index: Mutex<WorldIndex>,
-    pub tps: Mutex<rules::TpsTracker>,
-    pub start: Instant,
+    pub tps: Mutex<f64>,
     pub tick_count: Mutex<u64>,
     pub world_seed: Mutex<i64>,
+    /// Whether the open world's file was read, so that it may be written.
+    pub loaded: Mutex<bool>,
+    /// Whether the index changed since it was saved.
+    pub dirty: Mutex<bool>,
+    /// What trowels are to place at the end of this tick.
+    trowel: Mutex<Vec<TrowelUse>>,
+}
+
+/// One click with a trowel. The game lets no other item be used while the player's own turn
+/// runs, so it waits for the end of the level's tick.
+struct TrowelUse {
+    player: PlayerRef,
+    level: LevelRef,
+    pos: [i32; 3],
+    hit: BlockHit,
+    slot: usize,
+    item: ItemKey,
+}
+
+/// Who holds the picked item for that one use.
+const TROWEL_ACTOR: u128 = 0x7574_696c_6974_6172_6961_6e54_726f_7765;
+
+impl TrowelUse {
+    /// Uses the item where the player stands and looks: a door gets both halves, a box its
+    /// contents, stairs their facing, and what can't stand there isn't set. The item is taken
+    /// when it was placed.
+    fn run(&self, host: &mut dyn ServerHost) -> Option<()> {
+        let entity = self.player.entity();
+        let items = entity.capability(host, &ENTITY_ITEMS, ())?;
+        let one = items
+            .resource(host, self.slot)
+            .filter(|resource| resource.item() == self.item)?
+            .to_stack(1)?;
+        let eye = entity.eye_position(host)?;
+        let [yaw, pitch] = entity.rotation(host)?;
+        let actor = host.fake_player(self.level, TROWEL_ACTOR, "[Trowel]")?;
+        let action = PlayerAction::UseOn {
+            hand: Hand::Main,
+            pos: self.pos,
+            hit: self.hit,
+        };
+        let setup = PlayerActionSetup::new(Some(one), eye, yaw, pitch, false);
+        let used = actor.perform_action_scoped(host, action, setup).ok()?;
+        // Nothing left in the hand: it went into the world.
+        if used.outcome == ActionOutcome::Consumed && used.held.is_none() {
+            game::consume_one_from_slot(host, self.player, self.slot);
+        }
+        Some(())
+    }
 }
 
 impl Default for State {
@@ -42,10 +88,25 @@ impl Default for State {
         Self {
             config: Mutex::new(UtilitarianConfig::default()),
             index: Mutex::new(WorldIndex::default()),
-            tps: Mutex::new(rules::TpsTracker::default()),
-            start: Instant::now(),
+            tps: Mutex::new(20.0),
             tick_count: Mutex::new(0),
             world_seed: Mutex::new(0),
+            loaded: Mutex::new(false),
+            dirty: Mutex::new(false),
+            trowel: Mutex::new(Vec::new()),
+        }
+    }
+}
+
+impl State {
+    /// Save the index when it changed; a failed write is tried again with the next save.
+    fn save(&self, host: &dyn ServerHost) {
+        if !*lock(&self.loaded) || !*lock(&self.dirty) {
+            return;
+        }
+        match game::save_index(host, &lock(&self.index)) {
+            Ok(()) => *lock(&self.dirty) = false,
+            Err(e) => eprintln!("[utilitarian] the world's blocks could not be saved: {e:?}"),
         }
     }
 }
@@ -63,12 +124,6 @@ struct RedstoneClockPart(Arc<State>);
 
 #[mod_api::horizon_part]
 impl BlockPart for RedstoneClockPart {
-    fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>) {
-        let dim = host.dimension().to_owned();
-        let mut idx = lock(&self.0.index);
-        idx.redstone_clocks.entry((dim, event.pos)).or_default();
-    }
-
     fn is_signal_source(&self, _level: &dyn LevelHost, event: &mut IsSignalSourceEvent) {
         event.source = true;
     }
@@ -106,6 +161,7 @@ impl BlockPart for RedstoneClockPart {
             let clock = idx.redstone_clocks.entry((dim, pos)).or_default();
             clock.cycle_rate(sneaking, min_freq)
         };
+        *lock(&self.0.dirty) = true;
         game::tell(host, event.click.player, format!("Clock frequency: {rate}"));
         Some(InteractionResult::Success)
     }
@@ -115,12 +171,6 @@ struct TpsMeterPart(Arc<State>);
 
 #[mod_api::horizon_part]
 impl BlockPart for TpsMeterPart {
-    fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>) {
-        let dim = host.dimension().to_owned();
-        let mut idx = lock(&self.0.index);
-        idx.tps_meters.entry((dim, event.pos)).or_default();
-    }
-
     fn is_signal_source(&self, _level: &dyn LevelHost, event: &mut IsSignalSourceEvent) {
         event.source = true;
     }
@@ -132,7 +182,7 @@ impl BlockPart for TpsMeterPart {
         if let Some(meter) = idx.tps_meters.get(&(dim, pos)) {
             event.signal = meter.power;
         } else {
-            let tps = lock(&self.0.tps).tps();
+            let tps = *lock(&self.0.tps);
             event.signal = rules::tps_to_signal(tps);
         }
     }
@@ -181,8 +231,11 @@ impl BlockPart for AngelBlockPart {
         if !level.remove_block(host, event.pos, false) {
             return Some(false);
         }
-        // Try giving directly to the player; if full, drop at the destroyed position.
-        if !game::give_item(host, event.player, "utilitarian:angel_block", 1) {
+        // Straight to the player: below a block in the air there may be nothing to land on.
+        let given = host
+            .player(event.player)
+            .is_some_and(|player| game::give_item(host, player, "utilitarian:angel_block"));
+        if !given {
             game::drop_item_at(host, &dim, event.pos, "utilitarian:angel_block", 1);
         }
         Some(true)
@@ -220,8 +273,8 @@ impl BlockPart for SnadPart {
                     .state_property(above_state, "age")
                     .and_then(|v| v.parse::<i32>().ok())
                     .unwrap_or(0);
-                let (next_age, _grow_up) = rules::snad_next_age(age, 3, cfg.snad_growth_multiplier);
-                if next_age != age {
+                let (next_age, ripe) = rules::snad_next_age(age, 3, cfg.snad_growth_multiplier);
+                if !ripe {
                     let _ = level.set_block_property(above, "age", &next_age.to_string(), 3);
                 }
             }
@@ -279,57 +332,6 @@ impl BlockPart for SnadPart {
     }
 }
 
-struct TrackedBlockPart(Arc<State>, TrackedKind);
-
-#[derive(Clone, Copy)]
-enum TrackedKind {
-    Muffler,
-    NoSolicitingBanner,
-    SolicitingCarpet { trapped: bool },
-    NoRaider,
-    FluidHopper,
-    WellBehavedDropper,
-}
-
-#[mod_api::horizon_part]
-impl BlockPart for TrackedBlockPart {
-    fn set_placed_by(&self, host: &mut dyn ServerHost, event: &mut SetPlacedByEvent<'_>) {
-        let dim = host.dimension().to_owned();
-        let key = (dim, event.pos);
-        let mut idx = lock(&self.0.index);
-        match self.1 {
-            TrackedKind::Muffler => {
-                idx.mufflers.insert(key);
-            }
-            TrackedKind::NoSolicitingBanner => {
-                idx.no_soliciting_banners.insert(key);
-            }
-            TrackedKind::SolicitingCarpet { trapped } => {
-                idx.soliciting_carpets.insert(key, trapped);
-            }
-            TrackedKind::NoRaider => {
-                idx.no_raider_blocks.insert(key);
-            }
-            TrackedKind::FluidHopper => {
-                idx.fluid_hoppers.entry(key).or_default();
-            }
-            TrackedKind::WellBehavedDropper => {
-                idx.droppers.entry(key).or_default();
-            }
-        }
-    }
-
-    fn on_destroyed_by_player(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut OnDestroyedByPlayerEvent<'_>,
-    ) -> Option<bool> {
-        let dim = host.dimension().to_owned();
-        lock(&self.0.index).remove_at(&dim, event.pos);
-        None
-    }
-}
-
 // ---------------------------------------------------------------------------
 // Item Parts
 // ---------------------------------------------------------------------------
@@ -340,7 +342,8 @@ struct AngelBlockItemPart;
 impl ItemPart for AngelBlockItemPart {
     fn use_item(&self, host: HostSide<'_>, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
         let HostSide::Server(server) = host else {
-            return None;
+            // The server decides; without an answer here the other hand's item is used as well.
+            return Some(InteractionResult::Consume);
         };
         let dim = server.dimension().to_owned();
         let player = server.player(event.player)?;
@@ -355,10 +358,14 @@ impl ItemPart for AngelBlockItemPart {
         ];
         let target = rules::angel_target_pos(feet, dx, dz, rot[1]);
         let level = server.level(&dim)?;
-        if !game::is_air(server, level, target) {
+        if !game::is_air(server, level, target)
+            || player.may_interact(server, target) != Some(true)
+            || player.may_build(server) != Some(true)
+        {
             return None;
         }
         if game::set_block(server, level, target, "utilitarian:angel_block") {
+            game::shrink_hand_item(server, player, event.hand, event.stack);
             return Some(InteractionResult::Success);
         }
         None
@@ -375,13 +382,17 @@ struct ToggleableItemPart {
 #[mod_api::horizon_part]
 impl ItemPart for ToggleableItemPart {
     fn use_item(&self, host: HostSide<'_>, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(server) = host else {
-            return None;
+        let server = match host {
+            HostSide::Server(server) => server,
+            HostSide::Client(client) => {
+                let sneaking = client.local_player().is_some_and(|p| game::is_sneaking(&*client, p));
+                return (sneaking || !self.require_sneak).then_some(InteractionResult::Consume);
+            }
         };
-        if self.require_sneak && !game::is_sneaking(server, event.player) {
+        let player = server.player(event.player)?;
+        if self.require_sneak && !game::is_sneaking(server, player) {
             return None;
         }
-        let player = server.player(event.player)?;
         let Some(living) = server.living(player.entity()) else {
             return None;
         };
@@ -400,13 +411,17 @@ struct TrowelItemPart(Arc<State>);
 #[mod_api::horizon_part]
 impl ItemPart for TrowelItemPart {
     fn use_item(&self, host: HostSide<'_>, event: &mut UseItemEvent<'_>) -> Option<InteractionResult> {
-        let HostSide::Server(server) = host else {
-            return None;
+        let server = match host {
+            HostSide::Server(server) => server,
+            HostSide::Client(client) => {
+                let sneaking = client.local_player().is_some_and(|p| game::is_sneaking(&*client, p));
+                return sneaking.then_some(InteractionResult::Consume);
+            }
         };
-        if !game::is_sneaking(server, event.player) {
+        let player = server.player(event.player)?;
+        if !game::is_sneaking(server, player) {
             return None;
         }
-        let player = server.player(event.player)?;
         let living = server.living(player.entity())?;
         let mut stack = event.stack.clone();
         let next = !game::get_bool_component(&stack, COMPONENT_EXTENDED);
@@ -423,10 +438,11 @@ impl ItemPart for TrowelItemPart {
 
     fn use_on(&self, host: HostSide<'_>, event: &mut UseOnEvent<'_>) -> Option<InteractionResult> {
         let HostSide::Server(server) = host else {
-            return None;
+            // The server decides; without an answer here the other hand's item is used as well.
+            return Some(InteractionResult::Consume);
         };
-        if game::is_sneaking(server, event.player) {
-            let player = server.player(event.player)?;
+        let player = server.player(event.player)?;
+        if game::is_sneaking(server, player) {
             let living = server.living(player.entity())?;
             let mut stack = event.stack.clone();
             let next = !game::get_bool_component(&stack, COMPONENT_EXTENDED);
@@ -440,18 +456,18 @@ impl ItemPart for TrowelItemPart {
             game::tell(server, event.player, msg);
             return Some(InteractionResult::Success);
         }
+        if player.may_build(server) != Some(true) {
+            return None;
+        }
         let dim = server.dimension().to_owned();
         let target = rules::trowel_target_pos(event.pos, event.face);
         let level = server.level(&dim)?;
-        if !game::is_air(server, level, target) {
-            return None;
-        }
         let extended = game::get_bool_component(event.stack, COMPONENT_EXTENDED);
         let max_slot = if extended { 36usize } else { 9usize };
-        let entity = server.player(event.player)?.entity();
+        let entity = player.entity();
         let items = entity.capability(server, &ENTITY_ITEMS, ())?;
         let limit = items.size(server).min(max_slot);
-        let mut candidates: Vec<(usize, u32, String)> = Vec::new();
+        let mut candidates: Vec<(usize, u32, ItemKey)> = Vec::new();
         for slot in 0..limit {
             let Some(res) = items.resource(server, slot) else {
                 continue;
@@ -464,24 +480,25 @@ impl ItemPart for TrowelItemPart {
             if item_name == "utilitarian:trowel" {
                 continue;
             }
-            // Only keep items that correspond directly to a registered block state.
+            // Only items that are blocks.
             if server.block_state_id(&item_name).is_some() {
-                candidates.push((slot, count, item_name));
+                candidates.push((slot, count, res.item()));
             }
         }
         let weights: Vec<(usize, u32)> = candidates.iter().map(|(s, c, _)| (*s, *c)).collect();
         let tick = *lock(&self.0.tick_count);
         let roll = rules::trowel_roll(tick, target, event.player);
         let chosen_slot = rules::pick_trowel_slot(&weights, roll)?;
-        let block_name = candidates
-            .iter()
-            .find(|(s, _, _)| *s == chosen_slot)
-            .map(|(_, _, name)| name.clone())?;
-        if game::set_block(server, level, target, &block_name) {
-            let _ = game::consume_one_from_slot(server, event.player, chosen_slot);
-            return Some(InteractionResult::Success);
-        }
-        None
+        let (slot, _, item) = candidates.into_iter().find(|(s, _, _)| *s == chosen_slot)?;
+        lock(&self.0.trowel).push(TrowelUse {
+            player,
+            level,
+            pos: event.pos,
+            hit: event.hit,
+            slot,
+            item,
+        });
+        Some(InteractionResult::Success)
     }
 }
 
@@ -589,48 +606,6 @@ impl Hooks for Utilitarian {
         let soul = r.block_key("utilitarian:soul_snad");
         r.block_part(soul, SnadPart(s.clone(), true));
 
-        let muffler = r.block_key("utilitarian:sound_muffler");
-        r.block_part(muffler, TrackedBlockPart(s.clone(), TrackedKind::Muffler));
-
-        for banner in [
-            "utilitarian:no_soliciting_banner",
-            "utilitarian:no_soliciting_wall_banner",
-        ] {
-            let k = r.block_key(banner);
-            r.block_part(
-                k,
-                TrackedBlockPart(s.clone(), TrackedKind::NoSolicitingBanner),
-            );
-        }
-
-        let no_raider = r.block_key("utilitarian:no_raider_block");
-        r.block_part(no_raider, TrackedBlockPart(s.clone(), TrackedKind::NoRaider));
-
-        let fhopper = r.block_key("utilitarian:fluid_hopper");
-        r.block_part(
-            fhopper,
-            TrackedBlockPart(s.clone(), TrackedKind::FluidHopper),
-        );
-
-        let dropper = r.block_key("utilitarian:well_behaved_dropper");
-        r.block_part(
-            dropper,
-            TrackedBlockPart(s.clone(), TrackedKind::WellBehavedDropper),
-        );
-
-        for color in DYE_COLORS {
-            let norm = r.block_key(&rules::soliciting_carpet_id(color, false));
-            r.block_part(
-                norm,
-                TrackedBlockPart(s.clone(), TrackedKind::SolicitingCarpet { trapped: false }),
-            );
-            let trapped = r.block_key(&rules::soliciting_carpet_id(color, true));
-            r.block_part(
-                trapped,
-                TrackedBlockPart(s.clone(), TrackedKind::SolicitingCarpet { trapped: true }),
-            );
-        }
-
         // Item Parts
         let angel_item = r.item_key("utilitarian:angel_block");
         r.item_part(angel_item, AngelBlockItemPart);
@@ -661,6 +636,69 @@ impl Hooks for Utilitarian {
         ]);
     }
 
+    /// The game keeps one value of a mod for every world it opens: forget the world before.
+    fn server_about_to_start(
+        &self,
+        _host: &mut dyn ServerHost,
+        _event: &mut ServerAboutToStartEvent,
+    ) {
+        let fresh = State::default();
+        *lock(&self.s.config) = lock(&fresh.config).clone();
+        *lock(&self.s.index) = WorldIndex::default();
+        *lock(&self.s.tps) = 20.0;
+        *lock(&self.s.loaded) = false;
+        *lock(&self.s.dirty) = false;
+        lock(&self.s.trowel).clear();
+    }
+
+    fn level_tick_post(&self, host: HostSide<'_>, event: &mut LevelTickPostEvent) {
+        let HostSide::Server(host) = host else {
+            return;
+        };
+        let (due, later) = std::mem::take(&mut *lock(&self.s.trowel))
+            .into_iter()
+            .partition::<Vec<_>, _>(|click| click.level == event.level);
+        lock(&self.s.trowel).extend(later);
+        for click in due {
+            click.run(host);
+        }
+    }
+
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
+        match game::load_index(host) {
+            Ok(index) => {
+                *lock(&self.s.index) = index;
+                *lock(&self.s.loaded) = true;
+            }
+            Err(e) => eprintln!("[utilitarian] the world's blocks could not be read and are left alone: {e:?}"),
+        }
+    }
+
+    fn world_save_start(&self, host: &mut dyn ServerHost, _event: &mut WorldSaveStartEvent) {
+        self.s.save(host);
+    }
+
+    fn server_stopping(&self, host: &mut dyn ServerHost, _event: &mut ServerStoppingEvent) {
+        self.s.save(host);
+    }
+
+    /// Every block that is set or goes, by a player, a command, a piston or an explosion.
+    fn block_changed(&self, level: &dyn LevelHost, event: &mut BlockChangedEvent) {
+        let kind = |state| level.state_block(state).and_then(rules::tracked_kind);
+        let (before, after) = (kind(event.old), kind(event.new));
+        if before == after {
+            return;
+        }
+        let dim = event.dimension.key().id();
+        let pos = [event.pos.x, event.pos.y, event.pos.z];
+        let mut idx = lock(&self.s.index);
+        idx.remove_at(dim, pos);
+        if let Some(kind) = after {
+            idx.insert(dim, pos, kind);
+        }
+        *lock(&self.s.dirty) = true;
+    }
+
     fn block_step_on(&self, event: &mut BlockStepOnEvent<'_>) {
         // Horizon 0342a42 passes no Host to `block_step_on` because the simulation owns the
         // entity list during stepOn. Documented honestly in STATUS.json["gaps"].
@@ -672,12 +710,9 @@ impl Hooks for Utilitarian {
         if !matches!(event.phase, ServerTickPhase::ServerTickEnd { .. }) {
             return;
         }
-        let now_ms = self.s.start.elapsed().as_secs_f64() * 1000.0;
-        let current_tps = {
-            let mut tracker = lock(&self.s.tps);
-            tracker.record_tick(now_ms);
-            tracker.tps()
-        };
+        let (rate, tick_ms) = host.tick_stats();
+        let current_tps = rules::tps(rate, tick_ms);
+        *lock(&self.s.tps) = current_tps;
         *lock(&self.s.tick_count) += 1;
 
         let min_freq = lock(&self.s.config).redstone_clock_min_frequency;
@@ -923,20 +958,13 @@ impl Hooks for Utilitarian {
             if !rules::is_slime_nbt_size_capturable(nbt_size) {
                 return None;
             }
-            let pos = ent.position(server).unwrap_or([0.0, 64.0, 0.0]);
-            if let Some(player) = server.acting_player() {
-                let uuid = player.uuid();
-                game::shrink_hand_item(server, uuid, event.hand, stack);
-                if !game::give_item(server, uuid, "utilitarian:slime_bucket", 1) {
-                    let bpos = [
-                        pos[0].floor() as i32,
-                        pos[1].floor() as i32,
-                        pos[2].floor() as i32,
-                    ];
-                    game::drop_item_at(server, event.dimension, bpos, "utilitarian:slime_bucket", 1);
-                }
+            let player = server.acting_player()?;
+            // Into the bucket, not killed: nothing drops.
+            if !ent.discard(server) {
+                return None;
             }
-            let _ = server.kill_mob(event.dimension, event.entity as u32);
+            game::shrink_hand_item(server, player, event.hand, stack);
+            game::give_item(server, player, "utilitarian:slime_bucket");
             return Some(InteractionResult::Success);
         }
 
@@ -950,7 +978,7 @@ impl Hooks for Utilitarian {
             let _ = ent.set_custom_name(server, None);
             let _ = ent.set_custom_name_visible(server, false);
             if let Some(player) = server.acting_player() {
-                game::shrink_hand_item(server, player.uuid(), event.hand, stack);
+                game::shrink_hand_item(server, player, event.hand, stack);
             }
             return Some(InteractionResult::Success);
         }
@@ -971,7 +999,12 @@ impl Hooks for Utilitarian {
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
         for usage in COMMANDS {
-            event.commands.push(Command::new(usage));
+            let for_operators = usage.contains("toggle") || usage.contains("slime");
+            event.commands.push(if for_operators {
+                Command::op(usage, 2)
+            } else {
+                Command::new(usage)
+            });
         }
     }
 
@@ -989,7 +1022,7 @@ impl Hooks for Utilitarian {
             "status" => {
                 let cfg = lock(&self.s.config);
                 let idx = lock(&self.s.index);
-                let tps = lock(&self.s.tps).tps();
+                let tps = *lock(&self.s.tps);
                 format!(
                     "utilitarian: tps={tps:.1} clocks={} tps_meters={} mufflers={} banners={} carpets={} no_raiders={} no_trample={} flower_dup={} better_sleep={}",
                     idx.redstone_clocks.len(),
@@ -1020,7 +1053,7 @@ impl Hooks for Utilitarian {
                 )
             }
             "tps" => {
-                let tps = lock(&self.s.tps).tps();
+                let tps = *lock(&self.s.tps);
                 let sig = rules::tps_to_signal(tps);
                 format!("utilitarian tps: {tps:.2} (redstone signal: {sig})")
             }
@@ -1347,6 +1380,7 @@ mod tests {
         let mut ev = RegisterCommandsEvent { commands: &mut cmds };
         u.register_commands(&mut host, &mut ev);
         assert_eq!(cmds.len(), 8);
+        assert_eq!(cmds.iter().filter(|c| c.level == 2).count(), 3, "toggle and both slime usages");
     }
 
     #[test]
