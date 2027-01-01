@@ -58,17 +58,6 @@ pub fn is_same_block(level: &dyn LevelHost, pos: [i32; 3], expected_id: &str) ->
     level.state_block(state) == Some(expected_id)
 }
 
-/// Set a block state property at `pos` on an authoritative server host.
-pub fn set_prop(host: &mut dyn ServerHost, pos: [i32; 3], key: &str, value: &str) -> bool {
-    host.set_block_property(pos, key, value)
-}
-
-/// Read a block state property at `pos` from `player`'s level on an authoritative server host.
-pub fn get_prop(host: &dyn ServerHost, player: u128, pos: [i32; 3], key: &str) -> Option<String> {
-    let level = host.player(player)?.level(host)?;
-    level.block_property(host, pos, key)
-}
-
 /// Consume one item from the player's active hand if not in creative mode.
 pub fn consume_one_if_survival(host: &mut dyn ServerHost, player: u128, hand: Hand) {
     let Some(p) = host.player(player) else {

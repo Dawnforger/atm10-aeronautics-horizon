@@ -9,8 +9,8 @@ pub mod rules;
 use mod_api::*;
 
 use crate::rules::{
-    ALL_BLOCKS, AttachFace, BlockDef, DyeColor, LightKind, TallPart, TooltipKind, can_toggle_lit,
-    compute_tall_state, fuel_item_count, redstone_update, tiki_can_survive, toggle_sound,
+    ALL_BLOCKS, AttachFace, BlockDef, DyeColor, LightKind, TallPart, ToggleSound, TooltipKind,
+    can_toggle_lit, compute_tall_state, fuel_item_count, redstone_update, tiki_can_survive, toggle_sound,
     toggleable_count, torch_can_survive, torch_placement, wall_facing,
 };
 
@@ -21,7 +21,52 @@ const TOOLTIP_GRAY: u32 = 0xFFAAAAAA;
 #[derive(Default)]
 pub struct Mcwlights;
 
-/// Shared `BlockPart` handling toggling, dyeing, redstone updates, tall stacking, and placement.
+/// What a right click does to one of the lights.
+#[derive(Debug, PartialEq, Eq)]
+enum Click {
+    /// `(property, value)` of the new state, and the sound that goes with it.
+    Set(&'static str, &'static str, ToggleSound),
+    /// Nothing of ours: the held item is used.
+    Item,
+}
+
+/// The click on `def` in `state`. Dyeing comes before toggling (no sound in Java).
+fn light_click(def: &BlockDef, property: impl Fn(&str) -> Option<String>, held: Option<&str>, hand: Hand) -> Click {
+    if def.has_dye_color
+        && let Some(dye) = held.and_then(DyeColor::from_dye_item_id)
+        && property("dye_color").as_deref() != Some(dye.as_str())
+    {
+        return Click::Set("dye_color", dye.as_str(), ToggleSound::None);
+    }
+    let part = property("part").and_then(|part| TallPart::parse(&part));
+    let held_same = held.and_then(|id| id.strip_prefix("mcwlights:")) == Some(def.path);
+    if hand != Hand::Main || !can_toggle_lit(def.kind, part, held_same) {
+        return Click::Item;
+    }
+    let lit = property("lit").as_deref() == Some("false");
+    Click::Set("lit", if lit { "true" } else { "false" }, toggle_sound(def.kind, lit))
+}
+
+/// The light a player clicks and what the click does, as the client and the server both see it.
+/// None where the click isn't a light's: another block, a spectator, sneaking with something in hand.
+fn clicked(host: &dyn Host, click: &BlockClick<'_>) -> Option<(LevelRef, BlockState, Click)> {
+    let level = host.level(click.dimension.key().id())?;
+    let state = level.block_state(host, click.pos)?;
+    let states = host.block_states();
+    let def = rules::block_def(states.name(state.block()).ok()?.strip_prefix("mcwlights:")?)?;
+    let player = host.player(click.player)?;
+    let full = |hand| host.living(player.entity()).and_then(|living| living.hand_item(host, hand)).is_some();
+    if player.is_spectator(host) == Some(true)
+        || player.entity().is_shift_key_down(host) == Some(true) && (full(Hand::Main) || full(Hand::Off))
+    {
+        return None;
+    }
+    let held = click.stack.map(|stack| game::stack_item_id(host, stack));
+    let does = light_click(def, |key| level.block_property(host, click.pos, key), held.as_deref(), click.hand);
+    Some((level, state, does))
+}
+
+/// Shared `BlockPart` handling redstone updates, tall stacking, support, and placement.
 struct LightBlockPart {
     def: &'static BlockDef,
     block_key: BlockKey,
@@ -35,47 +80,6 @@ impl LightBlockPart {
             block_key,
             full_id: format!("mcwlights:{}", def.path),
         }
-    }
-
-    fn apply_toggle(
-        &self,
-        host: &mut dyn ServerHost,
-        pos: [i32; 3],
-        held_item_id: Option<&str>,
-        player: u128,
-        hand: Hand,
-    ) -> Option<InteractionResult> {
-        // 1. Dyeing wall_lamp / square_wall_lamp takes priority over toggling (no sound in Java).
-        if self.def.has_dye_color
-            && let Some(item_id) = held_item_id
-            && let Some(dye) = DyeColor::from_dye_item_id(item_id)
-        {
-            game::set_prop(host, pos, "dye_color", dye.as_str());
-            game::consume_one_if_survival(host, player, hand);
-            return Some(InteractionResult::SuccessServer);
-        }
-
-        let held_same = held_item_id == Some(self.full_id.as_str());
-        let part = if self.def.has_part {
-            game::get_prop(host, player, pos, "part").and_then(|s| TallPart::parse(&s))
-        } else {
-            None
-        };
-
-        if !can_toggle_lit(self.def.kind, part, held_same) {
-            return None;
-        }
-
-        let cur_lit = game::get_prop(host, player, pos, "lit")
-            .map(|s| s == "true")
-            .unwrap_or(true);
-        let new_lit = !cur_lit;
-        if game::set_prop(host, pos, "lit", if new_lit { "true" } else { "false" }) {
-            let snd = toggle_sound(self.def.kind, new_lit);
-            game::play_toggle_sound(host, player, pos, snd);
-            return Some(InteractionResult::SuccessServer);
-        }
-        None
     }
 
     fn resolve_tall_state(
@@ -104,48 +108,11 @@ impl LightBlockPart {
 impl BlockPart for LightBlockPart {
     fn block_subscribed(&self) -> &'static [Option<HookId>] {
         &[
-            Some(HookId::UseItemOn),
-            Some(HookId::UseWithoutItem),
             Some(HookId::StateForPlacement),
             Some(HookId::UpdateShape),
             Some(HookId::NeighborChanged),
             Some(HookId::CanSurvive),
         ]
-    }
-
-    fn use_item_on(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut UseItemOnEvent<'_>,
-    ) -> Option<InteractionResult> {
-        if event.click.side != LogicalSide::Server {
-            return Some(InteractionResult::Success);
-        }
-        let held_id = event.click.stack.map(|s| game::stack_item_id(host, s));
-        self.apply_toggle(
-            host,
-            event.click.pos,
-            held_id.as_deref(),
-            event.click.player,
-            event.click.hand,
-        )
-    }
-
-    fn use_without_item(
-        &self,
-        host: &mut dyn ServerHost,
-        event: &mut UseWithoutItemEvent<'_>,
-    ) -> Option<InteractionResult> {
-        if event.click.side != LogicalSide::Server {
-            return Some(InteractionResult::Success);
-        }
-        self.apply_toggle(
-            host,
-            event.click.pos,
-            None,
-            event.click.player,
-            event.click.hand,
-        )
     }
 
     fn state_for_placement(
@@ -197,6 +164,10 @@ impl BlockPart for LightBlockPart {
         level: &mut dyn LevelTicksHost,
         event: &mut UpdateShapeEvent,
     ) -> Option<BlockState> {
+        // The stone template stands anywhere, so a light that lost its ground is broken here.
+        if survives(level, self.def.kind, [event.pos.x, event.pos.y, event.pos.z], event.state) == Some(false) {
+            return level.block_state_id("minecraft:air");
+        }
         if !self.def.has_part {
             return None;
         }
@@ -231,39 +202,44 @@ impl BlockPart for LightBlockPart {
     }
 
     fn can_survive(&self, level: &dyn LevelHost, event: &mut CanSurviveEvent) -> Option<bool> {
-        if self.def.kind == LightKind::Torch {
-            let face = level.state_property(event.state, "face")?;
-            let attach = match face {
-                "floor" => AttachFace::Floor,
-                "wall" => AttachFace::Wall,
-                "ceiling" => AttachFace::Ceiling,
-                _ => return None,
-            };
-            // TorchObject.canSurvive explicitly rejects ceiling attachment.
-            return if !torch_can_survive(attach) {
-                Some(false)
-            } else {
-                None
-            };
-        }
-        if !self.def.kind.is_tiki() {
-            return None;
-        }
-        let below = [event.pos.x, event.pos.y - 1, event.pos.z];
-        let below_state = level.block_state(below)?;
-        let below_id = level.state_block(below_state)?;
-        let below_is_air = matches!(
-            below_id,
-            "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air"
-        );
-        // Any non-air block (including lava blocks) satisfies TikiTorch.canSurvive.
-        let below_is_lava = below_id == "minecraft:lava";
-        Some(tiki_can_survive(below_is_air, below_is_lava))
+        survives(level, self.def.kind, [event.pos.x, event.pos.y, event.pos.z], event.state)
     }
 }
 
+/// Whether a light of `kind` can stay at `pos` in `state`. None: it has no rule of its own, or the
+/// level can't say.
+fn survives(level: &dyn LevelHost, kind: LightKind, pos: [i32; 3], state: BlockState) -> Option<bool> {
+    if kind == LightKind::Torch {
+        // TorchObject.canSurvive explicitly rejects ceiling attachment.
+        let (attach, offset, face, support) = match level.state_property(state, "face")? {
+            "floor" => (AttachFace::Floor, [0, -1, 0], BlockFace::Up, SupportType::Center),
+            "ceiling" => (AttachFace::Ceiling, [0, 1, 0], BlockFace::Down, SupportType::Center),
+            _ => {
+                // It points away from its wall.
+                let (offset, face) = match level.state_property(state, "facing")? {
+                    "north" => ([0, 0, 1], BlockFace::North),
+                    "south" => ([0, 0, -1], BlockFace::South),
+                    "west" => ([1, 0, 0], BlockFace::West),
+                    _ => ([-1, 0, 0], BlockFace::East),
+                };
+                (AttachFace::Wall, offset, face, SupportType::Full)
+            }
+        };
+        let holder = [pos[0] + offset[0], pos[1] + offset[1], pos[2] + offset[2]];
+        return if torch_can_survive(attach) { level.face_sturdy(holder, face, support) } else { Some(false) };
+    }
+    if !kind.is_tiki() {
+        return None;
+    }
+    let below = level.block_state([pos[0], pos[1] - 1, pos[2]])?;
+    let below = level.state_block(below)?;
+    let below_is_air = matches!(below, "minecraft:air" | "minecraft:cave_air" | "minecraft:void_air");
+    // Any non-air block (including lava blocks) satisfies TikiTorch.canSurvive.
+    Some(tiki_can_survive(below_is_air, below == "minecraft:lava"))
+}
+
 /// Separate `BlockPart` applying scheduled redstone state transitions.
-struct RedstoneApplyPart;
+struct RedstoneApplyPart(LightKind);
 
 impl BlockPart for RedstoneApplyPart {
     fn block_subscribed(&self) -> &'static [Option<HookId>] {
@@ -289,6 +265,9 @@ impl BlockPart for RedstoneApplyPart {
         else {
             return Flow::Continue;
         };
+        // The posts below a lamp stay dark, as compute_tall_state has them.
+        let part = level.state_property(event.state, "part").and_then(TallPart::parse);
+        let new_lit = new_lit && can_toggle_lit(self.0, part, false);
         if let Some(s) = level
             .state_with_property(event.state, "powered", if new_powered { "true" } else { "false" })
             .and_then(|s| level.state_with_property(s, "lit", if new_lit { "true" } else { "false" }))
@@ -360,7 +339,7 @@ impl Hooks for Mcwlights {
                 r.block_part(block, LightBlockPart::new(def, block));
                 if def.kind.supports_redstone() {
                     let block = r.block_key(&full_id);
-                    r.block_part(block, RedstoneApplyPart);
+                    r.block_part(block, RedstoneApplyPart(def.kind));
                 }
             }
             if def.tooltip != TooltipKind::None {
@@ -368,6 +347,38 @@ impl Hooks for Mcwlights {
                 r.item_part(item, LightTooltipPart(def.tooltip));
             }
         }
+    }
+
+    /// Switches or dyes a light. A block part's `use_item_on` runs on the server alone: the client
+    /// went on to the off hand, whose click switched the light straight back.
+    fn right_click_block(&self, host: HostSide, event: &mut RightClickBlockEvent<'_>) -> Flow {
+        let click = event.click;
+        match host {
+            HostSide::Client(host) => {
+                let Some((_, _, Click::Set(..))) = clicked(&*host, click) else {
+                    return Flow::Continue;
+                };
+                *event.cancellation_result = InteractionResult::Success;
+            }
+            HostSide::Server(host) => {
+                let Some((level, state, Click::Set(key, value, sound))) = clicked(&*host, click) else {
+                    return Flow::Continue;
+                };
+                let Ok(state) = state.with(&host.block_states(), key, value) else {
+                    return Flow::Continue;
+                };
+                let flags = BlockUpdateFlags::NEIGHBORS | BlockUpdateFlags::CLIENTS;
+                if !level.set_block(host, click.pos, state, flags).unwrap_or(false) {
+                    return Flow::Continue;
+                }
+                game::play_toggle_sound(host, click.player, click.pos, sound);
+                if key == "dye_color" {
+                    game::consume_one_if_survival(host, click.player, click.hand);
+                }
+                *event.cancellation_result = InteractionResult::Success;
+            }
+        }
+        Flow::Cancel
     }
 
     fn register_commands(&self, _host: &mut dyn ServerHost, event: &mut RegisterCommandsEvent<'_>) {
@@ -538,6 +549,36 @@ mod tests {
             };
             assert_eq!(mod_inst.run_mod_command(&mut host, &mut other_ev), Flow::Continue);
         });
+    }
+
+    #[test]
+    fn a_click_switches_once_and_leaves_the_held_item_its_use() {
+        let lamp = rules::block_def("white_lamp").unwrap();
+        let state = |part: &'static str, lit: &'static str| {
+            move |key: &str| match key {
+                "part" => Some(part.to_owned()),
+                "lit" => Some(lit.to_owned()),
+                "dye_color" => Some("white".to_owned()),
+                _ => None,
+            }
+        };
+        let off = Click::Set("lit", "false", ToggleSound::LeverClick);
+        let on = Click::Set("lit", "true", ToggleSound::LeverClick);
+        assert_eq!(light_click(lamp, state("base", "true"), None, Hand::Main), off);
+        assert_eq!(light_click(lamp, state("top", "false"), Some("minecraft:stick"), Hand::Main), on);
+        // The off hand's click comes after the main hand's: it must not switch back.
+        assert_eq!(light_click(lamp, state("base", "false"), None, Hand::Off), Click::Item);
+        // A post, and a lamp to stack on top, are the item's.
+        assert_eq!(light_click(lamp, state("middle", "false"), None, Hand::Main), Click::Item);
+        assert_eq!(light_click(lamp, state("base", "true"), Some("mcwlights:white_lamp"), Hand::Main), Click::Item);
+        // Nothing to switch: food, bows and buckets work in front of it.
+        let lantern = rules::block_def("bell_wall_lantern").unwrap();
+        assert_eq!(light_click(lantern, state("base", "true"), Some("minecraft:bread"), Hand::Main), Click::Item);
+        // A dye colours, but not with the colour it has.
+        let wall = rules::block_def("wall_lamp").unwrap();
+        let red = Click::Set("dye_color", "red", ToggleSound::None);
+        assert_eq!(light_click(wall, state("base", "true"), Some("minecraft:red_dye"), Hand::Main), red);
+        assert_eq!(light_click(wall, state("base", "true"), Some("minecraft:white_dye"), Hand::Main), off);
     }
 
     #[test]

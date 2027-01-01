@@ -294,8 +294,53 @@ def build_block_specs() -> dict[str, dict]:
             },
         }
 
+    # Stone needs the correct tool and passes that on: without this line nothing ever dropped these.
+    for spec in specs.values():
+        if spec["template"] == "minecraft:stone":
+            spec["properties"]["requires_tool"] = False
+
     assert len(specs) == 140, f"Expected 140 blocks, got {len(specs)}"
     return specs
+
+
+def write_tags(specs: dict[str, dict]) -> int:
+    """Emit the mod's 18 block tags and its entries of vanilla's two tool tags."""
+    def ending(*suffixes: str, without: tuple[str, ...] = (), soul: bool | None = None) -> list[str]:
+        return [
+            bid for bid in sorted(specs)
+            if bid.endswith(suffixes) and not bid.endswith(without or ("\0",))
+            and (soul is None or bid.startswith("soul_") == soul)
+        ]
+
+    own = {
+        "candle_holders": ending("_candle_holder"),
+        "ceiling_fan_lights": ending("_ceiling_fan_light"),
+        "ceiling_lights": ending("_ceiling_light"),
+        "chains": CHAINS,
+        "chandeliers": ending("_chandelier"),
+        "garden_lights": GARDEN_LIGHTS,
+        "lamps": [f"{c}_lamp" for c in DYE_COLORS],
+        "lanterns": LANTERNS,
+        "lava_lamps": ["lava_lamp"],
+        "paper_lamps": ending("_paper_lamp"),
+        "slab_lights": SLABS,
+        "soul_street_lamps": ending("_street_lamp", soul=True),
+        "soul_tiki_torches": ending("_tiki_torch", soul=True),
+        "street_lamps": ending("_street_lamp", soul=False),
+        "tiki_torches": ending("_tiki_torch", soul=False),
+        "torches": TORCHES,
+        "wall_lamps": ["square_wall_lamp", "wall_lamp"],
+        "wall_lanterns": WALL_LANTERNS,
+    }
+    metal = ("candle_holders", "chains", "chandeliers", "garden_lights", "lanterns", "lava_lamps", "slab_lights", "wall_lanterns")
+    tools = {
+        "pickaxe": [bid for tag in metal for bid in own[tag]],
+        "axe": [bid for tag in own if tag not in metal and tag != "torches" for bid in own[tag]],
+    }
+    for folder, tags in ((f"{NS}/tags/block", own), ("minecraft/tags/block/mineable", tools)):
+        for tag, ids in tags.items():
+            cc.write_json(MOD_DIR / "data" / folder / f"{tag}.json", {"values": [f"{NS}:{bid}" for bid in sorted(ids)]})
+    return len(own) + len(tools)
 
 
 def write_loot_tables(specs: dict[str, dict]) -> int:
@@ -542,6 +587,8 @@ def main() -> None:
         MOD_DIR / "data" / NS / "loot_table",
         MOD_DIR / "data" / NS / "recipe",
         MOD_DIR / "data" / NS / "advancement",
+        MOD_DIR / "data" / NS / "tags",
+        MOD_DIR / "data" / "minecraft" / "tags",
         MOD_DIR / "assets" / NS / "items",
         MOD_DIR / "assets" / NS / "models",
         MOD_DIR / "assets" / "minecraft" / "atlases",
@@ -554,6 +601,7 @@ def main() -> None:
         cc.write_json(MOD_DIR / "data" / NS / "horizon" / "block" / f"{bid}.json", spec)
         cc.write_item_definition(MOD_DIR, NS, bid, f"{NS}:item/{bid}")
 
+    tag_count = write_tags(specs)
     loot_count = write_loot_tables(specs)
     with zipfile.ZipFile(JAR_PATH) as zf:
         recipe_count, adv_count = write_recipes_and_advancements(zf, specs)
@@ -571,7 +619,7 @@ def main() -> None:
 
     print(
         f"[ARR_USE_JAR] Generated {len(specs)} blocks, {len(specs)} item defs, "
-        f"{loot_count} loot tables, {recipe_count} flat recipes, {adv_count} advancements, "
+        f"{loot_count} loot tables, {tag_count} tags, {recipe_count} flat recipes, {adv_count} advancements, "
         f"{model_override_count} model compat overrides, {atlas_count} atlas entries, 1 creative tab"
     )
 
