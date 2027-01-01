@@ -454,6 +454,62 @@ impl Default for WarpConfig {
     }
 }
 
+impl WarpConfig {
+    /// Reads `waystones-common.toml`: the switches under `[teleports]`. Anything missing or
+    /// malformed keeps its default. `warpRequirements` is not read, so other costs than the default
+    /// ones are not applied.
+    pub fn from_toml(text: &str) -> Self {
+        let mut cfg = Self::default();
+        let mut section = "";
+        for line in text.lines() {
+            let line = line.split('#').next().unwrap_or("").trim();
+            if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+                section = name.trim();
+            } else if section == "teleports"
+                && let Some((key, value)) = line.split_once('=')
+                && let Ok(on) = value.trim().parse::<bool>()
+            {
+                match key.trim() {
+                    "enableCosts" => cfg.enable_costs = on,
+                    "enableCooldowns" => cfg.enable_cooldowns = on,
+                    _ => {}
+                }
+            }
+        }
+        cfg
+    }
+
+    /// The file written when there is none.
+    pub fn default_toml() -> String {
+        let cfg = Self::default();
+        format!(
+            "[teleports]\n\tenableCosts = {}\n\tenableCooldowns = {}\n",
+            cfg.enable_costs, cfg.enable_cooldowns
+        )
+    }
+}
+
+/// How far a player may be from where they opened a selection and still pick from it, in blocks:
+/// the reach at which vanilla closes a block's menu.
+pub const SELECTION_REACH: f64 = 8.0;
+
+/// The destination list a player last opened, standing in for the original's selection menu.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Selection {
+    pub source: TeleportSource,
+    /// The block, or where the player stood when using the item.
+    pub origin: GlobalPos,
+    /// The item it was opened with, for a scroll or a warp stone.
+    pub item: Option<&'static str>,
+}
+
+impl Selection {
+    /// Whether a player at `pos` can still pick from it.
+    pub fn in_reach(&self, pos: &GlobalPos) -> bool {
+        self.origin.distance_to(pos).is_some_and(|d| d <= SELECTION_REACH)
+    }
+}
+
 /// Inputs for `compute_teleport_cost`.
 #[derive(Clone, Debug)]
 pub struct TeleportContext<'a> {
@@ -970,11 +1026,10 @@ impl WaystoneRegistry {
 
         // Check activation / ownership rules depending on source & target kind.
         match (source, target.kind) {
-            (TeleportSource::Sharestone, WaystoneKind::Sharestone(target_color)) => {
-                if let Some(src_rec) = self.get_by_pos(source_pos)
-                    && let WaystoneKind::Sharestone(src_color) = src_rec.kind
-                    && src_color != target_color
-                {
+            (TeleportSource::Sharestone, target_kind) => {
+                // A sharestone leads only to the others of its color, which its list shows.
+                let source_kind = self.get_by_pos(source_pos).map(|w| w.kind);
+                if source_kind != Some(target_kind) {
                     return Err(WaystoneError::DifferentSharestoneColor);
                 }
             }

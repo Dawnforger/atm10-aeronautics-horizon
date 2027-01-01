@@ -13,6 +13,7 @@ use rules::{
     WaystoneRegistry, WaystoneVisibility, compute_teleport_cost, consume_crumbling_shard,
     find_memorial_placement, find_portal_placement, is_two_block,
 };
+use std::collections::BTreeMap;
 use std::sync::{Arc, Mutex};
 
 /// Shared mod state across all `Hooks`, `BlockPart`s, and `ItemPart`s.
@@ -20,6 +21,10 @@ use std::sync::{Arc, Mutex};
 pub struct State {
     pub registry: Mutex<WaystoneRegistry>,
     pub plates: Mutex<WarpPlateTracker>,
+    /// The list each player last opened; not saved.
+    selections: Mutex<BTreeMap<u128, rules::Selection>>,
+    /// `waystones-common.toml`, which outlives a world.
+    config: Mutex<rules::WarpConfig>,
     loaded: Mutex<bool>,
 }
 
@@ -29,31 +34,93 @@ impl State {
         if *loaded {
             return;
         }
-        if let Some(reg) = game::load_registry(host) {
-            *self.registry.lock().unwrap_or_else(|e| e.into_inner()) = reg;
+        match game::load_registry(host) {
+            Ok(mut reg) => {
+                reg.config = self.config.lock().unwrap_or_else(|e| e.into_inner()).clone();
+                *self.registry.lock().unwrap_or_else(|e| e.into_inner()) = reg;
+                *loaded = true;
+            }
+            Err(ConfigFileError::NoWorld) => {}
+            Err(error) => eprintln!("[waystones] could not read the world's waystones: {error:?}"),
         }
-        *loaded = true;
     }
 
+    /// Saves the world's registry; nothing when it was never read, so an unread save isn't lost.
     fn save(&self, host: &dyn ServerHost) {
+        let loaded = self.loaded.lock().unwrap_or_else(|e| e.into_inner());
+        if !*loaded {
+            return;
+        }
         let reg = self.registry.lock().unwrap_or_else(|e| e.into_inner());
-        let _ = game::save_registry(host, &reg);
+        if let Err(error) = game::save_registry(host, &reg) {
+            eprintln!("[waystones] could not save the world's waystones: {error:?}");
+        }
+    }
+
+    /// Forgets the world before: the game keeps one value of a mod for every world it opens.
+    fn leave_world(&self) {
+        *self.loaded.lock().unwrap_or_else(|e| e.into_inner()) = false;
+        *self.registry.lock().unwrap_or_else(|e| e.into_inner()) = WaystoneRegistry::default();
+        *self.plates.lock().unwrap_or_else(|e| e.into_inner()) = WarpPlateTracker::default();
+        self.selections.lock().unwrap_or_else(|e| e.into_inner()).clear();
+    }
+
+    /// Takes the text of `waystones-common.toml`, now and for the next world.
+    fn apply_config(&self, mod_id: &str, text: &str) {
+        if mod_id != rules::MOD_ID {
+            return;
+        }
+        let config = rules::WarpConfig::from_toml(text);
+        self.registry.lock().unwrap_or_else(|e| e.into_inner()).config = config.clone();
+        *self.config.lock().unwrap_or_else(|e| e.into_inner()) = config;
+    }
+
+    /// Remembers what a player opened, so `/waystones teleport` can pick from it.
+    fn open_selection(&self, player: u128, selection: rules::Selection) {
+        self.selections.lock().unwrap_or_else(|e| e.into_inner()).insert(player, selection);
+    }
+
+    /// `/waystones teleport`: a pick from the list the player has open, at its price; an operator
+    /// without one goes anywhere for free.
+    fn teleport_by_command(&self, host: &mut dyn ServerHost, player: u128, target_id: u64) -> Result<String, String> {
+        let here = game::player_global_pos(host, player);
+        let open = self.selections.lock().unwrap_or_else(|e| e.into_inner()).get(&player).cloned();
+        let open = open.filter(|s| {
+            here.as_ref().is_some_and(|pos| s.in_reach(pos))
+                && s.item.is_none_or(|item| game::is_creative(host, player) || game::find_item_slot(host, player, item).is_some())
+        });
+        let Some(selection) = open else {
+            if game::is_op(host, player) {
+                return self.perform_teleport(host, player, TeleportSource::Command, target_id, None);
+            }
+            return Err("Use a waystone, a warp scroll or a warp stone first, then pick a destination.".to_owned());
+        };
+        let message = self.perform_teleport(host, player, selection.source, target_id, Some(&selection.origin))?;
+        self.selections.lock().unwrap_or_else(|e| e.into_inner()).remove(&player);
+        if selection.item == Some("waystones:warp_scroll") {
+            game::consume_one_item(host, player, "waystones:warp_scroll", false);
+        }
+        Ok(message)
     }
 
     /// Perform a validated teleport, deduct XP levels, record cooldown, and consume memorial if applicable.
+    /// `origin` is the block it starts from; the player's own position without one.
     fn perform_teleport(
         &self,
         host: &mut dyn ServerHost,
         player: u128,
         source: TeleportSource,
         target_id: u64,
+        origin: Option<&GlobalPos>,
     ) -> Result<String, String> {
         self.ensure_loaded(host);
-        let source_pos = game::player_global_pos(host, player)
+        let source_pos = origin
+            .cloned()
+            .or_else(|| game::player_global_pos(host, player))
             .ok_or_else(|| "Could not determine player position.".to_owned())?;
         let creative = game::is_creative(host, player);
         let levels = game::player_levels(host, player);
-        let now = game::now_secs();
+        let now = game::now_secs(host);
 
         let (cost, dest_pos, target_name) = {
             let reg = self.registry.lock().unwrap_or_else(|e| e.into_inner());
@@ -199,11 +266,7 @@ impl BlockPart for WaystoneBlockPart {
             .player(player)
             .and_then(|p| p.is_secondary_use_active(host))
             .unwrap_or(false);
-        let is_op = host
-            .player(player)
-            .and_then(|p| p.permission_level(host))
-            .unwrap_or(0)
-            >= 2;
+        let is_op = game::is_op(host, player);
 
         // Ensure block exists in registry (covers pre-placed or command-placed blocks).
         let (id, kind, name, newly_activated) = {
@@ -254,12 +317,15 @@ impl BlockPart for WaystoneBlockPart {
             return Some(InteractionResult::Success);
         }
 
+        let selection = |source| rules::Selection { source, origin: gpos.clone(), item: None };
         match kind {
             WaystoneKind::Sharestone(color) => {
+                self.s.open_selection(player, selection(TeleportSource::Sharestone));
                 self.s
                     .show_destinations(host, player, TeleportSource::Sharestone, Some((color, id)));
             }
             WaystoneKind::Portstone(_) => {
+                self.s.open_selection(player, selection(TeleportSource::Portstone));
                 self.s
                     .show_destinations(host, player, TeleportSource::Portstone, None);
             }
@@ -295,13 +361,14 @@ impl BlockPart for WaystoneBlockPart {
                     reg.portal_target(&gpos)
                 };
                 if let Some(tid) = target {
-                    match self.s.perform_teleport(host, player, TeleportSource::WarpPortal, tid) {
+                    match self.s.perform_teleport(host, player, TeleportSource::WarpPortal, tid, None) {
                         Ok(msg) => game::tell(host, player, msg),
                         Err(err) => game::tell(host, player, err),
                     }
                 }
             }
             WaystoneKind::Waystone | WaystoneKind::FleetingMemorial => {
+                self.s.open_selection(player, selection(TeleportSource::Waystone));
                 self.s
                     .show_destinations(host, player, TeleportSource::Waystone, None);
             }
@@ -458,7 +525,7 @@ impl ItemPart for WaystoneItemPart {
                     game::tell(host, player, "No waystone to return to yet.");
                     return Some(InteractionResult::Success);
                 };
-                match self.s.perform_teleport(host, player, TeleportSource::Scroll, tid) {
+                match self.s.perform_teleport(host, player, TeleportSource::Scroll, tid, None) {
                     Ok(msg) => {
                         game::consume_one_item(host, player, self.item_id, false);
                         game::tell(host, player, msg);
@@ -476,7 +543,7 @@ impl ItemPart for WaystoneItemPart {
                     game::tell(host, player, "Right-click a waystone first to bind this scroll.");
                     return Some(InteractionResult::Success);
                 };
-                match self.s.perform_teleport(host, player, TeleportSource::Scroll, tid) {
+                match self.s.perform_teleport(host, player, TeleportSource::Scroll, tid, None) {
                     Ok(msg) => {
                         game::consume_one_item(host, player, self.item_id, false);
                         game::tell(host, player, msg);
@@ -485,14 +552,17 @@ impl ItemPart for WaystoneItemPart {
                 }
                 Some(InteractionResult::Success)
             }
-            "waystones:warp_scroll" => {
-                self.s
-                    .show_destinations(host, player, TeleportSource::Scroll, None);
-                Some(InteractionResult::Success)
-            }
-            "waystones:warp_stone" => {
-                self.s
-                    .show_destinations(host, player, TeleportSource::WarpStone, None);
+            "waystones:warp_scroll" | "waystones:warp_stone" => {
+                let source = if self.item_id == "waystones:warp_scroll" {
+                    TeleportSource::Scroll
+                } else {
+                    TeleportSource::WarpStone
+                };
+                if let Some(origin) = game::player_global_pos(host, player) {
+                    let item = Some(self.item_id);
+                    self.s.open_selection(player, rules::Selection { source, origin, item });
+                }
+                self.s.show_destinations(host, player, source, None);
                 Some(InteractionResult::Success)
             }
             "waystones:portal_scroll" => {
@@ -550,7 +620,7 @@ impl ItemPart for WaystoneItemPart {
                 };
                 match self
                     .s
-                    .perform_teleport(host, player, TeleportSource::AttunedShard, tid)
+                    .perform_teleport(host, player, TeleportSource::AttunedShard, tid, None)
                 {
                     Ok(msg) => {
                         if let Some(rem) = uses_opt {
@@ -644,6 +714,16 @@ const COMMANDS: [&str; 16] = [
     "waystones cooldown set <id:id> <seconds:integer>",
 ];
 
+/// The usages that act without a waystone at hand or on other players: operators only.
+const OPERATOR_COMMANDS: [&str; 6] = [
+    "waystones list all",
+    "waystones place <style:id> <name:word>",
+    "waystones activate <x:integer> <y:integer> <z:integer>",
+    "waystones twinbound <first:player> <second:player>",
+    "waystones cooldown reset",
+    "waystones cooldown set <id:id> <seconds:integer>",
+];
+
 fn run_command(
     state: &State,
     host: &mut dyn ServerHost,
@@ -699,7 +779,7 @@ fn run_command(
         }
         ["waystones", "status"] => {
             let reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
-            let now = game::now_secs();
+            let now = game::now_secs(host);
             match caller_uuid {
                 Some(u) => {
                     let known = reg.known_waystones(u).len();
@@ -749,7 +829,7 @@ fn run_command(
             let Some(tid) = target_id else {
                 return Some(Some(Text::literal(format!("Waystone '{query}' not found."))));
             };
-            match state.perform_teleport(host, player, TeleportSource::Command, tid) {
+            match state.teleport_by_command(host, player, tid) {
                 Ok(msg) => msg,
                 Err(err) => err,
             }
@@ -967,7 +1047,7 @@ fn run_command(
             else {
                 return Some(Some(Text::literal("Invalid cooldown arguments.")));
             };
-            let now = game::now_secs();
+            let now = game::now_secs(host);
             {
                 let mut reg = state.registry.lock().unwrap_or_else(|e| e.into_inner());
                 let expires = if *secs > 0 { now + i64::from(*secs) } else { 0 };
@@ -1019,7 +1099,29 @@ impl Hooks for Waystones {
         }
     }
 
-    fn server_starting(&self, host: &mut dyn ServerHost, _event: &mut ServerStartingEvent) {
+    fn register_configs(&self, _host: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        let mut config = Config::new(rules::MOD_ID, ConfigKind::Common, &rules::WarpConfig::default_toml());
+        config.file = "waystones-common.toml".to_owned();
+        event.configs.push(config);
+    }
+
+    fn config_loading(&self, _host: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        self.s.apply_config(&event.config.mod_id, &event.config.text);
+    }
+
+    fn config_reloading(&self, _host: HostSide, event: &mut ConfigReloadingEvent<'_>) {
+        self.s.apply_config(&event.config.mod_id, &event.config.text);
+    }
+
+    fn server_about_to_start(
+        &self,
+        _host: &mut dyn ServerHost,
+        _event: &mut ServerAboutToStartEvent,
+    ) {
+        self.s.leave_world();
+    }
+
+    fn server_started(&self, host: &mut dyn ServerHost, _event: &mut ServerStartedEvent) {
         self.s.ensure_loaded(host);
     }
 
@@ -1083,7 +1185,7 @@ impl Hooks for Waystones {
         for (uuid, tid) in triggers {
             match self
                 .s
-                .perform_teleport(host, uuid, TeleportSource::WarpPlate, tid)
+                .perform_teleport(host, uuid, TeleportSource::WarpPlate, tid, None)
             {
                 Ok(msg) => game::action_bar(host, uuid, msg),
                 Err(err) => game::action_bar(host, uuid, err),
@@ -1186,7 +1288,11 @@ impl Hooks for Waystones {
         event: &mut RegisterCommandsEvent<'_>,
     ) {
         for usage in COMMANDS {
-            event.commands.push(Command::new(usage));
+            event.commands.push(if OPERATOR_COMMANDS.contains(&usage) {
+                Command::op(usage, 2)
+            } else {
+                Command::new(usage)
+            });
         }
     }
 
@@ -1232,6 +1338,7 @@ mod tests {
         let mod_inst = Waystones::default();
         let s = mod_inst.s.clone();
         let entries = vec![ModEntry::new("waystones", Box::new(mod_inst))];
+        game::test_world::open(Some(Default::default()));
         testing::with_mods(entries.into(), || {
             let mut host = FakeHost::new();
             let mut cmds = Vec::new();
@@ -1256,6 +1363,7 @@ mod tests {
                 );
             }
 
+            s.ensure_loaded(&host);
             // Seed a waystone and verify console `count` / `list all` / `status`
             s.registry.lock().unwrap().register_waystone(
                 "waystones:waystone",
@@ -1385,5 +1493,55 @@ mod tests {
             );
             assert!(run_command(&s, &mut host, &console, &other).is_none());
         });
+    }
+
+    fn place(s: &State, name: &str) {
+        s.registry.lock().unwrap().register_waystone(
+            "waystones:waystone",
+            GlobalPos::new("minecraft:overworld", [10, 64, 20]),
+            Some(name.into()),
+            None,
+            WaystoneOrigin::Player,
+            WaystoneVisibility::Global,
+        );
+    }
+
+    fn names(s: &State) -> Vec<String> {
+        s.registry.lock().unwrap().waystones.values().map(|w| w.name.clone()).collect()
+    }
+
+    #[test]
+    fn each_world_keeps_its_own_waystones() {
+        let host = FakeHost::new();
+        let s = State::default();
+        game::test_world::open(Some(Default::default()));
+        s.ensure_loaded(&host);
+        place(&s, "InA");
+        s.save(&host);
+
+        // The same value of the mod goes on to world B.
+        s.leave_world();
+        let a = game::test_world::open(Some(Default::default()));
+        s.ensure_loaded(&host);
+        assert!(names(&s).is_empty(), "world B shows {:?}", names(&s));
+        place(&s, "InB");
+        s.save(&host);
+
+        s.leave_world();
+        game::test_world::open(a);
+        s.ensure_loaded(&host);
+        assert_eq!(names(&s), ["InA"]);
+    }
+
+    #[test]
+    fn a_registry_that_was_not_read_is_not_saved() {
+        let host = FakeHost::new();
+        let s = State::default();
+        game::test_world::open(None);
+        s.ensure_loaded(&host);
+        // The world opens after that first try.
+        game::test_world::open(Some(Default::default()));
+        s.save(&host);
+        assert!(game::test_world::open(None).unwrap().is_empty(), "saved an unread registry");
     }
 }
