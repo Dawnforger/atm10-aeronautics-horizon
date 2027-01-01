@@ -450,6 +450,21 @@ pub fn match_firework_star(cells: &[Option<&str>]) -> Option<FireworkStarPlan> {
     }
 }
 
+/// Whether a block holds water, as `ConcretePowderBlock.canSolidify` asks: water, a plant that grows
+/// in it, or a waterlogged block.
+pub fn holds_water(block: &str, waterlogged: bool) -> bool {
+    waterlogged
+        || matches!(
+            block,
+            "minecraft:water"
+                | "minecraft:bubble_column"
+                | "minecraft:kelp"
+                | "minecraft:kelp_plant"
+                | "minecraft:seagrass"
+                | "minecraft:tall_seagrass"
+        )
+}
+
 /// Concrete solidification target for a dyenamic concrete powder block id.
 pub fn concrete_solidify_target(block_id: &str) -> Option<String> {
     color_from_concrete_powder(block_id).map(|c| format!("dyenamics:{}_concrete", c.name))

@@ -52,25 +52,27 @@ pub fn consume_one(host: &mut dyn ServerHost, player: PlayerRef, hand: Hand) {
     }
 }
 
-/// Check if a block at `pos` touches water (current cell or any horizontal side / above).
-/// Matches vanilla `ConcretePowderBlock.touchesLiquid` (never checks below).
+/// Whether `state` holds water ([`rules::holds_water`]).
+pub fn holds_water(level: &dyn LevelHost, state: BlockState) -> bool {
+    let logged = level.state_property(state, "waterlogged") == Some("true");
+    level.state_block(state).is_some_and(|block| rules::holds_water(block, logged))
+}
+
+/// Whether the block at `pos` touches water on a side or above, never below: vanilla's
+/// `ConcretePowderBlock.touchesLiquid`. A waterlogged block whose full face is turned here keeps
+/// its water to itself.
 pub fn touches_water_in_level(level: &dyn LevelHost, pos: [i32; 3]) -> bool {
-    const OFFSETS: [[i32; 3]; 6] = [
-        [0, 0, 0],
-        [0, 1, 0],
-        [1, 0, 0],
-        [-1, 0, 0],
-        [0, 0, 1],
-        [0, 0, -1],
+    const SIDES: [([i32; 3], BlockFace); 5] = [
+        ([0, 1, 0], BlockFace::Down),
+        ([1, 0, 0], BlockFace::West),
+        ([-1, 0, 0], BlockFace::East),
+        ([0, 0, 1], BlockFace::North),
+        ([0, 0, -1], BlockFace::South),
     ];
-    OFFSETS.iter().any(|[dx, dy, dz]| {
-        let check = [pos[0] + dx, pos[1] + dy, pos[2] + dz];
-        if let Some(state) = level.block_state(check)
-            && level.state_block(state) == Some("minecraft:water")
-        {
-            return true;
-        }
-        false
+    SIDES.iter().any(|&([dx, dy, dz], towards)| {
+        let side = [pos[0] + dx, pos[1] + dy, pos[2] + dz];
+        level.block_state(side).is_some_and(|state| holds_water(level, state))
+            && level.face_sturdy(side, towards, SupportType::Full) != Some(true)
     })
 }
 
@@ -161,11 +163,13 @@ pub fn parse_water_cauldron_level(state_str: &str) -> Option<i32> {
     None
 }
 
-/// Validate a Dyenamics concrete-powder neighbor/placement update and solidify if touching water.
+/// Validate a Dyenamics concrete-powder neighbor/placement update and solidify if touching water,
+/// or if it was put `in_water`.
 pub fn try_solidify_concrete_powder_in_level(
     level: &mut dyn LevelWriteHost,
     pos: [i32; 3],
     state: BlockState,
+    in_water: bool,
 ) -> bool {
     let Some(block_id) = level.state_block(state) else {
         return false;
@@ -173,7 +177,7 @@ pub fn try_solidify_concrete_powder_in_level(
     let Some(target) = rules::concrete_solidify_target(block_id) else {
         return false;
     };
-    if !touches_water_in_level(level, pos) {
+    if !in_water && !touches_water_in_level(level, pos) {
         return false;
     }
     set_block_in_level(level, pos, &target)
