@@ -34,6 +34,8 @@ pub struct BoatJumpRequest {
 pub struct JumpboatState {
     config: Mutex<JumpConfig>,
     config_loaded: AtomicBool,
+    /// What the player moved on the settings page, until this game's own server takes it.
+    sliders: Mutex<Vec<(String, f64)>>,
     boats: Mutex<HashMap<u32, BoatJumpState>>,
     server_tick: AtomicU64,
     charge: Mutex<JumpChargeState>,
@@ -122,7 +124,7 @@ impl Jumpboat {
                     Err(e) => return Some(format!("jumpboat: {e}")),
                 };
                 *lock(&self.state.config) = next;
-                let saved = save_config(host, &next);
+                let saved = save_config(host.config_files(), &next);
                 Some(format!(
                     "jumpboat config: jumpHeightInWater={} (saved={saved})",
                     next.jump_height_in_water
@@ -138,7 +140,7 @@ impl Jumpboat {
                     Err(e) => return Some(format!("jumpboat: {e}")),
                 };
                 *lock(&self.state.config) = next;
-                let saved = save_config(host, &next);
+                let saved = save_config(host.config_files(), &next);
                 Some(format!(
                     "jumpboat config: jumpHeightOnLand={} (saved={saved})",
                     next.jump_height_on_land
@@ -147,7 +149,7 @@ impl Jumpboat {
             ["jumpboat", "config", "reset"] => {
                 let next = JumpConfig::default();
                 *lock(&self.state.config) = next;
-                let saved = save_config(host, &next);
+                let saved = save_config(host.config_files(), &next);
                 Some(format!(
                     "jumpboat config reset: jumpHeightInWater={} jumpHeightOnLand={} (saved={saved})",
                     next.jump_height_in_water, next.jump_height_on_land
@@ -281,6 +283,15 @@ impl Jumpboat {
         }
     }
 
+    /// Applies the moved sliders; the config to keep when there were any.
+    fn take_sliders(&self) -> Option<JumpConfig> {
+        let moved = core::mem::take(&mut *lock(&self.state.sliders));
+        for (key, value) in &moved {
+            self.apply_setting_value(key, *value);
+        }
+        (!moved.is_empty()).then(|| *lock(&self.state.config))
+    }
+
     fn apply_setting_value(&self, key: &str, value: f64) {
         let mut cfg = lock(&self.state.config);
         match key {
@@ -370,16 +381,10 @@ impl Hooks for Jumpboat {
         if event.mod_id != MOD_ID {
             return;
         }
-        // Only apply UI slider changes when running as the singleplayer owner so remote
-        // clients never alter authoritative server configuration.
-        if !host
-            .local_player()
-            .is_some_and(|p| p.is_singleplayer_owner(host))
-        {
-            return;
-        }
+        // A client never knows itself the owner of a world (`is_singleplayer_owner` is the
+        // server's). The next tick of a server in this game takes the value; a remote one has none.
         if let Some(value) = host.setting_f64(event.key) {
-            self.apply_setting_value(event.key, value);
+            lock(&self.state.sliders).push((event.key.to_owned(), value));
         }
     }
 
@@ -426,6 +431,9 @@ impl Hooks for Jumpboat {
             return;
         }
         self.on_server_tick_phase(event.phase);
+        if let Some(config) = self.take_sliders() {
+            save_config(host.config_files(), &config);
+        }
     }
 
     fn entity_mount(&self, _host: &mut dyn ServerHost, event: &mut EntityMountEvent<'_>) -> Flow {
@@ -825,6 +833,17 @@ mod tests {
                 assert_eq!(mod_impl.run_mod_command(&mut host, &mut own_ev), Flow::Cancel);
             });
         });
+    }
+
+    #[test]
+    fn a_moved_slider_waits_for_this_games_server() {
+        let mod_impl = Jumpboat::default();
+        assert!(mod_impl.take_sliders().is_none());
+        lock(&mod_impl.state.sliders).push((SETTING_WATER_KEY.to_owned(), 1.5));
+        let kept = mod_impl.take_sliders().expect("a moved slider");
+        assert_eq!(kept, *lock(&mod_impl.state.config));
+        assert_eq!(kept, JumpConfig::default().with_water(1.5).unwrap());
+        assert!(mod_impl.take_sliders().is_none());
     }
 
     #[test]

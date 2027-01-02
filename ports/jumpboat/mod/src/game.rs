@@ -195,11 +195,11 @@ pub fn load_config(host: &dyn ServerHost) -> JumpConfig {
 }
 
 /// Persist `config` to `config/jumpboat-server.toml`. Returns true on write success.
-pub fn save_config(host: &dyn ServerHost, config: &JumpConfig) -> bool {
+pub fn save_config(files: &dyn ConfigFiles, config: &JumpConfig) -> bool {
     let Ok(path) = ConfigPath::new(CONFIG_FILE_NAME) else {
         return false;
     };
-    host.config_files()
+    files
         .write(&path, config.to_toml().as_bytes())
         .is_ok()
 }
