@@ -6,7 +6,10 @@ mod game;
 mod optional_data;
 pub mod rules;
 
-use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{
+    Mutex,
+    atomic::{AtomicBool, Ordering},
+};
 
 use mod_api::*;
 
@@ -42,6 +45,16 @@ pub struct Allthetweaks {
     mekanism: AtomicBool,
     /// `silentgear` was loaded when this mod registered.
     silentgear: AtomicBool,
+    /// The pack's name from the config file.
+    pack_name: Mutex<Option<String>>,
+}
+
+impl Allthetweaks {
+    fn take_config(&self, config: &ConfigFile) {
+        if config.mod_id == rules::MOD_ID && config.file == rules::CONFIG_FILE {
+            *self.pack_name.lock().unwrap() = Some(rules::configured_pack_name(&config.text));
+        }
+    }
 }
 
 #[mod_api::horizon_mod]
@@ -60,6 +73,25 @@ impl Hooks for Allthetweaks {
         // Attach horizontal facing placement behavior matching MiniPortalBlock.
         let mini_nether = r.block_key(rules::MINI_NETHER_ID);
         r.block_part(mini_nether, MiniPortalPlacement);
+    }
+
+    fn register_configs(&self, _: HostSide, event: &mut RegisterConfigsEvent<'_>) {
+        event.configs.push(Config::new(
+            rules::MOD_ID,
+            ConfigKind::Common,
+            rules::DEFAULT_CONFIG,
+        ));
+    }
+
+    fn config_loading(&self, _: HostSide, event: &mut ConfigLoadingEvent<'_>) {
+        self.take_config(event.config);
+    }
+
+    /// `TitleWin`: the window is named after the pack.
+    fn client_setup(&self, host: &mut dyn ClientHost, _: &mut ClientSetupEvent) {
+        let name = self.pack_name.lock().unwrap().take();
+        let name = name.unwrap_or_else(|| rules::configured_pack_name(rules::DEFAULT_CONFIG));
+        host.set_window_title(Some(&rules::format_pack_branding(&name, None)));
     }
 
     fn player_tick_post(&self, host: HostSide, event: &mut PlayerTickPostEvent) {
