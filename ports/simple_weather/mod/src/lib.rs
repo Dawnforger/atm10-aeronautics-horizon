@@ -37,6 +37,14 @@ const COMMAND_USAGES: &[&str] = &[
     "sw set <key:word> <value:word>",
 ];
 
+/// Whether it is April 1st. Without a clock (`game::current_millis`) it never is.
+fn is_april_fools_now() -> bool {
+    game::current_millis().is_some_and(|millis| {
+        let (month, day) = game::utc_month_day(millis);
+        rules::is_april_fools(month, day)
+    })
+}
+
 struct SharedState {
     config: RwLock<WeatherConfig>,
     keys: RwLock<Option<ParticleKeys>>,
@@ -49,7 +57,6 @@ struct SharedState {
 
 impl Default for SharedState {
     fn default() -> Self {
-        let (month, day) = game::current_utc_month_day();
         Self {
             config: RwLock::new(WeatherConfig::default()),
             keys: RwLock::new(None),
@@ -57,7 +64,7 @@ impl Default for SharedState {
             sound_timer: Mutex::new(RainSoundTimer::default()),
             prev_camera: Mutex::new(None),
             config_loaded: AtomicBool::new(false),
-            is_fools: AtomicBool::new(rules::is_april_fools(month, day)),
+            is_fools: AtomicBool::new(is_april_fools_now()),
         }
     }
 }
@@ -75,9 +82,8 @@ impl SharedState {
     }
 
     fn refresh_april_fools(&self) {
-        let (month, day) = game::current_utc_month_day();
         self.is_fools
-            .store(rules::is_april_fools(month, day), Ordering::Relaxed);
+            .store(is_april_fools_now(), Ordering::Relaxed);
     }
 
     fn config_snapshot(&self) -> WeatherConfig {
@@ -483,6 +489,35 @@ mod tests {
         assert_eq!(p.position[1], 65.0);
     }
 
+    /// A drop starts 24 blocks above the camera and lives 70 ticks: turbulence in one tick of ten
+    /// may hold it up a little, but it reaches the ground, and not far from where it began.
+    #[test]
+    fn a_raindrop_reaches_the_ground() {
+        let provider = RainParticleProvider {
+            shared: SimpleWeather::default().shared,
+        };
+        for seed in 1..200 {
+            let mut p = ModParticle {
+                position: [0.0, 89.0, 0.0],
+                previous: [0.0, 89.0, 0.0],
+                velocity: [0.15, -0.75, 0.15],
+                age: 0,
+                lifetime: 70,
+                size: 0.165,
+                rgba: [1.0; 4],
+                frame: 0,
+                removed: false,
+                state: [0.0, 65.0, f64::from(seed), 0.0],
+            };
+            while !p.removed {
+                p.age += 1;
+                provider.tick(&mut p);
+            }
+            assert_eq!(p.position[1], 65.0, "seed {seed}, after {} ticks", p.age);
+            assert!(p.position[0] < 15.0, "seed {seed}: {:?}", p.position);
+        }
+    }
+
     #[test]
     fn snow_provider_ticks_and_removes_on_ground() {
         let mod_impl = SimpleWeather::default();
@@ -548,6 +583,14 @@ mod tests {
             mod_impl.execute_command_inner(None, CommandAction::Get("override_weather".into())),
             "[simple_weather] override_weather=true"
         );
+    }
+
+    #[test]
+    fn the_date_comes_from_the_clock() {
+        assert_eq!(game::utc_month_day(0), (1, 1));
+        // 2027-04-01 and 2028-02-29, 12:00 UTC.
+        assert_eq!(game::utc_month_day(1_806_580_800_000), (4, 1));
+        assert_eq!(game::utc_month_day(1_835_438_400_000), (2, 29));
     }
 
     #[test]

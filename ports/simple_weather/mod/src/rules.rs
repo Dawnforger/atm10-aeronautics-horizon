@@ -102,14 +102,15 @@ pub struct Xorshift64 {
 }
 
 impl Xorshift64 {
-    /// Create a seeded generator (zero seed is remapped to a non-zero constant).
+    /// Create a seeded generator. The seed is mixed first (SplitMix64): a raindrop makes one per
+    /// tick from a small number, and unmixed the first roll of such a seed is always close to 0.
     pub fn new(seed: u64) -> Self {
+        let mut z = seed.wrapping_add(0x9E37_79B9_7F4A_7C15);
+        z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
+        z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
+        z ^= z >> 31;
         Self {
-            state: if seed == 0 {
-                0x9E37_79B9_7F4A_7C15
-            } else {
-                seed
-            },
+            state: if z == 0 { 0x9E37_79B9_7F4A_7C15 } else { z },
         }
     }
 

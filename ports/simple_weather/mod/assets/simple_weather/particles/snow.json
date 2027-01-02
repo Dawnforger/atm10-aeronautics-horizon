@@ -4,6 +4,11 @@
   ],
   "horizon:behaviour": {
     "lifetime": 30,
+    "velocity": [
+      0.0,
+      0.0,
+      0.0
+    ],
     "gravity": 0.0125,
     "friction": 0.96,
     "size": [

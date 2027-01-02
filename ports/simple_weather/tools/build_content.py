@@ -77,6 +77,8 @@ def main():
         "textures": ["simple_weather:rain"],
         "horizon:behaviour": {
             "lifetime": 70,
+            # Without one the game scatters and shortens the speed a drop is given.
+            "velocity": [0.0, 0.0, 0.0],
             "gravity": 0.0125,
             "friction": 1.0,
             "size": [0.165, 0.1485],
@@ -87,6 +89,8 @@ def main():
         "textures": ["minecraft:generic_0"],
         "horizon:behaviour": {
             "lifetime": 30,
+            # Without one the game scatters and shortens the speed a drop is given.
+            "velocity": [0.0, 0.0, 0.0],
             "gravity": 0.0125,
             "friction": 0.96,
             "size": [0.14, 0.126],
