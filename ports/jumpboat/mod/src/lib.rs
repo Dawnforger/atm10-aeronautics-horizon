@@ -19,10 +19,14 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Arc, Mutex};
 
 /// Serverbound play payload sent when a rider releases jump inside a boat.
-#[derive(Clone, Copy, Debug, PartialEq, Eq, PayloadCodec)]
+#[derive(Clone, Copy, Debug, PartialEq, PayloadCodec)]
 pub struct BoatJumpRequest {
     /// Riding jump boost percentage (`0..=100`).
     pub boost_level: VarInt,
+    /// The boat's velocity on the client that steers it, which alone knows it.
+    pub motion_x: f64,
+    pub motion_y: f64,
+    pub motion_z: f64,
 }
 
 /// Shared state across hooks and payload handlers.
@@ -30,6 +34,8 @@ pub struct BoatJumpRequest {
 pub struct JumpboatState {
     config: Mutex<JumpConfig>,
     config_loaded: AtomicBool,
+    /// What the player moved on the settings page, until this game's own server takes it.
+    sliders: Mutex<Vec<(String, f64)>>,
     boats: Mutex<HashMap<u32, BoatJumpState>>,
     server_tick: AtomicU64,
     charge: Mutex<JumpChargeState>,
@@ -118,7 +124,7 @@ impl Jumpboat {
                     Err(e) => return Some(format!("jumpboat: {e}")),
                 };
                 *lock(&self.state.config) = next;
-                let saved = save_config(host, &next);
+                let saved = save_config(host.config_files(), &next);
                 Some(format!(
                     "jumpboat config: jumpHeightInWater={} (saved={saved})",
                     next.jump_height_in_water
@@ -134,7 +140,7 @@ impl Jumpboat {
                     Err(e) => return Some(format!("jumpboat: {e}")),
                 };
                 *lock(&self.state.config) = next;
-                let saved = save_config(host, &next);
+                let saved = save_config(host.config_files(), &next);
                 Some(format!(
                     "jumpboat config: jumpHeightOnLand={} (saved={saved})",
                     next.jump_height_on_land
@@ -143,7 +149,7 @@ impl Jumpboat {
             ["jumpboat", "config", "reset"] => {
                 let next = JumpConfig::default();
                 *lock(&self.state.config) = next;
-                let saved = save_config(host, &next);
+                let saved = save_config(host.config_files(), &next);
                 Some(format!(
                     "jumpboat config reset: jumpHeightInWater={} jumpHeightOnLand={} (saved={saved})",
                     next.jump_height_in_water, next.jump_height_on_land
@@ -176,7 +182,7 @@ impl Jumpboat {
         let Some(player) = player else {
             return "jumpboat: must be run as a player steering a boat".into();
         };
-        match execute_boat_jump(host, &self.state, player, boost, tick, false) {
+        match execute_boat_jump(host, &self.state, player, boost, [0.0; 3], tick, false) {
             JumpAttempt::NotControllingBoat => {
                 "jumpboat: you must be steering a boat to jump".into()
             }
@@ -202,30 +208,22 @@ impl Jumpboat {
         }
     }
 
-    fn on_key_mapping(&self, mapping: &str, pressed: bool, riding_boat: bool) -> Option<i32> {
-        if mapping != "key.jump" {
-            return None;
-        }
-        if pressed {
-            if riding_boat {
-                // key_mapping_pre fires pressed=true on OS key repeat; do not reset charge ticks.
-                lock(&self.state.charge).begin_if_idle();
+    /// One client tick, as `LocalPlayer.aiStep` counts a riding jump: it charges while the jump
+    /// mapping is held and is sent when it is let go. Returns the boost to send.
+    fn on_client_tick(&self, riding_boat: bool, jump: bool) -> Option<i32> {
+        let mut charge = lock(&self.state.charge);
+        if !riding_boat {
+            charge.cancel();
+            None
+        } else if !jump {
+            charge.finish()
+        } else {
+            if charge.charging {
+                charge.tick();
             } else {
-                lock(&self.state.charge).cancel();
+                charge.begin();
             }
             None
-        } else {
-            let boost = lock(&self.state.charge).finish()?;
-            riding_boat.then_some(boost)
-        }
-    }
-
-    fn on_client_tick(&self, riding_boat: bool) {
-        let mut charge = lock(&self.state.charge);
-        if riding_boat {
-            charge.tick();
-        } else {
-            charge.cancel();
         }
     }
 
@@ -285,6 +283,15 @@ impl Jumpboat {
         }
     }
 
+    /// Applies the moved sliders; the config to keep when there were any.
+    fn take_sliders(&self) -> Option<JumpConfig> {
+        let moved = core::mem::take(&mut *lock(&self.state.sliders));
+        for (key, value) in &moved {
+            self.apply_setting_value(key, *value);
+        }
+        (!moved.is_empty()).then(|| *lock(&self.state.config))
+    }
+
     fn apply_setting_value(&self, key: &str, value: f64) {
         let mut cfg = lock(&self.state.config);
         match key {
@@ -309,7 +316,7 @@ impl Hooks for Jumpboat {
         let state = self.state.clone();
         let token = r
             .payload_handlers()
-            .registrar("1")
+            .registrar("2")
             .optional()
             .play_to_server_typed::<BoatJumpRequest>(
                 PayloadId(JUMP_PAYLOAD_CHANNEL.into()),
@@ -317,7 +324,8 @@ impl Hooks for Jumpboat {
                     let player = ctx.player().map_err(|e| format!("{e:?}"))?;
                     let host = ctx.server_host().map_err(|e| format!("{e:?}"))?;
                     let tick = state.server_tick.load(Ordering::Relaxed);
-                    let _ = execute_boat_jump(host, &state, player, req.boost_level.0, tick, true);
+                    let motion = [req.motion_x, req.motion_y, req.motion_z];
+                    let _ = execute_boat_jump(host, &state, player, req.boost_level.0, motion, tick, true);
                     Ok(())
                 },
             );
@@ -373,16 +381,10 @@ impl Hooks for Jumpboat {
         if event.mod_id != MOD_ID {
             return;
         }
-        // Only apply UI slider changes when running as the singleplayer owner so remote
-        // clients never alter authoritative server configuration.
-        if !host
-            .local_player()
-            .is_some_and(|p| p.is_singleplayer_owner(host))
-        {
-            return;
-        }
+        // A client never knows itself the owner of a world (`is_singleplayer_owner` is the
+        // server's). The next tick of a server in this game takes the value; a remote one has none.
         if let Some(value) = host.setting_f64(event.key) {
-            self.apply_setting_value(event.key, value);
+            lock(&self.state.sliders).push((event.key.to_owned(), value));
         }
     }
 
@@ -429,6 +431,9 @@ impl Hooks for Jumpboat {
             return;
         }
         self.on_server_tick_phase(event.phase);
+        if let Some(config) = self.take_sliders() {
+            save_config(host.config_files(), &config);
+        }
     }
 
     fn entity_mount(&self, _host: &mut dyn ServerHost, event: &mut EntityMountEvent<'_>) -> Flow {
@@ -438,41 +443,31 @@ impl Hooks for Jumpboat {
         Flow::Continue
     }
 
-    fn key_mapping_pre(
-        &self,
-        host: &mut dyn ClientHost,
-        event: &mut KeyMappingPreEvent<'_>,
-    ) -> Flow {
-        if !host.on(MOD_ID) {
-            return Flow::Continue;
-        }
-        let riding_boat = host
-            .local_player()
-            .and_then(|p| player_controlling_boat(host, p))
-            .is_some();
-
-        if let Some(boost) = self.on_key_mapping(event.mapping, event.pressed, riding_boat)
-            && let Some(token) = lock(&self.state.jump_token).clone()
-        {
-            let _ = token.send(
-                host,
-                &BoatJumpRequest {
-                    boost_level: VarInt(boost),
-                },
-            );
-        }
-        Flow::Continue
-    }
-
+    /// Reads the mapping itself: `key_mapping_pre` hears the keyboard and the mouse, and no
+    /// controller.
     fn client_tick_pre(&self, host: &mut dyn ClientHost, _event: &mut ClientTickPreEvent) {
         if !host.on(MOD_ID) {
             return;
         }
-        let riding_boat = host
+        let boat = host
             .local_player()
-            .and_then(|p| player_controlling_boat(host, p))
-            .is_some();
-        self.on_client_tick(riding_boat);
+            .and_then(|p| player_controlling_boat(host, p));
+        let jump = host.mapping("key.jump").ok().flatten().is_some_and(|key| key.down);
+        if let Some(boost) = self.on_client_tick(boat.is_some(), jump)
+            && let Some(token) = lock(&self.state.jump_token).clone()
+        {
+            let [motion_x, motion_y, motion_z] =
+                boat.and_then(|boat| boat.velocity(&*host)).unwrap_or_default();
+            let _ = token.send(
+                host,
+                &BoatJumpRequest {
+                    boost_level: VarInt(boost),
+                    motion_x,
+                    motion_y,
+                    motion_z,
+                },
+            );
+        }
     }
 
     fn register_commands(
@@ -642,30 +637,28 @@ mod tests {
     }
 
     #[test]
-    fn key_charge_and_release_dispatches_vanilla_boost() {
+    fn holding_jump_charges_and_letting_go_sends_vanillas_boost() {
         let mod_impl = Jumpboat::default();
-        assert_eq!(mod_impl.on_key_mapping("key.forward", true, true), None);
+        // On foot nothing charges.
+        assert_eq!(mod_impl.on_client_tick(false, true), None);
         assert!(!lock(&mod_impl.state.charge).charging);
 
-        assert_eq!(mod_impl.on_key_mapping("key.jump", true, false), None);
-        assert!(!lock(&mod_impl.state.charge).charging);
-
-        // Key repeat (pressed=true while already charging) must NOT reset charge ticks.
-        assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
-        assert!(lock(&mod_impl.state.charge).charging);
-        for i in 0..10 {
-            if i == 3 || i == 7 {
-                assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
-            }
-            mod_impl.on_client_tick(true);
+        // The first tick held starts the count, ten more fill the bar.
+        for _ in 0..11 {
+            assert_eq!(mod_impl.on_client_tick(true, true), None);
         }
-        assert_eq!(mod_impl.on_key_mapping("key.jump", false, true), Some(100));
+        assert_eq!(mod_impl.on_client_tick(true, false), Some(100));
         assert!(!lock(&mod_impl.state.charge).charging);
+        assert_eq!(mod_impl.on_client_tick(true, false), None, "sent once");
 
-        // Dismounting cancels pending charge cleanly.
-        assert_eq!(mod_impl.on_key_mapping("key.jump", true, true), None);
-        mod_impl.on_client_tick(false);
-        assert_eq!(mod_impl.on_key_mapping("key.jump", false, true), None);
+        // A tap is a small hop.
+        assert_eq!(mod_impl.on_client_tick(true, true), None);
+        assert_eq!(mod_impl.on_client_tick(true, false), Some(10));
+
+        // Dismounting cancels a pending charge.
+        assert_eq!(mod_impl.on_client_tick(true, true), None);
+        assert_eq!(mod_impl.on_client_tick(false, true), None);
+        assert_eq!(mod_impl.on_client_tick(true, false), None);
     }
 
     #[test]
@@ -840,6 +833,17 @@ mod tests {
                 assert_eq!(mod_impl.run_mod_command(&mut host, &mut own_ev), Flow::Cancel);
             });
         });
+    }
+
+    #[test]
+    fn a_moved_slider_waits_for_this_games_server() {
+        let mod_impl = Jumpboat::default();
+        assert!(mod_impl.take_sliders().is_none());
+        lock(&mod_impl.state.sliders).push((SETTING_WATER_KEY.to_owned(), 1.5));
+        let kept = mod_impl.take_sliders().expect("a moved slider");
+        assert_eq!(kept, *lock(&mod_impl.state.config));
+        assert_eq!(kept, JumpConfig::default().with_water(1.5).unwrap());
+        assert!(mod_impl.take_sliders().is_none());
     }
 
     #[test]
