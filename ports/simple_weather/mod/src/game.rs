@@ -1,5 +1,6 @@
 //! Horizon host glue bridging `rules` with `ClientHost` and `ServerHost`.
 use std::collections::{BTreeMap, BTreeSet};
+#[cfg(not(target_family = "wasm"))]
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use crate::rules::{
@@ -24,20 +25,22 @@ pub fn map_precipitation(p: BiomePrecipitation) -> PrecipitationKind {
     }
 }
 
-/// Current UTC wall-clock milliseconds since UNIX epoch (used only for April Fools rainbow cycle).
-pub fn current_millis() -> u64 {
-    SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_millis() as u64)
-        .unwrap_or(0)
+/// Current UTC wall-clock milliseconds since UNIX epoch (used only for the April Fools rainbow).
+/// `None` as a wasm mod: `SystemTime::now` panics there, and the mod API has no wall clock.
+#[cfg(not(target_family = "wasm"))]
+pub fn current_millis() -> Option<u64> {
+    let since = SystemTime::now().duration_since(UNIX_EPOCH).ok()?;
+    Some(since.as_millis() as u64)
+}
+#[cfg(target_family = "wasm")]
+pub fn current_millis() -> Option<u64> {
+    None
 }
 
-/// Current UTC `(month, day)` derived without external crates (civil-from-days algorithm).
-pub fn current_utc_month_day() -> (u32, u32) {
-    let secs = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .map(|d| d.as_secs() as i64)
-        .unwrap_or(0);
+/// The UTC `(month, day)` of `current_millis`'s time, derived without external crates
+/// (civil-from-days algorithm).
+pub fn utc_month_day(millis: u64) -> (u32, u32) {
+    let secs = (millis / 1000) as i64;
     let z = secs.div_euclid(86_400) + 719_468;
     let era = if z >= 0 { z } else { z - 146_096 } / 146_097;
     let doe = (z - era * 146_097) as u64;
@@ -203,7 +206,7 @@ pub fn spawn_weather_particles(
     }
 
     let mut water_color_cache: BTreeMap<String, u32> = BTreeMap::new();
-    let now_ms = if is_fools { current_millis() } else { 0 };
+    let now_ms = if is_fools { current_millis().unwrap_or(0) } else { 0 };
     let rain_opts = ParticleOptions::simple(keys.rain);
     let snow_opts = ParticleOptions::simple(keys.snow);
     let splash_opts = ParticleOptions::simple(keys.splash);
