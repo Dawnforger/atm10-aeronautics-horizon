@@ -480,6 +480,49 @@ pub const fn is_stripped_attachment_key(key: &str) -> bool {
     true
 }
 
+/// The config file's name, `allthetweaks-common.toml`.
+pub const CONFIG_FILE: &str = "allthetweaks-common.toml";
+
+/// What a missing config file is written with: the keys this port reads.
+pub const DEFAULT_CONFIG: &str = r#"[packmode]
+	# ATM = 0, SLOP = 1, SKY = 2, MAGIC = 3, EXPERT = 4, GRAVITAS = 5, LITE = 6, AOA = 7, MON = 8
+	enable = 0
+
+[pack]
+	# The pack's name in the window title. Blank takes the name of the pack mode.
+	display_name = ""
+"#;
+
+/// The raw value of `key` in `[section]`: one line's text behind the `=`, without its comment.
+fn config_value<'a>(text: &'a str, section: &str, key: &str) -> Option<&'a str> {
+    let mut here = false;
+    for line in text.lines().map(str::trim) {
+        if let Some(name) = line.strip_prefix('[') {
+            here = name.split(']').next().map(str::trim) == Some(section);
+        } else if here
+            && let Some((name, value)) = line.split_once('=')
+            && name.trim() == key
+        {
+            let value = value.trim();
+            return Some(match value.strip_prefix('"') {
+                Some(quoted) => quoted.split('"').next().unwrap_or_default(),
+                None => value.split('#').next().unwrap_or_default().trim(),
+            });
+        }
+    }
+    None
+}
+
+/// The pack's name the config `text` asks for (`Configuration.resolvePackProfile`).
+pub fn configured_pack_name(text: &str) -> String {
+    let mode = config_value(text, "packmode", "enable").and_then(|n| n.parse().ok());
+    let overrides = PackOverrides {
+        display_name: config_value(text, "pack", "display_name").unwrap_or_default(),
+        ..PackOverrides::default()
+    };
+    resolve_pack_profile(PackMode::from_int(mode.unwrap_or(0)), overrides).display_name
+}
+
 /// Format the pack branding string matching `NameBrandsOnly` and `TitleWin`.
 pub fn format_pack_branding(display_name: &str, bcc_version: Option<&str>) -> String {
     match bcc_version.map(str::trim).filter(|v| !v.is_empty()) {

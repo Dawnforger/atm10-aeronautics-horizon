@@ -106,6 +106,17 @@ mod tests {
     }
 
     #[test]
+    fn the_config_names_the_pack() {
+        let pack = "[discord]\n\tdiscord = true\n[packmode]\n\t# Default: 0\n\tenable = 2\n\
+                    [pack]\n\tdisplay_name = \"My # Pack\" # name\n\t[pack.window]\n\ticon_16 = \"\"\n";
+        assert_eq!(rules::configured_pack_name(pack), "My # Pack");
+        let blank = pack.replace("My # Pack", " ");
+        assert_eq!(rules::configured_pack_name(&blank), "ATM10: To The Sky");
+        assert_eq!(rules::configured_pack_name(rules::DEFAULT_CONFIG), "All The Mods 10");
+        assert_eq!(rules::configured_pack_name(""), "All The Mods 10");
+    }
+
+    #[test]
     fn all_nine_packmodes_match_upstream_cfg_classes() {
         let cases = [
             (0, PackMode::Atm, "All The Mods 10", 1_252_859_134_282_432_572, "atm10"),
